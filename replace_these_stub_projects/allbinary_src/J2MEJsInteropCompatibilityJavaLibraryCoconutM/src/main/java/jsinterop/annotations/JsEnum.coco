@@ -1,0 +1,10 @@
+# Generated Code Do Not Modify
+# package jsinterop.annotations
+
+from __future__ import annotations
+
+
+
+class JsEnum:
+    pass
+

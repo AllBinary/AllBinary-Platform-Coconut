@@ -1,0 +1,100 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.building
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class BuildingPropertiesFactory:
+    instance: \BuildingPropertiesFactory = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.graphics.paint.NullPaintable import NullPaintable
+        self.damageFloatersPaintableInterface: \Paintable = NullPaintable.getInstance()
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    @staticmethod
+    def getInstance() -> \BuildingPropertiesFactory:
+        return BuildingPropertiesFactory.instance
+
+
+    def getEfficiencyPerLevel(self, buildingLayer: \BuildingLayer) -> int:
+        return java_divide(10000, buildingLayer.getMaxLevel()) + 10000 % buildingLayer.getMaxLevel()
+
+
+    def getDamageFloaters(self, buildingLayer: \BuildingLayer) -> \DamageFloaters:
+        from org.allbinary.game.combat.damage.DamageFloaters import DamageFloaters
+        from org.allbinary.game.combat.damage.PtsDamageFloaters import PtsDamageFloaters
+        from org.allbinary.game.configuration.feature.Features import Features
+        from org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
+        damageFloaters: \DamageFloaters = \DamageFloaters.getInstance()
+        if Features.getInstance().isFeature(GameFeatureFactory.getInstance().DAMAGE_FLOATERS):
+            damageFloaters = PtsDamageFloaters(buildingLayer)
+            self.damageFloatersPaintableInterface = damageFloaters
+        else:
+            damageFloaters = \DamageFloaters()
+        return damageFloaters
+
+
+    # throws Exception
+    def getHealthBar(self, buildingLayer: \BuildingLayer) -> \Paintable:
+        from org.allbinary.game.configuration.feature.Features import \Features
+        from org.allbinary.game.configuration.feature.GameFeatureFactory import \GameFeatureFactory
+        from org.allbinary.game.graphics.hud.BasicHudFactory import BasicHudFactory
+        from org.allbinary.game.health.HealthBar import HealthBar
+        from org.allbinary.game.health.HealthBarTwodAnimation import HealthBarTwodAnimation
+        from org.allbinary.graphics.paint.NullPaintable import \NullPaintable
+        from org.allbinary.graphics.paint.Paintable import Paintable
+        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer  # NOQA
+        healthBar: \Paintable = NullPaintable.getInstance()
+        if Features.getInstance().isFeature(GameFeatureFactory.getInstance().HEALTH_BARS):
+            healthBar = HealthBar(buildingLayer, buildingLayer.getHealthInterface(), HealthBarTwodAnimation(buildingLayer, BasicHudFactory.getInstance().BOTTOMLEFT), -1)
+        return healthBar
+
+
+    def getHashtable(self) -> \ABHashtable[\object, \object]:
+        from org.allbinary.logic.StdUtil import StdUtil
+        from org.allbinary.util.ABHashtable import ABHashtable
+        return StdUtil.getInstance().createHashtable()
+
+
+    def getTrackingEvent(self, buildingLayer: \BuildingLayer) -> \TrackingEvent:
+        from org.allbinary.game.tracking.TrackingEvent import TrackingEvent
+        return TrackingEvent(buildingLayer)
+# from org.allbinary.game.combat.damage.DamageFloaters import DamageFloaters
+# from org.allbinary.game.combat.damage.PtsDamageFloaters import PtsDamageFloaters
+# from org.allbinary.game.configuration.feature.Features import Features
+# from org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
+# from org.allbinary.game.graphics.hud.BasicHudFactory import BasicHudFactory
+# from org.allbinary.game.health.HealthBar import HealthBar
+# from org.allbinary.game.health.HealthBarTwodAnimation import HealthBarTwodAnimation
+# from org.allbinary.game.tracking.TrackingEvent import TrackingEvent
+# from org.allbinary.graphics.paint.NullPaintable import NullPaintable
+# from org.allbinary.graphics.paint.Paintable import Paintable
+# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+# from org.allbinary.logic.StdUtil import StdUtil
+# from org.allbinary.util.ABHashtable import ABHashtable
+
+
+def _BuildingPropertiesFactory_instance() -> \object:
+    return BuildingPropertiesFactory()
+
+lazy_static(BuildingPropertiesFactory, "instance", _BuildingPropertiesFactory_instance)
+

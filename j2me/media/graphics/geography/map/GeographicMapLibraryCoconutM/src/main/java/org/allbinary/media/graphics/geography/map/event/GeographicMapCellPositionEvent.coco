@@ -1,0 +1,70 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.event
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+
+
+@java_inherited_overloads
+class GeographicMapCellPositionEvent(AllBinaryEventObject):
+    def _java_defaults(self):
+        vars(self).setdefault("geographicMapCellPosition", None)
+
+    def _init_fields(self) -> None:
+        from org.allbinary.graphics.CellPositionFactory import CellPositionFactory
+        self.geographicMapCellPosition: \CellPosition = CellPositionFactory.getInstance().NONE
+
+
+    def __init__(self, anyType: object, geographicMapCellPosition: \CellPosition) -> None:
+        \__class__._java_defaults(self)
+        from org.allbinary.graphics.CellPosition import CellPosition
+        super().__init__(anyType)
+        \__class__._init_fields(self)
+        self.geographicMapCellPosition = geographicMapCellPosition
+
+
+    def init(self, anyType: object) -> None:
+        self.setSource(anyType)
+
+
+    def setGeographicMapCellPosition(self, geographicMapCellPosition: \GeographicMapCellPosition) -> None:
+        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+        self.geographicMapCellPosition = geographicMapCellPosition
+
+
+    def getGeographicMapCellPosition(self) -> \GeographicMapCellPosition:
+        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import \GeographicMapCellPosition
+        return self.geographicMapCellPosition
+
+
+    def toString(self) -> str:
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        stringBuffer: \StringMaker = \StringMaker()
+        stringBuffer.append("CellPositionEvent: ")
+        stringBuffer.append("\nGeographicMapCellPosition: ")
+        stringBuffer.append(StringUtil.getInstance().toString(self.getGeographicMapCellPosition()))
+        return str(stringBuffer)
+
+    def __str__(self) -> str:
+        return self.toString()
+# from org.allbinary.graphics.CellPosition import CellPosition
+# from org.allbinary.graphics.CellPositionFactory import CellPositionFactory
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+

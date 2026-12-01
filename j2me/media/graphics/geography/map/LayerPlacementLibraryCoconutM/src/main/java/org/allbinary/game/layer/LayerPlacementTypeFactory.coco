@@ -1,0 +1,47 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class LayerPlacementTypeFactory:
+    instance: \LayerPlacementTypeFactory = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.direction.DirectionFactory import DirectionFactory
+        self.MAP: \LayerPlacementType = \LayerPlacementType(2147483647)
+        self.LEFT: \LayerPlacementType = \LayerPlacementType(DirectionFactory.getInstance().LEFT.getValue())
+        self.DOWN: \LayerPlacementType = \LayerPlacementType(DirectionFactory.getInstance().DOWN.getValue())
+        self.UP: \LayerPlacementType = \LayerPlacementType(DirectionFactory.getInstance().UP.getValue())
+        self.RIGHT: \LayerPlacementType = \LayerPlacementType(DirectionFactory.getInstance().RIGHT.getValue())
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    @staticmethod
+    def getInstance() -> \LayerPlacementTypeFactory:
+        return LayerPlacementTypeFactory.instance
+# from org.allbinary.direction.DirectionFactory import DirectionFactory
+from org.allbinary.game.layer.LayerPlacementType import LayerPlacementType
+
+
+def _LayerPlacementTypeFactory_instance() -> object:
+    return LayerPlacementTypeFactory()
+
+lazy_static(LayerPlacementTypeFactory, "instance", _LayerPlacementTypeFactory_instance)
+

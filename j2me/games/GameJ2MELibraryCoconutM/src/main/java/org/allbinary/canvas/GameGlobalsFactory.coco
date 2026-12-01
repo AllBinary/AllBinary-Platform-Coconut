@@ -1,0 +1,45 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.canvas
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class GameGlobalsFactory:
+    instance: \GameGlobalsFactory = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.graphics.PointFactory import PointFactory
+        self.newCanvas: \bool = True
+        self.newDisplaybleTime: \int = \int(-2147483648)
+        self.point: \GPoint = PointFactory.getInstance().ZERO_ZERO
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    @staticmethod
+    def getInstance() -> \GameGlobalsFactory:
+        return GameGlobalsFactory.instance
+# from org.allbinary.graphics.GPoint import GPoint
+# from org.allbinary.graphics.PointFactory import PointFactory
+
+
+def _GameGlobalsFactory_instance() -> object:
+    return GameGlobalsFactory()
+
+lazy_static(GameGlobalsFactory, "instance", _GameGlobalsFactory_instance)
+

@@ -1,0 +1,60 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.motion.button
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class TouchScreenFactory:
+    SINGLETON: \TouchScreenFactory = None
+
+    def _init_fields(self) -> None:
+        if "multiTouch" not in vars(self): self.multiTouch: bool = False
+        if "touch" not in vars(self): self.touch: bool = False
+        self.touchScreenType: \TouchScreenType = TouchScreenTypesFactory.getInstance().NOTOUCH
+
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    @staticmethod
+    def getInstance() -> \TouchScreenFactory:
+        return TouchScreenFactory.SINGLETON
+
+
+    def isMultiTouch(self) -> bool:
+        return self.multiTouch
+
+
+    def setTouch(self, touch: bool) -> None:
+        pass
+
+
+    def isTouch(self) -> bool:
+        return self.touch
+
+
+    def getTouchScreenType(self) -> \TouchScreenType:
+        return self.touchScreenType
+from org.allbinary.input.motion.button.TouchScreenTypesFactory import TouchScreenTypesFactory
+
+
+def _TouchScreenFactory_SINGLETON() -> object:
+    return TouchScreenFactory()
+
+lazy_static(TouchScreenFactory, "SINGLETON", _TouchScreenFactory_SINGLETON)
+

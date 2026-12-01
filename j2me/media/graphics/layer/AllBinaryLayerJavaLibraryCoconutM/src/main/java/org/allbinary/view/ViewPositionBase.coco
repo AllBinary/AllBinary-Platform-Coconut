@@ -1,0 +1,52 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.view
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import lazy_static
+from org.allbinary.graphics.GPoint import GPoint
+
+
+@java_inherited_overloads
+class ViewPositionBase(GPoint):
+    NULL_VIEW_POSITION: \ViewPositionBase = None
+
+
+    def __init__(self, x: int, y: int, z: int) -> None:
+        super().__init__(x, y, z)
+
+
+    def getX2(self) -> int:
+        return self.getX()
+
+
+    def getY2(self) -> int:
+        return self.getY()
+
+
+    def getZ2(self) -> int:
+        return self.getZ()
+
+
+    def setAllbinaryLayer(self, allbinaryLayer: object) -> None:
+        pass
+
+
+def _ViewPositionBase_NULL_VIEW_POSITION() -> object:
+    return ViewPositionBase(0, 0, 0)
+
+lazy_static(ViewPositionBase, "NULL_VIEW_POSITION", _ViewPositionBase_NULL_VIEW_POSITION)
+

@@ -1,0 +1,19 @@
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script
+
+from __future__ import annotations
+
+
+
+# Java interface
+class JTreeInterface:
+
+
+    def updateJTree(self) -> None:
+        raise NotImplementedError()
+
+
+    def getActionScriptJTree(self) -> \JTree:
+        raise NotImplementedError()
+# from javax.swing.JTree import JTree
+

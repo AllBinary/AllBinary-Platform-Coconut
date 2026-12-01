@@ -1,0 +1,67 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_super_call
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior import CollidableDestroyableDamageableBehavior
+
+
+@java_inherited_overloads
+class CollidableRTSBehavior(CollidableDestroyableDamageableBehavior):
+
+
+    def __init__(self, collidable: bool) -> None:
+        super().__init__(collidable)
+
+
+    def isCollision(self, ownerLayer: \CollidableCompositeLayer, collidableInterfaceCompositeInterface: \CollidableCompositeLayer) -> bool:
+        from org.allbinary.game.collision.CollisionType import CollisionType
+        from org.allbinary.game.collision.CollisionTypeFactory import CollisionTypeFactory
+        collisionTypeFactory: \CollisionTypeFactory = \CollisionTypeFactory.getInstance()
+        collisionType: \CollisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
+        if collisionType == collisionTypeFactory.PICKUP:
+            pass
+        elif collisionType == collisionTypeFactory.COLLISION:
+            return java_super_call(super(), "isCollision", ownerLayer, collidableInterfaceCompositeInterface)
+        else:
+            if collidableInterfaceCompositeInterface.getX2() <= ownerLayer.getXP() or collidableInterfaceCompositeInterface.getY2() <= ownerLayer.getYP() or collidableInterfaceCompositeInterface.getYP() >= ownerLayer.getY2() or collidableInterfaceCompositeInterface.getXP() >= ownerLayer.getX2():
+                return False
+            else:
+                return True
+        return False
+
+
+    # throws Exception
+    def collide(self, ownerLayer: \CollidableCompositeLayer, collidableInterfaceCompositeInterface: \CollidableCompositeLayer) -> None:
+        from org.allbinary.game.collision.CollisionType import \CollisionType
+        from org.allbinary.game.collision.CollisionTypeFactory import \CollisionTypeFactory
+        collisionTypeFactory: \CollisionTypeFactory = \CollisionTypeFactory.getInstance()
+        collisionType: \CollisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
+        if collisionType == collisionTypeFactory.PICKUP:
+            pass
+        elif collisionType == collisionTypeFactory.COLLISION:
+            java_super_call(super(), "collide", ownerLayer, collidableInterfaceCompositeInterface)
+        else:
+            self.collideNone(ownerLayer, collidableInterfaceCompositeInterface)
+
+
+    # throws Exception
+    def collideNone(self, ownerLayer: \CollidableCompositeLayer, collidableInterface: \CollidableCompositeLayer) -> None:
+        pass
+# from org.allbinary.game.collision.CollisionType import CollisionType
+# from org.allbinary.game.collision.CollisionTypeFactory import CollisionTypeFactory
+

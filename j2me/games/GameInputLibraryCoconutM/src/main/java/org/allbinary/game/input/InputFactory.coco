@@ -1,0 +1,77 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class InputFactory:
+    instance: \object = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
+        from org.allbinary.string.CommonStrings import CommonStrings
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+        self.commonStrings: \CommonStrings = \CommonStrings.getInstance()
+        self.KEY_CODE_LABEL: \str = "KeyCode: "
+        self.DEVICE_ID_LABEL: \str = "DeviceId: "
+        self.MAX: \int = SmallIntegerSingletonFactory.getInstance().getMin()
+        self.inputIntegerArray: list[\Input] = [None] * (self.MAX)
+        self.NO_INPUT: \Input = \Input(0, self.commonStrings.UNKNOWN)
+
+
+    @staticmethod
+    def getInstance() -> \InputFactory:
+        from org.allbinary.logic.NullUtil import NullUtil
+        if InputFactory.instance == NullUtil.getInstance().NULL_OBJECT:
+            InputFactory.instance = InputFactory()
+        return InputFactory.instance
+
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+        size: \int = len(self.inputIntegerArray)
+        for index in range(0, size):
+            self.inputIntegerArray[index] = self.NO_INPUT
+
+
+    def add(self, \id: \int, \input: \Input) -> None:
+        self.inputIntegerArray[\id] = \input
+
+
+    def getInstanceById(self, \id: \int) -> \Input:
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        if \id < 0:
+            \id = -\id
+        if \id > len(self.inputIntegerArray):
+            self.logUtil.putF(\str(StringMaker().append("Warning id: ").appendint(\id)), self, self.commonStrings.GET_INSTANCE)
+            return self.NO_INPUT
+        return self.inputIntegerArray[\id]
+# from org.allbinary.logic.NullUtil import NullUtil
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.string.CommonStrings import CommonStrings
+from org.allbinary.game.input.Input import Input
+
+
+def _InputFactory_instance() -> \object:
+    from org.allbinary.logic.NullUtil import \NullUtil
+    return NullUtil.getInstance().NULL_OBJECT
+
+lazy_static(InputFactory, "instance", _InputFactory_instance)
+

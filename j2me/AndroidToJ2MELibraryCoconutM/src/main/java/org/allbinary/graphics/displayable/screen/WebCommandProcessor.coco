@@ -1,0 +1,75 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2022 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+# 
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.displayable.screen
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class WebCommandProcessor:
+    instance: \WebCommandProcessor = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+        self.aboutCommandProcessor: \AboutCommandProcessor = \AboutCommandProcessor.getInstance()
+        self.WEB_VIEW_ACTIVITY: \str = "org.allbinary.android.activity.WebViewActivity"
+        self.list_: \BasicArrayList = BasicArrayListD()
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    @staticmethod
+    def getInstance() -> \WebCommandProcessor:
+        return WebCommandProcessor.instance
+
+
+    def process(self, midletCommandListener: \CommandListener, command: \Command, canvas: \Canvas) -> None:
+        from android.content.Context import Context
+        from javax.microedition.lcdui.Canvas import Canvas
+        from javax.microedition.lcdui.Command import Command
+        from javax.microedition.lcdui.CommandListener import CommandListener
+        from android.content.Intent import Intent
+        from org.allbinary.TsUtil import TsUtil
+        from org.allbinary.string.CommonStrings import CommonStrings
+        try:
+            context: \Context = self.aboutCommandProcessor.getContext()
+            intent: \Intent = \Intent(context, TsUtil.getInstance().getClassClassLoader(self).loadClass(self.WEB_VIEW_ACTIVITY))
+            intent.putExtra(self.aboutCommandProcessor.URL, self.list_.removeAt(0))
+            intent.setFlags(\Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(intent)
+        except ImportError as e:
+            commonStrings: \CommonStrings = \CommonStrings.getInstance()
+            self.logUtil.put(commonStrings.EXCEPTION, self, "process", e)
+# from android.content.Context import Context
+# from javax.microedition.lcdui.Canvas import Canvas
+# from javax.microedition.lcdui.Command import Command
+# from javax.microedition.lcdui.CommandListener import CommandListener
+# from android.content.Intent import Intent
+# from org.allbinary.TsUtil import TsUtil
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+from org.allbinary.graphics.displayable.screen.AboutCommandProcessor import AboutCommandProcessor
+
+
+def _WebCommandProcessor_instance() -> object:
+    return WebCommandProcessor()
+
+lazy_static(WebCommandProcessor, "instance", _WebCommandProcessor_instance)
+

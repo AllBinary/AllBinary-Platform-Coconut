@@ -1,0 +1,128 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.motion.gesture.observer
+
+from __future__ import annotations
+
+from org.allbinary.input.motion.gesture.observer.MotionGestureEventListener import MotionGestureEventListener
+
+
+class ReleaseControlledMotionGestureListener(MotionGestureEventListener):
+
+    def _init_fields(self) -> None:
+        from org.allbinary.input.motion.gesture.TouchMotionGestureFactory import TouchMotionGestureFactory
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from org.allbinary.string.CommonStrings import CommonStrings
+        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+        self.commonStrings: \CommonStrings = \CommonStrings.getInstance()
+        self.currentMotionGesture: \MotionGestureInput = TouchMotionGestureFactory.getInstance().NO_MOTION
+        self.isMouseGestureOccurring: \bool = False
+        self.motionGestureCollection: \BasicArrayList = BasicArrayListD()
+        if "signed" not in vars(self): self.signed: \CompleteMotionGestureListenerInterface = None
+
+
+    def __init__(self, signed: \CompleteMotionGestureListenerInterface) -> None:
+        \__class__._init_fields(self)
+        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
+        self.signed = signed
+
+
+    def onEvent(self, eventObject: \AllBinaryEventObject) -> None:
+        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+        ForcedLogUtil.log(self.commonStrings.NOT_IMPLEMENTED, self)
+
+
+    def onUpMotionGestureEvent(self, ev: \MotionGestureEvent) -> None:
+        self.onMotionGestureEvent(ev)
+
+
+    def onDownMotionGestureEvent(self, ev: \MotionGestureEvent) -> None:
+        self.onMotionGestureEvent(ev)
+
+
+    def onLeftMotionGestureEvent(self, ev: \MotionGestureEvent) -> None:
+        self.onMotionGestureEvent(ev)
+
+
+    def onRightMotionGestureEvent(self, ev: \MotionGestureEvent) -> None:
+        self.onMotionGestureEvent(ev)
+
+
+    def onDiagonalDownRightMotionGestureEvent(self, ev: \MotionGestureEvent) -> None:
+        self.onMotionGestureEvent(ev)
+
+
+    def onDiagonalDownLeftMotionGestureEvent(self, ev: \MotionGestureEvent) -> None:
+        self.onMotionGestureEvent(ev)
+
+
+    def onDiagonalUpRightMotionGestureEvent(self, ev: \MotionGestureEvent) -> None:
+        self.onMotionGestureEvent(ev)
+
+
+    def onDiagonalUpLeftMotionGestureEvent(self, ev: \MotionGestureEvent) -> None:
+        self.onMotionGestureEvent(ev)
+
+
+    def onPressedMotionGestureEvent(self, ev: \MotionGestureEvent) -> None:
+        from org.allbinary.input.motion.gesture.TouchMotionGestureFactory import \TouchMotionGestureFactory
+        self.isMouseGestureOccurring = True
+        self.currentMotionGesture = TouchMotionGestureFactory.getInstance().NO_MOTION
+        self.onMotionGestureEvent(ev)
+
+
+    def onScrolledMotionGestureEvent(self, motionGestureEvent: \MotionGestureEvent) -> None:
+        pass
+
+
+    def released(self, ev: \MotionGestureEvent) -> None:
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        try:
+            if self.isMouseGestureOccurring == False:
+                return
+            self.isMouseGestureOccurring = False
+            self.signed.onMotionGestureCompleted(self.motionGestureCollection)
+            self.motionGestureCollection.clear()
+        except Exception as e:
+            self.logUtil.put(str(StringMaker().append(self.commonStrings.EXCEPTION_LABEL).append(StringUtil.getInstance().toString(ev.getMotionGesture()))), self, "release", e)
+
+
+    def onMotionGestureEvent(self, ev: \MotionGestureEvent) -> None:
+        from org.allbinary.input.motion.gesture.MotionGestureInput import MotionGestureInput
+        from org.allbinary.input.motion.gesture.TouchMotionGestureFactory import \TouchMotionGestureFactory
+        if self.isMouseGestureOccurring == False:
+            return
+        motionGestureInput: \MotionGestureInput = ev.getMotionGesture()
+        if motionGestureInput == TouchMotionGestureFactory.getInstance().PRESSED:
+            self.onPressedMotionGestureEvent(ev)
+        elif motionGestureInput == TouchMotionGestureFactory.getInstance().RELEASED:
+            self.released(ev)
+        else:
+            if self.currentMotionGesture != motionGestureInput:
+                self.currentMotionGesture = motionGestureInput
+                self.motionGestureCollection.add(ev.getMotionGesture())
+# from org.allbinary.input.motion.gesture.MotionGestureInput import MotionGestureInput
+# from org.allbinary.input.motion.gesture.TouchMotionGestureFactory import TouchMotionGestureFactory
+# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+# from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+

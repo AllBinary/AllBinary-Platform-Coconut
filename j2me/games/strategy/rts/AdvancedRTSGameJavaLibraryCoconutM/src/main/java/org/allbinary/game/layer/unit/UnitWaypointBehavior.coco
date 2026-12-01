@@ -1,0 +1,372 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.unit
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_divide  # NOQA
+from java.lang.JavaRuntimeStatic import java_bases
+from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
+from org.allbinary.game.layer.waypoint.event.WaypointEventListenerInterface import WaypointEventListenerInterface
+
+
+@java_inherited_overloads
+class UnitWaypointBehavior(*java_bases(WaypointBehaviorBase, WaypointEventListenerInterface)):
+    def _java_defaults(self):
+        vars(self).setdefault("commonSeps", None)
+        vars(self).setdefault("unitWaypointStrings", None)
+        vars(self).setdefault("longWeaponRange", 0)
+        vars(self).setdefault("sensorAction", None)
+        vars(self).setdefault("completeTimeDelayHelper", None)
+        vars(self).setdefault("currentGeographicMapCellHistoryP", None)
+        vars(self).setdefault("lastPathGeographicMapCellPosition", None)
+        vars(self).setdefault("currentPathGeographicMapCellPosition", None)
+        vars(self).setdefault("FAKE_WAYPOINT_LAYER", None)
+        vars(self).setdefault("targetList", None)
+        vars(self).setdefault("possibleTargetList", None)
+        vars(self).setdefault("associatedAdvancedRTSGameLayer", None)
+        vars(self).setdefault("moving", False)
+        vars(self).setdefault("movingFromStopped", False)
+        vars(self).setdefault("waypointPathsListP", None)
+        vars(self).setdefault("currentTargetDistance", 0)
+        vars(self).setdefault("currentTargetLayerInterfaceP", None)
+        vars(self).setdefault("trackingWaypoint", False)
+        vars(self).setdefault("repeatedToLong", None)
+
+    def _init_fields(self) -> None:
+        from org.allbinary.game.layer.SensorActionFactory import SensorActionFactory
+        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
+        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
+        from org.allbinary.string.CommonSeps import CommonSeps
+        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+        self.commonSeps: \CommonSeps = \CommonSeps.getInstance()
+        self.unitWaypointStrings: \UnitWaypointStrings = \UnitWaypointStrings.getInstance()
+        self.longWeaponRange: \int = 0
+        self.sensorAction: \SensorAction = SensorActionFactory.getInstance().ATTACK
+        if "completeTimeDelayHelper" not in vars(self): self.completeTimeDelayHelper: \TimeDelayHelper = None
+        if "currentGeographicMapCellHistoryP" not in vars(self): self.currentGeographicMapCellHistoryP: \GeographicMapCellHistory = None
+        self.lastPathGeographicMapCellPosition: \GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+        self.currentPathGeographicMapCellPosition: \GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+        if "FAKE_WAYPOINT_LAYER" not in vars(self): self.FAKE_WAYPOINT_LAYER: \CollidableDestroyableDamageableLayer = None
+        if "targetList" not in vars(self): self.targetList: \BasicArrayList = None
+        if "possibleTargetList" not in vars(self): self.possibleTargetList: \BasicArrayList = None
+        if "associatedAdvancedRTSGameLayer" not in vars(self): self.associatedAdvancedRTSGameLayer: \UnitLayer = None
+        self.moving: \bool = False
+        self.movingFromStopped: \bool = False
+        self.waypointPathsListP: \BasicArrayList = BasicArrayListUtil.getInstance().getImmutableInstance()
+        self.currentTargetDistance: \int = 2147483647
+        self.currentTargetLayerInterfaceP: \CollidableDestroyableDamageableLayer = \CollidableDestroyableDamageableLayer.getNullInstance()
+        if "trackingWaypoint" not in vars(self): self.trackingWaypoint: \bool = False
+        self.repeatedToLong: \TimeDelayHelper = \TimeDelayHelper(22000)
+
+
+    def __init__(self, associatedAdvancedRTSGameLayer: \UnitLayer, fakeWaypoint: \CollidableDestroyableDamageableLayer) -> None:
+        \__class__._java_defaults(self)
+        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import \CollidableDestroyableDamageableLayer
+        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
+        from org.allbinary.time.TimeDelayHelper import \TimeDelayHelper
+        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        from org.allbinary.util.BasicArrayListUtil import \BasicArrayListUtil
+        super().__init__()
+        \__class__._init_fields(self)
+        self.associatedAdvancedRTSGameLayer = associatedAdvancedRTSGameLayer
+        self.completeTimeDelayHelper = \TimeDelayHelper(30000)
+        self.targetList = BasicArrayListD()
+        self.possibleTargetList = BasicArrayListD()
+        self.setWaypointPathsList(BasicArrayListUtil.getInstance().getImmutableInstance())
+        self.currentGeographicMapCellHistoryP = GeographicMapCellHistory()
+        self.FAKE_WAYPOINT_LAYER = fakeWaypoint
+
+
+    def initRange(self, weaponRange: \int) -> None:
+        self.longWeaponRange = \int(weaponRange / 2)
+
+
+    def onEvent(self, eventObject: \AllBinaryEventObject) -> None:
+        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+        from org.allbinary.logic.util.event.EventStrings import EventStrings
+        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
+
+
+    # throws Exception
+    def onWaypointEvent(self, \event: \RTSLayerEvent) -> None:
+        from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
+        from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
+        advancedRTSGameLayer: \AdvancedRTSGameLayer = \event.getRtsLayer()
+        self.associatedAdvancedRTSGameLayer.waypointLogHelperP.onWaypointEvent(self.associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
+        if java_predicate(self.associatedAdvancedRTSGameLayer, "isSelected"):
+            self.addWaypointFromUser(advancedRTSGameLayer)
+        elif advancedRTSGameLayer.shouldAddWaypointFromBuilding():
+            self.addWaypointFromBuilding(advancedRTSGameLayer)
+
+
+    # throws Exception
+    def addWaypointFromUser(self, advancedRTSGameLayer: \AdvancedRTSGameLayer) -> None:
+        from org.allbinary.game.layer.AdvancedRTSGameLayer import \AdvancedRTSGameLayer
+        pass
+
+
+    # throws Exception
+    def addWaypointFromBuilding(self, advancedRTSGameLayer: \AdvancedRTSGameLayer) -> None:
+        from org.allbinary.game.input.form.PrimaryWaypointHelper import PrimaryWaypointHelper
+        from org.allbinary.game.layer.AdvancedRTSGameLayer import \AdvancedRTSGameLayer
+        if advancedRTSGameLayer == PrimaryWaypointHelper.getInstance().getWaypointLayer() or advancedRTSGameLayer.getParentLayer() == self.associatedAdvancedRTSGameLayer.getParentLayer():
+            if not (self.targetList.contains(advancedRTSGameLayer)):
+                self.associatedAdvancedRTSGameLayer.waypointLogHelperP.addWaypointFromBuilding(self.associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
+                if java_predicate(advancedRTSGameLayer, "isDestroyed"):
+                    raise Exception("Trying to add a dead: " + \str(advancedRTSGameLayer))
+                self.targetList.add(advancedRTSGameLayer)
+                self.associatedAdvancedRTSGameLayer.waypointLogHelperP.addWaypointFromBuildingList(self.associatedAdvancedRTSGameLayer, advancedRTSGameLayer, self.targetList)
+
+
+    def isWaypointListEmptyOrOnlyTargets(self) -> \bool:
+        return False
+
+
+    # throws Exception
+    def insertWaypoint(self, index: \int, rtsLayer: \CollidableDestroyableDamageableLayer) -> \bool:
+        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import \CollidableDestroyableDamageableLayer
+        if self.canInsertWaypoint(index, rtsLayer):
+            self.associatedAdvancedRTSGameLayer.waypointLogHelperP.insertWaypoint(self.associatedAdvancedRTSGameLayer, index, rtsLayer, self.getName())
+            if java_predicate(rtsLayer, "isDestroyed"):
+                raise Exception("Trying to add a dead: " + \str(rtsLayer))
+            self.targetList.addAt(index, rtsLayer)
+            self.associatedAdvancedRTSGameLayer.waypointLogHelperP.insertWaypointList(self.associatedAdvancedRTSGameLayer, index, rtsLayer, self.getName(), self.targetList)
+            return True
+        return False
+
+
+    def move(self) -> None:
+        if java_predicate(self, "isMoving"):
+            self.setMovingFromStopped(False)
+        else:
+            self.setMovingFromStopped(True)
+        self.setMoving(False)
+
+
+    # throws Exception
+    def setRandomGeographicMapCellHistory(self, pathsList: \BasicArrayList) -> None:
+        from org.allbinary.util.BasicArrayList import BasicArrayList
+        from org.allbinary.util.BasicArrayListUtil import \BasicArrayListUtil
+        size: \int = pathsList.size()
+        self.associatedAdvancedRTSGameLayer.waypointLogHelperP.setRandomGeographicMapCellHistoryList(self.associatedAdvancedRTSGameLayer, pathsList)
+        if size > 0:
+            geographicMapCellPositionBasicArrayList: \BasicArrayList = BasicArrayListUtil.getInstance().getRandom(pathsList)
+            self.setGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList)
+
+
+    # throws Exception
+    def setGeographicMapCellHistoryPath(self, geographicMapCellPositionBasicArrayList: \BasicArrayList) -> None:
+        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
+        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import \SimpleGeographicMapCellPositionFactory
+        from org.allbinary.util.BasicArrayList import \BasicArrayList
+        self.lastPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+        if self.associatedAdvancedRTSGameLayer.showMoreCaptionStates:
+            self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings.PATHING, BasicColorFactory.getInstance().GREEN)
+        self.currentGeographicMapCellHistoryP.init()
+        self.associatedAdvancedRTSGameLayer.init(self.currentGeographicMapCellHistoryP, geographicMapCellPositionBasicArrayList)
+        self.setTrackingWaypoint(True)
+        self.getCompleteTimeDelayHelper().setStartTimeTNT()
+
+
+    def canInsertWaypoint(self, index: \int, rtsLayer: \CollidableDestroyableDamageableLayer) -> \bool:
+        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import \CollidableDestroyableDamageableLayer
+        if self.targetList.size() > 4:
+            pass
+        elif self.targetList.contains(rtsLayer):
+            pass
+        else:
+            return True
+        return False
+
+
+    # throws Exception
+    def addBuildingChase(self, allbinaryLayer: \AllBinaryLayer, cellPosition: \GeographicMapCellPosition) -> None:
+        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+        pass
+
+
+    # throws Exception
+    def moveAwayFromBuilding(self, buildingLayer: \BuildingLayer) -> None:
+        from org.allbinary.game.layer.building.BuildingLayer import BuildingLayer
+        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import \CollidableDestroyableDamageableLayer
+        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import \GeographicMapCellPosition
+        from org.allbinary.util.BasicArrayList import \BasicArrayList
+        geographicMapCellPosition: \GeographicMapCellPosition = self.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition()
+        list_: \BasicArrayList = buildingLayer.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
+        if list_.contains(geographicMapCellPosition):
+            if self.insertWaypoint(0, self.FAKE_WAYPOINT_LAYER):
+                self.associatedAdvancedRTSGameLayer.waypointLogHelperP.moveAwayFromBuilding(self.associatedAdvancedRTSGameLayer)
+                self.setCurrentTargetLayerInterface(self.FAKE_WAYPOINT_LAYER)
+                pathsList: \BasicArrayList = buildingLayer.getMoveOutOfBuildAreaPath(geographicMapCellPosition)
+                self.associatedAdvancedRTSGameLayer.setClosestGeographicMapCellHistory(pathsList)
+
+
+    def needToMove(self) -> \bool:
+        from org.allbinary.game.layer.SensorActionFactory import \SensorActionFactory
+        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import \CollidableDestroyableDamageableLayer
+        from org.allbinary.logic.communication.log.ForcedLogUtil import \ForcedLogUtil
+        self.associatedAdvancedRTSGameLayer.waypointLogHelperP.needToMove(self.associatedAdvancedRTSGameLayer, self)
+        if java_predicate(self, "isTrackingWaypoint") or self.sensorAction == SensorActionFactory.getInstance().EVADE or (self.currentTargetLayerInterfaceP != \CollidableDestroyableDamageableLayer.getNullInstance() and self.getCurrentTargetDistance() >= self.longWeaponRange + self.currentTargetLayerInterfaceP.getHalfHeight()):
+            self.repeatedToLong.setStartTimeTNT()
+            return True
+        if java_predicate(self.repeatedToLong, "isTimeTNT"):
+            message: \str = "Repeating too long: " + \str(self.getMovementLogicAsString())
+            ForcedLogUtil.log(message, self.associatedAdvancedRTSGameLayer)
+        return False
+
+
+    def getMovementLogicAsString(self) -> \str:
+        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import \CollidableDestroyableDamageableLayer
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        stringBuffer: \StringMaker = \StringMaker()
+        stringBuffer.append("isTrackingWaypoint: ")
+        stringBuffer.appendboolean(java_predicate(self, "isTrackingWaypoint"))
+        stringBuffer.append(" sensorAction: ")
+        stringBuffer.append(self.sensorAction.name)
+        stringBuffer.append(" getCurrentTargetLayerInterface: ")
+        stringBuffer.append(StringUtil.getInstance().toString(self.currentTargetLayerInterfaceP))
+        if self.currentTargetLayerInterfaceP != \CollidableDestroyableDamageableLayer.getNullInstance():
+            stringBuffer.append(" Target Range: ")
+            stringBuffer.appendint(self.getCurrentTargetDistance())
+            stringBuffer.append(" >= ")
+            stringBuffer.appendint(\int(self.longWeaponRange + self.currentTargetLayerInterfaceP.getHalfHeight()))
+        return \str(stringBuffer)
+
+
+    def isMovingFromStopped(self) -> \bool:
+        return self.movingFromStopped
+
+
+    def setMovingFromStopped(self, movingFromStopped: \bool) -> None:
+        self.movingFromStopped = movingFromStopped
+
+
+    def setWaypointPathsList(self, waypointPathsList: \BasicArrayList) -> None:
+        from org.allbinary.util.BasicArrayList import \BasicArrayList
+        self.waypointPathsListP = waypointPathsList
+
+
+    def getWaypointPathsList(self) -> \BasicArrayList:
+        from org.allbinary.util.BasicArrayList import \BasicArrayList
+        return self.waypointPathsListP
+
+
+    def isMoving(self) -> \bool:
+        return self.moving
+
+
+    def setMoving(self, moving: \bool) -> None:
+        self.moving = moving
+
+
+    def isTrackingWaypoint(self) -> \bool:
+        return self.trackingWaypoint
+
+
+    def getPossibleTargetList(self) -> \BasicArrayList:
+        from org.allbinary.util.BasicArrayList import \BasicArrayList
+        return self.possibleTargetList
+
+
+    def setLastPathGeographicMapCellPosition(self, lastPathGeographicMapCellPosition: \GeographicMapCellPosition) -> None:
+        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import \GeographicMapCellPosition
+        self.lastPathGeographicMapCellPosition = lastPathGeographicMapCellPosition
+
+
+    def getLastPathGeographicMapCellPosition(self) -> \GeographicMapCellPosition:
+        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import \GeographicMapCellPosition
+        return self.lastPathGeographicMapCellPosition
+
+
+    def setCurrentPathGeographicMapCellPosition(self, currentPathGeographicMapCellPosition: \GeographicMapCellPosition) -> None:
+        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import \GeographicMapCellPosition
+        self.currentPathGeographicMapCellPosition = currentPathGeographicMapCellPosition
+
+
+    def getCurrentPathGeographicMapCellPosition(self) -> \GeographicMapCellPosition:
+        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import \GeographicMapCellPosition
+        return self.currentPathGeographicMapCellPosition
+
+
+    def setSensorAction(self, sensorAction: \SensorAction) -> None:
+        from org.allbinary.game.layer.SensorAction import SensorAction
+        self.sensorAction = sensorAction
+
+
+    def getSensorAction(self) -> \SensorAction:
+        from org.allbinary.game.layer.SensorAction import \SensorAction
+        return self.sensorAction
+
+
+    def setCurrentTargetLayerInterface(self, currentTargetLayerInterface: \CollidableDestroyableDamageableLayer) -> None:
+        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import \CollidableDestroyableDamageableLayer
+        self.currentTargetLayerInterfaceP = currentTargetLayerInterface
+
+
+    def getCurrentTargetLayerInterface(self) -> \CollidableDestroyableDamageableLayer:
+        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import \CollidableDestroyableDamageableLayer
+        return self.currentTargetLayerInterfaceP
+
+
+    def setCurrentTargetDistance(self, currentTargetDistance: \int) -> None:
+        self.currentTargetDistance = currentTargetDistance
+
+
+    def getCurrentTargetDistance(self) -> \int:
+        return self.currentTargetDistance
+
+
+    def getCompleteTimeDelayHelper(self) -> \TimeDelayHelper:
+        from org.allbinary.time.TimeDelayHelper import \TimeDelayHelper
+        return self.completeTimeDelayHelper
+
+
+    def getCurrentGeographicMapCellHistory(self) -> \GeographicMapCellHistory:
+        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import \GeographicMapCellHistory
+        return self.currentGeographicMapCellHistoryP
+
+
+    def setTrackingWaypoint(self, trackingWaypoint: \bool) -> None:
+        self.trackingWaypoint = trackingWaypoint
+# from org.allbinary.game.input.form.PrimaryWaypointHelper import PrimaryWaypointHelper
+# from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
+# from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
+# from org.allbinary.game.layer.SensorAction import SensorAction
+# from org.allbinary.game.layer.SensorActionFactory import SensorActionFactory
+# from org.allbinary.game.layer.building.BuildingLayer import BuildingLayer
+# from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
+# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
+# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+# from org.allbinary.logic.util.event.EventStrings import EventStrings
+# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
+# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+# from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
+# from org.allbinary.string.CommonSeps import CommonSeps
+# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+from org.allbinary.game.layer.unit.UnitWaypointStrings import UnitWaypointStrings
+

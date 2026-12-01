@@ -1,0 +1,59 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.image
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class ImageTypeUtil:
+    SINGLETON: \ImageTypeUtil = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        self.PNG: \str = "png"
+        self.JPG: \str = "jpg"
+        self.GIF: \str = "gif"
+        self.list_: \BasicArrayList = BasicArrayListD()
+
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+        self.list_.add(self.JPG)
+        self.list_.add(self.GIF)
+        self.list_.add(self.PNG)
+
+
+    def isSupported(self, mediaFileType: \str) -> bool:
+        mediaFileType = mediaFileType.lower()
+        for index in range(self.list_.size() - 1, 0 - 1, -1):
+            name: \str = self.list_.get(index)
+            if ((mediaFileType > name) - (mediaFileType < name)) == 0:
+                return True
+        return False
+
+
+    @staticmethod
+    def getInstance() -> \ImageTypeUtil:
+        return ImageTypeUtil.SINGLETON
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+
+
+def _ImageTypeUtil_SINGLETON() -> object:
+    return ImageTypeUtil()
+
+lazy_static(ImageTypeUtil, "SINGLETON", _ImageTypeUtil_SINGLETON)
+

@@ -1,0 +1,48 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.control.search
+
+from __future__ import annotations
+
+
+
+class SearchData:
+    TOTAL_NUMBER_PAGES: \str = "SEARCHDATA_TOTALNUMBEROFPAGES"
+    TOTAL_NUMBER_ITEMS_ON_THIS_PAGE: \str = "SEARCHDATA_TOTALNUMBEROFITEMSONTHISPAGE"
+    TOTAL_NUMBER_ITEMS: \str = "SEARCHDATA_TOTALNUMBEROFITEMS"
+    DEFAULT_PAGE_LENGTH: \int = 10
+    GENERATESTATICPAGES: \str = "Generate Static Pages"
+    SEARCHBYSUMMARY: \str = "Search By Summary"
+    SEARCHBYDESCRIPTION: \str = "Search By Description"
+    SEARCHBYCATEGORY: \str = "Search By Category"
+    SEARCHCATEGORIES: \str = "Search Categories"
+    FILENAME: \str = "SEARCHDATA_BASEFILENAME"
+    COLUMNNAME: \str = "COLUMN_NAME"
+    COLUMNVALUE: \str = "COLUMN_VALUE"
+    PARAMS: \str = "SEARCHDATA_PARAMS"
+    LENGTH: \str = "SEARCHDATA_LENGTH"
+    ORDER: \str = "SEARCHDATA_ORDER"
+    PAGE: \str = "SEARCHDATA_PAGE"
+    FIELDS: \str = "SEARCHDATA_FIELDS"
+    FIELD: \str = "SEARCHDATA_FIELD"
+    SORTBY: \str = "SEARCHDATA_SORTBY"
+    TYPE: \str = "SEARCHDATA_TYPE"
+    PAGE_INFO: \str = "pageInfo"
+    SEARCH: \str = "search"
+    MAKEPUBLIC: \str = "Make Public"
+
+
+    def __init__(self) -> None:
+        pass
+

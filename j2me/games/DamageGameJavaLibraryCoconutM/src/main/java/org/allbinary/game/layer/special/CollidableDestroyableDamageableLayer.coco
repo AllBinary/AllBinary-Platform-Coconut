@@ -1,0 +1,372 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.special
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_super_call
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import lazy_static
+from java.lang.JavaRuntimeStatic import java_bases
+from org.allbinary.game.combat.damage.DamageableInterface import DamageableInterface
+from org.allbinary.game.combat.destroy.DestroyableInterface import DestroyableInterface
+from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
+from org.allbinary.game.layer.pickup.PickupCompositeInterface import PickupCompositeInterface
+from org.allbinary.game.layer.special.SpecialGameInputInterface import SpecialGameInputInterface
+
+
+@java_inherited_overloads
+class CollidableDestroyableDamageableLayer(*java_bases(CollidableCompositeLayer, DestroyableInterface, DamageableInterface, PickupCompositeInterface, SpecialGameInputInterface)):
+    NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER: \object = None
+    READYFOREXPLOSION: \str = "ReadyForExplosion: "
+    def _java_defaults(self):
+        vars(self).setdefault("groupInterface", None)
+        vars(self).setdefault("readyForExplosion", False)
+        vars(self).setdefault("initWidth", 0)
+        vars(self).setdefault("initHeight", 0)
+        vars(self).setdefault("initX", 0)
+        vars(self).setdefault("initY", 0)
+        vars(self).setdefault("initZ", 0)
+        vars(self).setdefault("partInterfaceArrayP", None)
+        vars(self).setdefault("pickupBehavior", None)
+        vars(self).setdefault("allBinaryGameLayerManagerP", None)
+        vars(self).setdefault("isDraggable", False)
+        vars(self).setdefault("isDragged", False)
+        vars(self).setdefault("isDropped", False)
+
+    def _init_fields(self) -> None:
+        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
+        from org.allbinary.game.part.PartInterfaceUtil import PartInterfaceUtil
+        if "groupInterface" not in vars(self): self.groupInterface: list[\Group] = None
+        if "readyForExplosion" not in vars(self): self.readyForExplosion: \bool = False
+        if "initWidth" not in vars(self): self.initWidth: \int = 0
+        if "initHeight" not in vars(self): self.initHeight: \int = 0
+        if "initX" not in vars(self): self.initX: \int = 0
+        if "initY" not in vars(self): self.initY: \int = 0
+        if "initZ" not in vars(self): self.initZ: \int = 0
+        self.partInterfaceArrayP: list[\PartInterface] = PartInterfaceUtil.getZeroArray()
+        if "pickupBehavior" not in vars(self): self.pickupBehavior: \PickupBehavior = None
+        self.allBinaryGameLayerManagerP: \AllBinaryGameLayerManager = \AllBinaryGameLayerManager.getNullInstance()
+        self.isDraggable: \bool = False
+        self.isDragged: \bool = False
+        self.isDropped: \bool = False
+
+
+    @staticmethod
+    def getNullInstance() -> \CollidableDestroyableDamageableLayer:
+        from org.allbinary.game.identification.BasicGroupFactory import BasicGroupFactory
+        from org.allbinary.graphics.RectangleFactory import RectangleFactory
+        from org.allbinary.logic.NullUtil import NullUtil
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        from org.allbinary.view.ViewPositionBase import ViewPositionBase
+        if CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER == NullUtil.getInstance().NULL_OBJECT:
+            CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = CollidableDestroyableDamageableLayer(BasicGroupFactory.getInstance().NONE_ARRAY, StringUtil.getInstance().EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION)
+        return CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER
+
+
+    def __init__(self, groupInterface: list[\Group], name: \str, layerInfo: \Rectangle, viewPosition: \ViewPositionBase) -> None:
+        \__class__._java_defaults(self)
+        from org.allbinary.game.collision.CollidableNeverCollideBehaviorFactory import CollidableNeverCollideBehaviorFactory
+        from org.allbinary.game.identification.Group import Group
+        from org.allbinary.game.layer.pickup.PickupBehavior import PickupBehavior
+        from org.allbinary.graphics.Rectangle import Rectangle
+        from org.allbinary.view.ViewPositionBase import \ViewPositionBase
+        super().__init__(name, layerInfo, viewPosition, CollidableNeverCollideBehaviorFactory.getInstance())
+        \__class__._init_fields(self)
+        self.initWidth = layerInfo.getWidth()
+        self.initHeight = layerInfo.getHeight()
+        self.groupInterface = groupInterface
+        self.pickupBehavior = \PickupBehavior.getNullInstance()
+
+
+    # throws Exception
+    def initPosition(self) -> None:
+        self.setPosition(self.initX, self.initY, self.initZ)
+
+
+    # throws Exception
+    def initPositionXYZ(self, x: \int, y: \int, z: \int) -> None:
+        self.initX = x
+        self.initY = y
+        self.initZ = z
+
+
+    def paint(self, \graphics: \Graphics) -> None:
+        from javax.microedition.lcdui.Graphics import Graphics
+        java_super_call(super(), "paint", \graphics)
+
+
+    # throws Exception
+    def \damage(self, \damage: \int, damageType: \int) -> None:
+        raise Exception(self.commonStrings.NOT_IMPLEMENTED)
+
+
+    # throws Exception
+    def getDamage(self, damageType: \int) -> \int:
+        raise Exception(self.commonStrings.NOT_IMPLEMENTED)
+
+
+    # throws Exception
+    def isDestroyed(self) -> \bool:
+        raise Exception(self.commonStrings.NOT_IMPLEMENTED)
+
+
+    def getGroupInterface(self) -> list[\Group]:
+        from org.allbinary.game.identification.Group import \Group
+        return self.groupInterface
+
+
+    def setGroupInterface(self, teamInterface: list[\Group]) -> None:
+        from org.allbinary.game.identification.Group import \Group
+        self.groupInterface = teamInterface
+
+
+    # throws Exception
+    def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager: \AllBinaryGameLayerManager) -> None:
+        from org.allbinary.game.layer.AllBinaryGameLayerManager import \AllBinaryGameLayerManager
+        self.allBinaryGameLayerManagerP = allBinaryGameLayerManager
+        if self.allBinaryGameLayerManagerP is None:
+            raise RuntimeError()
+
+
+    def isReadyForExplosion(self) -> \bool:
+        return self.readyForExplosion
+
+
+    def setReadyForExplosion(self, isReadyForExplosion: \bool) -> None:
+        self.readyForExplosion = isReadyForExplosion
+
+
+    def getInitWidth(self) -> \int:
+        return self.initWidth
+
+
+    def getInitHeight(self) -> \int:
+        return self.initHeight
+
+
+    def getInitX(self) -> \int:
+        return self.initX
+
+
+    def getInitY(self) -> \int:
+        return self.initY
+
+
+    # throws Exception
+    def up(self) -> None:
+        pass
+
+
+    # throws Exception
+    def down(self) -> None:
+        pass
+
+
+    # throws Exception
+    def right(self) -> None:
+        pass
+
+
+    # throws Exception
+    def left(self) -> None:
+        pass
+
+
+    # throws Exception
+    def strafeLeft(self) -> None:
+        pass
+
+
+    # throws Exception
+    def strafeRight(self) -> None:
+        pass
+
+
+    # throws Exception
+    def fire(self, layerManager: \AllBinaryLayerManager, gameKeyEvent: \GameKeyEvent) -> None:
+        from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
+        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+        pass
+
+
+    # throws Exception
+    def special1(self, layerManager: \AllBinaryLayerManager, gameKeyEvent: \GameKeyEvent) -> None:
+        from org.allbinary.game.input.event.GameKeyEvent import \GameKeyEvent
+        from org.allbinary.layer.AllBinaryLayerManager import \AllBinaryLayerManager
+        pass
+
+
+    # throws Exception
+    def special2(self, layerManager: \AllBinaryLayerManager, gameKeyEvent: \GameKeyEvent) -> None:
+        from org.allbinary.game.input.event.GameKeyEvent import \GameKeyEvent
+        from org.allbinary.layer.AllBinaryLayerManager import \AllBinaryLayerManager
+        pass
+
+
+    # throws Exception
+    def special3(self, layerManager: \AllBinaryLayerManager, gameKeyEvent: \GameKeyEvent) -> None:
+        from org.allbinary.game.input.event.GameKeyEvent import \GameKeyEvent
+        from org.allbinary.layer.AllBinaryLayerManager import \AllBinaryLayerManager
+        pass
+
+
+    # throws Exception
+    def special4(self, layerManager: \AllBinaryLayerManager, gameKeyEvent: \GameKeyEvent) -> None:
+        from org.allbinary.game.input.event.GameKeyEvent import \GameKeyEvent
+        from org.allbinary.layer.AllBinaryLayerManager import \AllBinaryLayerManager
+        pass
+
+
+    # throws Exception
+    def special5(self, layerManager: \AllBinaryLayerManager, gameKeyEvent: \GameKeyEvent) -> None:
+        from org.allbinary.game.input.event.GameKeyEvent import \GameKeyEvent
+        from org.allbinary.layer.AllBinaryLayerManager import \AllBinaryLayerManager
+        pass
+
+
+    # throws Exception
+    def upAnalog(self, yAnalogValue: \int) -> None:
+        pass
+
+
+    # throws Exception
+    def downAnalog(self, yAnalogValue: \int) -> None:
+        pass
+
+
+    # throws Exception
+    def rightAnalog(self, xAnalogValue: \int) -> None:
+        pass
+
+
+    # throws Exception
+    def leftAnalog(self, xAnalogValue: \int) -> None:
+        pass
+
+
+    # throws Exception
+    def rightTrigger(self, layerManager: \AllBinaryLayerManager, gameKeyEvent: \GameKeyEvent, xAnalogValue: \int) -> None:
+        from org.allbinary.game.input.event.GameKeyEvent import \GameKeyEvent
+        from org.allbinary.layer.AllBinaryLayerManager import \AllBinaryLayerManager
+        pass
+
+
+    # throws Exception
+    def leftTrigger(self, layerManager: \AllBinaryLayerManager, gameKeyEvent: \GameKeyEvent, xAnalogValue: \int) -> None:
+        from org.allbinary.game.input.event.GameKeyEvent import \GameKeyEvent
+        from org.allbinary.layer.AllBinaryLayerManager import \AllBinaryLayerManager
+        pass
+
+
+    def onDestroyed(self, destroyedEvent: \DestroyedEvent) -> None:
+        from org.allbinary.game.combat.destroy.event.DestroyedEvent import DestroyedEvent
+        pass
+
+
+    def getPickupBehavior(self) -> \PickupBehavior:
+        from org.allbinary.game.layer.pickup.PickupBehavior import \PickupBehavior
+        return self.pickupBehavior
+
+
+    def setPickupBehavior(self, pickupBehavior: \PickupBehavior) -> None:
+        from org.allbinary.game.layer.pickup.PickupBehavior import \PickupBehavior
+        self.pickupBehavior = pickupBehavior
+
+
+    # throws Exception
+    def addPart(self, pickedUpLayerInterfaceFactoryInterface: \PickedUpLayerInterfaceFactoryInterface) -> None:
+        from org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface import PickedUpLayerInterfaceFactoryInterface
+        pass
+
+
+    def setPartInterfaceArray(self, partInterfaceArray: list[\PartInterface]) -> None:
+        from org.allbinary.game.part.PartInterface import PartInterface
+        self.partInterfaceArrayP = partInterfaceArray
+
+
+    def getPartInterfaceArray(self) -> list[\PartInterface]:
+        from org.allbinary.game.part.PartInterface import \PartInterface
+        return self.partInterfaceArrayP
+
+
+    def toStringAppend(self, stringBuffer: \StringMaker) -> None:
+        from org.allbinary.game.identification.Group import \Group
+        from org.allbinary.game.layer.pickup.PickupBehavior import \PickupBehavior
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        from org.allbinary.math.PositionStrings import PositionStrings
+        from org.allbinary.string.CommonSeps import CommonSeps
+        commonSeps: \CommonSeps = \CommonSeps.getInstance()
+        positionStrings: \PositionStrings = \PositionStrings.getInstance()
+        java_super_call(super(), "toStringAppend", stringBuffer)
+        stringBuffer.append(commonSeps.NEW_LINE)
+        groupInterfaceArray: list[\Group] = self.getGroupInterface()
+        size: \int = len(groupInterfaceArray)
+        for index in range(0, size):
+            stringBuffer.append(\str(groupInterfaceArray[index]))
+            stringBuffer.append(commonSeps.COMMA)
+        pickupBehavior: \PickupBehavior = self.getPickupBehavior()
+        if pickupBehavior is not None:
+            stringBuffer.append(commonSeps.NEW_LINE)
+            stringBuffer.append(\str(pickupBehavior))
+        stringBuffer.append(commonSeps.NEW_LINE)
+        stringBuffer.append(CollidableDestroyableDamageableLayer.READYFOREXPLOSION)
+        stringBuffer.appendboolean(self.readyForExplosion)
+        stringBuffer.append(commonSeps.NEW_LINE)
+        stringBuffer.append(self.commonStrings.INIT)
+        stringBuffer.append(commonSeps.SPACE)
+        stringBuffer.append(positionStrings.X_LABEL)
+        stringBuffer.appendint(self.initX)
+        stringBuffer.append(positionStrings.Y_LABEL)
+        stringBuffer.appendint(self.initX)
+        stringBuffer.append(positionStrings.Z_LABEL)
+        stringBuffer.appendint(self.initZ)
+
+
+    def toString(self) -> \str:
+        from org.allbinary.logic.string.StringMaker import \StringMaker
+        stringBuffer: \StringMaker = \StringMaker()
+        self.toStringAppend(stringBuffer)
+        return \str(stringBuffer)
+
+    def __str__(self) -> \str:
+        return self.toString()
+# from javax.microedition.lcdui.Graphics import Graphics
+# from org.allbinary.game.collision.CollidableNeverCollideBehaviorFactory import CollidableNeverCollideBehaviorFactory
+# from org.allbinary.game.combat.destroy.event.DestroyedEvent import DestroyedEvent
+# from org.allbinary.game.identification.BasicGroupFactory import BasicGroupFactory
+# from org.allbinary.game.identification.Group import Group
+# from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
+# from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
+# from org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface import PickedUpLayerInterfaceFactoryInterface
+# from org.allbinary.game.layer.pickup.PickupBehavior import PickupBehavior
+# from org.allbinary.game.part.PartInterface import PartInterface
+# from org.allbinary.game.part.PartInterfaceUtil import PartInterfaceUtil
+# from org.allbinary.graphics.Rectangle import Rectangle
+# from org.allbinary.graphics.RectangleFactory import RectangleFactory
+# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+# from org.allbinary.logic.NullUtil import NullUtil
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.math.PositionStrings import PositionStrings
+# from org.allbinary.string.CommonSeps import CommonSeps
+# from org.allbinary.view.ViewPositionBase import ViewPositionBase
+
+
+def _CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER() -> \object:
+    from org.allbinary.logic.NullUtil import \NullUtil
+    return NullUtil.getInstance().NULL_OBJECT
+
+lazy_static(CollidableDestroyableDamageableLayer, "NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER", _CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER)
+

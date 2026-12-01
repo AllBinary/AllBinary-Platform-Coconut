@@ -1,0 +1,103 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package taghelpers
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_bases
+from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
+from taghelpers.ViewHelper import ViewHelper
+
+
+@java_inherited_overloads
+class ValidationViewHelper(*java_bases(ViewHelper, ValidationComponentInterface)):
+    def _java_defaults(self):
+        vars(self).setdefault("logUtil", None)
+        vars(self).setdefault("viewInterface", None)
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+        if "viewInterface" not in vars(self): self.viewInterface: \ValidationComponentInterface = None
+
+
+    def __init__(self, hashMap: \HashMap, pageContext: \PageContext) -> None:
+        \__class__._java_defaults(self)
+        from java.util.HashMap import HashMap
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        super().__init__(hashMap, pageContext)
+        \__class__._init_fields(self)
+        self.viewInterface = self.getViewObject()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
+
+
+    def isValid(self) -> bool:
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import \LogConfigTypeFactory
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
+        try:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+                self.logUtil.putF("Started", self, self.commonStrings.IS_VALID)
+            return java_predicate(self.viewInterface, "isValid")
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.IS_VALID, e)
+            return False
+
+
+    def validationInfo(self) -> str:
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import \LogConfigTypeFactory
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
+        try:
+            return self.viewInterface.validationInfo()
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, "validationInfo()", e)
+            return "Unknown Validation Error"
+
+
+    def toValidationInfoDoc(self) -> \Document:
+        from org.w3c.dom.Document import Document
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import \LogConfigTypeFactory
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
+        try:
+            return self.viewInterface.toValidationInfoDoc()
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, "toValidationInfoDoc()", e)
+            return None
+
+
+    def toValidationInfoNode(self, document: \Document) -> \Node:
+        from org.w3c.dom.Document import \Document
+        from org.w3c.dom.Node import Node
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import \LogConfigTypeFactory
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
+        try:
+            return self.viewInterface.toValidationInfoNode(document)
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, "toValidationInfoNode()", e)
+            return None
+# from java.util.HashMap import HashMap
+# from javax.servlet.jsp.PageContext import PageContext
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.w3c.dom.Document import Document
+# from org.w3c.dom.Node import Node
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+

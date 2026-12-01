@@ -1,0 +1,95 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.control.search
+
+from __future__ import annotations
+
+
+
+class TableSearchRequest:
+
+    def _init_fields(self) -> None:
+        if "xslFile" not in vars(self): self.xslFile: \str = None
+        if "pageName" not in vars(self): self.pageName: \str = None
+        if "contentType" not in vars(self): self.contentType: \str = None
+        if "keywords" not in vars(self): self.keywords: \str = None
+        if "searchParams" not in vars(self): self.searchParams: \SearchParams = None
+
+
+    def __init__(self, keywords: \str, searchParams: \SearchParams, xslFile: \str, contentType: \str) -> None:
+        \__class__._init_fields(self)
+        self.keywords = keywords
+        self.searchParams = searchParams
+        self.xslFile = xslFile
+        self.pageName = self.pageName
+        self.contentType = contentType
+
+
+    def setKeywords(self, value: \str) -> None:
+        self.keywords = value
+
+
+    def setParams(self, searchParams: \SearchParams) -> None:
+        self.searchParams = searchParams
+
+
+    def setXslFile(self, value: \str) -> None:
+        self.xslFile = value
+
+
+    def setFileBaseName(self, value: \str) -> None:
+        self.pageName = value
+
+
+    def setContentType(self, value: \str) -> None:
+        self.contentType = value
+
+
+    def getKeywords(self) -> \str:
+        return self.keywords
+
+
+    def getParams(self) -> \SearchParams:
+        return self.searchParams
+
+
+    # throws Exception
+    def getXslFile(self) -> \str:
+        from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
+        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
+        path: \str = \str(URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH) + self.xslFile
+        return path
+
+
+    def getFileBaseName(self) -> \str:
+        return self.pageName
+
+
+    def getContentType(self) -> \str:
+        return self.contentType
+
+
+    # throws Exception
+    def getFileBaseNameNode(self, document: \Document) -> \Node:
+        from org.allbinary.logic.control.search.SearchData import SearchData
+        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
+        from org.w3c.dom.Document import Document
+        from org.w3c.dom.Node import Node
+        return ModDomHelper.createNameValueNodes(document, SearchData.FILENAME, self.getFileBaseName())
+# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
+# from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
+# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
+# from org.w3c.dom.Document import Document
+# from org.w3c.dom.Node import Node
+

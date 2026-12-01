@@ -1,0 +1,59 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class CanvasTrimUtil:
+    instance: \CanvasTrimUtil = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+        self.stringUtil: \StringUtil = \StringUtil.getInstance()
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    @staticmethod
+    def getInstance() -> \CanvasTrimUtil:
+        return CanvasTrimUtil.instance
+
+
+    # throws IOException
+    def process(self, imageProcessorInput: \ImageProcessorInput, cutCanvasFromLeftReduction: \int, cutCanvasFromTopReduction: \int, cutCanvasFromRightReduction: \int, cutCanvasFromBottomReduction: \int, visitor: \ImageProcessedVisitor) -> None:
+        bufferedImageArray: list[\BufferedImage] = imageProcessorInput.getBufferedImageArray()
+        subBufferedImageArray: list[\BufferedImage] = [None] * (len(bufferedImageArray))
+        size: \int = len(bufferedImageArray)
+        bufferedImage: \BufferedImage = None
+        for index in range(0, size):
+            bufferedImage = bufferedImageArray[index]
+            subBufferedImageArray[index] = bufferedImage.getSubimage(cutCanvasFromLeftReduction, cutCanvasFromTopReduction, bufferedImage.getWidth() - cutCanvasFromLeftReduction - cutCanvasFromRightReduction, bufferedImage.getHeight() - cutCanvasFromTopReduction - cutCanvasFromBottomReduction)
+            visitor.visit(subBufferedImageArray[index], self.stringUtil.EMPTY_STRING, index)
+# from java.awt.image.BufferedImage import BufferedImage
+# from java.io.IOException import IOException
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.string.StringUtil import StringUtil
+
+
+def _CanvasTrimUtil_instance() -> object:
+    return CanvasTrimUtil()
+
+lazy_static(CanvasTrimUtil, "instance", _CanvasTrimUtil_instance)
+

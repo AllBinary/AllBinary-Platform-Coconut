@@ -1,0 +1,23 @@
+# Generated Code Do Not Modify
+# package org.allbinary.logic.control.crypt
+
+from __future__ import annotations
+
+
+
+class Encoder:
+
+
+    def __init__(self) -> None:
+        pass
+
+
+    @staticmethod
+    def encode(value: list[int]) -> str:
+        return None
+
+
+    @staticmethod
+    def decode(value: str) -> list[int]:
+        return None
+

@@ -1,0 +1,39 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.address
+
+from __future__ import annotations
+
+
+
+class StreetAddressData:
+    MAX: \int = 255
+    MIN: \int = 0
+    FORM: \str = "FORM"
+    STATES: \str = "STATES"
+    NUMBEROFADDRESSES: \str = "STREETADDRESS_NUMBEROFADDRESSES"
+    ID: \str = "STREETADDRESS_ID"
+    DEFAULT: \str = "STREETADDRESS_DEFAULT_ADDRESS"
+    ADDRESS: \str = "STREETADDRESS_ADDRESS"
+    NAME: \str = "STREETADDRESS_NAME"
+    STREET: \str = "STREETADDRESS_STREET"
+    CITY: \str = "STREETADDRESS_CITY"
+    STATE: \str = "STREETADDRESS_STATE"
+    CODE: \str = "STREETADDRESS_CODE"
+    COUNTRY: \str = "STREETADDRESS_COUNTRY"
+
+
+    def __init__(self) -> None:
+        pass
+

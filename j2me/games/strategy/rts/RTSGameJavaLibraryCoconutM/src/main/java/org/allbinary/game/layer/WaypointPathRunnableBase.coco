@@ -1,0 +1,93 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
+
+from __future__ import annotations
+
+from java.lang.JavaThread import JavaThread
+from java.lang.JavaRuntimeStatic import java_divide  # NOQA
+import threading  # NOQA
+from java.lang.JavaRuntimeStatic import java_bases
+from org.allbinary.thread.PriorityRunnable import PriorityRunnable
+from org.allbinary.thread.RunnableInterface import RunnableInterface
+
+
+class WaypointPathRunnableBase(*java_bases(RunnableInterface, PriorityRunnable)):
+
+    def _init_fields(self) -> None:
+        from org.allbinary.math.LayerDistanceUtil import LayerDistanceUtil
+        self.layerDistanceUtil: \LayerDistanceUtil = \LayerDistanceUtil.getInstance()
+        self.pathFindingLayer: \PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
+        self.targetPathFindingLayer: \PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
+        self.priorityP: \int = 2147483647
+        if "runningP" not in vars(self): self.runningP: bool = False
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    def isRunning(self) -> bool:
+        return self.runningP
+
+
+    def setRunning(self, isRunning: bool) -> None:
+        self.runningP = isRunning
+
+
+    # throws Exception
+    def setThread(self, \thread: \JavaThread) -> None:
+        pass
+
+
+    def setTargetLayer(self, waypointLayer: \PathFindingLayerInterface) -> None:
+        self.targetPathFindingLayer = waypointLayer
+        self.setPriority()
+
+
+    def setPriority(self) -> None:
+        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+        pathFindingLayer: \AllBinaryLayer = self.pathFindingLayer
+        targetLayer: \AllBinaryLayer = self.targetPathFindingLayer
+        if targetLayer is not None:
+            distance: \int = self.layerDistanceUtil.getDistance(targetLayer, pathFindingLayer)
+            distanceCategory: \int = \int(distance / 70)
+            self.priorityP = distanceCategory
+
+
+    def getTargetLayer(self) -> \PathFindingLayerInterface:
+        return self.targetPathFindingLayer
+
+
+    def setUnitLayer(self, unitLayer: \PathFindingLayerInterface) -> None:
+        self.pathFindingLayer = unitLayer
+
+
+    def getPriority(self) -> \int:
+        return self.priorityP
+
+
+    def isDone(self) -> bool:
+        return True
+
+
+    def run(self) -> None:
+        pass
+
+
+    def reset(self) -> None:
+        pass
+# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+# from org.allbinary.math.LayerDistanceUtil import LayerDistanceUtil
+from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
+

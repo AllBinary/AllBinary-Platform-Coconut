@@ -1,0 +1,41 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.authorizenet.sim
+
+from __future__ import annotations
+
+
+
+class AuthorizeNetSimData:
+    X_FP_HASH: \str = "x_fp_hash"
+    X_FP_SEQUENCE: \str = "x_fp_sequence"
+    X_FP_TIMESTAMP: \str = "x_fp_timestamp"
+    X_SHOW_FORM: \str = "x_show_form"
+    X_HEADER_HTML_PAYMENT_FORM: \str = "x_header_html_payment_form"
+    X_FOOTER_HTML_PAYMENT_FORM: \str = "x_footer_html_payment_form"
+    X_HEADER_HTML_RECEIPT: \str = "x_header_html_receipt"
+    X_FOOTER_HTML_RECEIPT: \str = "x_footer_html_receipt"
+    X_RECEIPT_LINK_TEXT: \str = "x_receipt_link_text"
+    X_RECEIPT_LINK_URL: \str = "x_receipt_link_url"
+    X_LOGO_URL: \str = "x_logo_url"
+    X_BACKGROUND_URL: \str = "x_background_url"
+    X_COLOR_BACKGROUND: \str = "x_color_background"
+    X_COLOR_LINK: \str = "x_color_link"
+    X_COLOR_TEXT: \str = "x_color_text"
+    X_RELAY_URL: \str = "x_relay_url"
+
+
+    def __init__(self) -> None:
+        pass
+

@@ -1,0 +1,47 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user
+
+from __future__ import annotations
+
+
+
+class UserData:
+    MAXLEN: \int = 250
+    NAME: \str = "USER_NAME"
+    USERNAME: \str = "CUSTOMER_USER_NAME"
+    PASSWORD: \str = "CUSTOMER_PASSWORD"
+    PREFIXNAME: \str = "CUSTOMER_PREFIX_NAME"
+    FIRSTNAME: \str = "CUSTOMER_FIRST_NAME"
+    LASTNAME: \str = "CUSTOMER_LAST_NAME"
+    MIDDLENAME: \str = "CUSTOMER_MIDDLE_NAME"
+    SUFFIXNAME: \str = "CUSTOMER_SUFFIX_NAME"
+    COMPANY: \str = "CUSTOMER_COMPANY"
+    POSITIONATCOMPANY: \str = "CUSTOMER_POSITION_AT_COMPANY"
+    MAINEMAIL: \str = "CUSTOMER_MAIN_EMAIL"
+    SECONDARYEMAIL: \str = "CUSTOMER_SECONDARY_EMAIL"
+    HOMEPHONE: \str = "CUSTOMER_HOME_PHONE"
+    CELLPHONE: \str = "CUSTOMER_CELL_PHONE"
+    WORKPHONE: \str = "CUSTOMER_WORK_PHONE"
+    OTHERCONTACT: \str = "CUSTOMER_OTHER_CONTACT"
+    ELECTRONICDEVICE: \str = "CUSTOMER_ELECTRONIC_DEVICE"
+    FAX: \str = "CUSTOMER_FAX"
+    SECRET: \str = "CUSTOMER_SECRET"
+    PERMISSIONS: \str = "CUSTOMER_PERMISSIONS"
+    CONFIGURATION: \str = "CUSTOMER_CONFIGURATION"
+
+
+    def __init__(self) -> None:
+        pass
+

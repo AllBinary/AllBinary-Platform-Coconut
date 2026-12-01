@@ -1,0 +1,106 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.displayable.canvas
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_super_call
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_predicate
+import threading
+from org.allbinary.game.displayable.canvas.CommandFormInputProcessor import CommandFormInputProcessor
+
+
+@java_inherited_overloads
+class ImmediateCommandFormInputProcessor(CommandFormInputProcessor):
+    _lock = threading.RLock()
+    def _java_defaults(self):
+        vars(self).setdefault("timeHelper", None)
+        vars(self).setdefault("gameCommandCanvas", None)
+
+    def _init_fields(self) -> None:
+        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+        self.timeHelper: \TimeDelayHelper = \TimeDelayHelper(25)
+        if "gameCommandCanvas" not in vars(self): self.gameCommandCanvas: \GameCommandCanvas = None
+
+
+    def __init__(self, gameKeyEventList: \BasicArrayList, playerInputId: int, gameCommandCanvas: \GameCommandCanvas, \form: \ScrollSelectionForm) -> None:
+        \__class__._java_defaults(self)
+        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
+        from org.allbinary.util.BasicArrayList import BasicArrayList
+        super().__init__(gameKeyEventList, playerInputId, gameCommandCanvas, \form)
+        \__class__._init_fields(self)
+        self.gameCommandCanvas = gameCommandCanvas
+
+
+    def onPressGameKeyEvent(self, gameKeyEvent: \GameKeyEvent) -> None:
+        with self._lock:
+            return \__class__.__dict__["_onPressGameKeyEvent_unlocked"].__get__(self, \__class__)(gameKeyEvent)
+
+    def _onPressGameKeyEvent_unlocked(self, gameKeyEvent: \GameKeyEvent) -> None:
+        from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
+        try:
+            java_super_call(super(), "onPressGameKeyEvent", gameKeyEvent)
+            if java_predicate(self.timeHelper, "isTimeTNT"):
+                self.processInputList()
+                self.gameCommandCanvas.repaintBehavior.onChangeRepaint(self.getCanvas())
+        except Exception as e:
+            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.ON_PRESS_GAME_KEY, e)
+
+
+    def onDownGameKeyEvent(self, gameKeyEvent: \GameKeyEvent) -> None:
+        with self._lock:
+            return \__class__.__dict__["_onDownGameKeyEvent_unlocked"].__get__(self, \__class__)(gameKeyEvent)
+
+    def _onDownGameKeyEvent_unlocked(self, gameKeyEvent: \GameKeyEvent) -> None:
+        from org.allbinary.game.input.event.GameKeyEvent import \GameKeyEvent
+        try:
+            java_super_call(super(), "onDownGameKeyEvent", gameKeyEvent)
+            if java_predicate(self.timeHelper, "isTimeTNT"):
+                self.processInputList()
+                self.gameCommandCanvas.repaintBehavior.onChangeRepaint(self.getCanvas())
+        except Exception as e:
+            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.ON_DOWN_GAME_KEY, e)
+
+
+    def onUpGameKeyEvent(self, gameKeyEvent: \GameKeyEvent) -> None:
+        with self._lock:
+            return \__class__.__dict__["_onUpGameKeyEvent_unlocked"].__get__(self, \__class__)(gameKeyEvent)
+
+    def _onUpGameKeyEvent_unlocked(self, gameKeyEvent: \GameKeyEvent) -> None:
+        from org.allbinary.game.input.event.GameKeyEvent import \GameKeyEvent
+        try:
+            java_super_call(super(), "onUpGameKeyEvent", gameKeyEvent)
+            if java_predicate(self.timeHelper, "isTimeTNT"):
+                self.processInputList()
+                self.gameCommandCanvas.repaintBehavior.onChangeRepaint(self.getCanvas())
+        except Exception as e:
+            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.ON_UP_GAME_KEY, e)
+
+
+    def onMotionGestureEvent(self, motionGestureEvent: \MotionGestureEvent) -> None:
+        from org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
+        try:
+            java_super_call(super(), "onMotionGestureEvent", motionGestureEvent)
+            if java_predicate(self.timeHelper, "isTimeTNT"):
+                self.processInputList()
+                self.gameCommandCanvas.repaintBehavior.onChangeRepaint(self.getCanvas())
+        except Exception as e:
+            self.logUtil.put(self.commonStrings.EXCEPTION, self, "onMotionGestureEvent", e)
+# from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
+# from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
+# from org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
+# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+

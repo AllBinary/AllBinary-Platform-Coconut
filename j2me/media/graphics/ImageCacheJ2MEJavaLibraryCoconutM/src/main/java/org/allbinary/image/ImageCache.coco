@@ -1,0 +1,154 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.image
+
+from __future__ import annotations
+
+import time
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_predicate
+import threading  # NOQA
+from java.lang.JavaRuntimeStatic import lazy_static
+from org.allbinary.image.ImageCacheBase import ImageCacheBase
+
+
+@java_inherited_overloads
+class ImageCache(ImageCacheBase):
+    NULL_IMAGE_CACHE: \ImageCache = None
+    def _java_defaults(self):
+        vars(self).setdefault("commonStrings", None)
+        vars(self).setdefault("tsUtil", None)
+
+    def _init_fields(self) -> None:
+        from org.allbinary.TsUtil import TsUtil
+        from org.allbinary.string.CommonStrings import CommonStrings
+        self.commonStrings: \CommonStrings = \CommonStrings.getInstance()
+        self.tsUtil: \TsUtil = \TsUtil.getInstance()
+
+
+    def __init__(self) -> None:
+        \__class__._java_defaults(self)
+        super().__init__()
+        \__class__._init_fields(self)
+
+
+    def addListener(self, renderer: object) -> None:
+        pass
+
+
+    def getIndex(self, key: object) -> \int:
+        from org.allbinary.game.gd.resource.GDResources import GDResources
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        gdResources: \GDResources = \GDResources.getInstance()
+        resourceStringArray: list[str] = gdResources.resourceStringArray
+        size: \int = len(resourceStringArray)
+        for index in range(0, size):
+            if resourceStringArray[index] == key:
+                return index
+        self.logUtil.putF(str(StringMaker().append("unable to find key: ").append(StringUtil.getInstance().toString(key))), self, self.commonStrings.RUN)
+        raise RuntimeError()
+
+
+    # throws Exception
+    def get(self, caller: str, width: \int, height: \int) -> \Image:
+        from javax.microedition.lcdui.Image import Image
+        from javax.microedition.lcdui.NullImage import NullImage
+        foundIndex: \int = self.getIndexWH(width, height)
+        \image: \Image = self.getFromAvailable(foundIndex, width, height)
+        if \image == NullImage.NULL_IMAGE:
+            self.volume += width * height
+            if self.volume > 32000:
+                self.tsUtil.gc()
+                self.volume = 0
+            \image = self.createImage(caller, width, height)
+            widths: list[\int] = self.widths
+            if self.nextIndex > len(widths) - 1:
+                if foundIndex == -1:
+                    foundIndex = self.nextIndex
+                    widths[self.nextIndex] = width
+                    self.heights[self.nextIndex] = height
+                    self.nextIndex += 1
+                self.listOfList[foundIndex].add(\image)
+        return \image
+
+
+    # throws Exception
+    def getWithKey(self, key: object) -> \Image:
+        from java.io.InputStream import InputStream
+        from javax.microedition.lcdui.Image import \Image
+        from javax.microedition.lcdui.NullImage import \NullImage
+        from org.allbinary.J2MEUtil import J2MEUtil
+        from org.allbinary.data.resource.ResourceUtil import ResourceUtil
+        from org.allbinary.logic.string.StringMaker import \StringMaker
+        from org.allbinary.logic.string.StringUtil import \StringUtil
+        from org.allbinary.system.Memory import Memory
+        \image: \Image = self.getImage(key)
+        if \image == NullImage.NULL_IMAGE:
+            resourceUtil: \ResourceUtil = \ResourceUtil.getInstance()
+            resourceInputStream: \InputStream = resourceUtil.getResourceAsStream(key)
+            if resourceInputStream is None:
+                raise RuntimeError(str(StringMaker().append("Image resource is not available for key: ").append(StringUtil.getInstance().toString(key))))
+            try:
+                \image = self.createImageFromInputStream(key, resourceInputStream)
+            except Exception as e:
+                self.logUtil.put("Exception: Trying Again After GC", self, self.commonStrings.GET, e)
+                self.logUtil.putF(str(StringMaker().append("InputStream: ").append(StringUtil.getInstance().toString(resourceInputStream))), self, self.commonStrings.GET)
+                self.tsUtil.gc()
+                self.tsUtil.gc()
+                self.logUtil.putF(Memory.getInfo(), self, self.commonStrings.GET)
+                time.sleep((100) / 1000)
+                \image = self.createImageFromInputStream(key, resourceInputStream)
+            if java_predicate(J2MEUtil, "isHTML"):
+                pass
+            else:
+                resourceInputStream.close()
+            self.hashtable.put(key, \image)
+        return \image
+
+
+    # throws Exception
+    def loadImageForAnimation(self) -> None:
+        pass
+
+
+    def progressEnded(self) -> None:
+        pass
+
+
+    def runTask(self) -> None:
+        pass
+
+
+    def isLazy(self) -> bool:
+        return False
+# from java.io.InputStream import InputStream
+# from javax.microedition.lcdui.Image import Image
+# from javax.microedition.lcdui.NullImage import NullImage
+# from org.allbinary.J2MEUtil import J2MEUtil
+# from org.allbinary.TsUtil import TsUtil
+# from org.allbinary.data.resource.ResourceUtil import ResourceUtil
+# from org.allbinary.game.gd.resource.GDResources import GDResources
+# from org.allbinary.logic.ABSystemWrapper import ABSystemWrapper
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.system.Memory import Memory
+
+
+def _ImageCache_NULL_IMAGE_CACHE() -> object:
+    return ImageCache()
+
+lazy_static(ImageCache, "NULL_IMAGE_CACHE", _ImageCache_NULL_IMAGE_CACHE)
+

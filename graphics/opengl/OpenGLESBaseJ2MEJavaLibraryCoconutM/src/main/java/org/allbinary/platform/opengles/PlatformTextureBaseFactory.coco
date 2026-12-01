@@ -1,0 +1,45 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.platform.opengles
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class PlatformTextureBaseFactory:
+    NULL_PLATFORM_TEXTURE_BASE_FACTORY: \PlatformTextureBaseFactory = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.string.CommonStrings import CommonStrings
+        self.commonStrings: \CommonStrings = \CommonStrings.getInstance()
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    def load(self, gl: \GL10, target: int, level: int, image: \Image, border: int, \flip: bool) -> None:
+        from javax.microedition.khronos.opengles.GL10 import GL10
+        from javax.microedition.lcdui.Image import Image
+        pass
+# from javax.microedition.khronos.opengles.GL10 import GL10
+# from javax.microedition.lcdui.Image import Image
+# from org.allbinary.string.CommonStrings import CommonStrings
+
+
+def _PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORY() -> object:
+    return PlatformTextureBaseFactory()
+
+lazy_static(PlatformTextureBaseFactory, "NULL_PLATFORM_TEXTURE_BASE_FACTORY", _PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORY)
+

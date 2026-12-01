@@ -1,0 +1,104 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.part
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_bases
+from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
+from org.allbinary.graphics.paint.PaintableInterface import PaintableInterface
+
+
+class CountedLayersHudPaintable(*java_bases(PaintableInterface, UpdateMyFontInterface)):
+    XXStringWidth: \int = 0
+
+    def _init_fields(self) -> None:
+        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
+        from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
+        self.displayInfoSingleton: \DisplayInfoSingleton = \DisplayInfoSingleton.getInstance()
+        if "partInterfaceArray" not in vars(self): self.partInterfaceArray: list[\PartInterface] = None
+        if "countedTotalStringColor" not in vars(self): self.countedTotalStringColor: \int = 0
+        if "countedPartsBorder" not in vars(self): self.countedPartsBorder: \int = 0
+        if "startIndex" not in vars(self): self.startIndex: \int = 0
+        if "dropSize" not in vars(self): self.dropSize: \int = 0
+        self.myFontProcessor: \MyFontProcessor = UpdateMyFontProcessor(self)
+        if "height" not in vars(self): self.height: \int = 0
+
+
+    def __init__(self, partInterfaceArray: list[\PartInterface], dropSize: \int, startIndex: \int, countedTotalStringColor: \int, countedPartsBorder: \int) -> None:
+        \__class__._init_fields(self)
+        self.partInterfaceArray = partInterfaceArray
+        self.startIndex = startIndex
+        self.countedTotalStringColor = countedTotalStringColor
+        self.countedPartsBorder = countedPartsBorder
+        self.dropSize = dropSize
+
+
+    def updateMeasurement(self, \graphics: \Graphics) -> None:
+        from javax.microedition.lcdui.Font import Font
+        from javax.microedition.lcdui.Graphics import Graphics
+        from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
+        \font: \Font = \graphics.getFont()
+        self.height = \font.getHeight()
+        if self.dropSize > \font.getHeight():
+            self.height = self.dropSize
+        if CountedLayersHudPaintable.XXStringWidth == 0:
+            XXString: \str = "XX"
+            CountedLayersHudPaintable.XXStringWidth = \font.stringWidth(XXString)
+        self.myFontProcessor = \MyFontProcessor.getInstance()
+
+
+    def \paint(self, \graphics: \Graphics) -> None:
+        from javax.microedition.lcdui.Graphics import \Graphics
+        from org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface import PickedUpLayerInterfaceFactoryInterface
+        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+        self.myFontProcessor.process(\graphics)
+        lastWidth: \int = self.displayInfoSingleton.getLastWidth()
+        widthEdge: \int = lastWidth - self.dropSize
+        size: \int = len(self.partInterfaceArray)
+        \count: \int = 0
+        y: \int = 0
+        countedLayerInterfaceFactory: \CountedLayerInterfaceFactoryPart = None
+        pickedUpLayerInterfaceFactoryInterface: \PickedUpLayerInterfaceFactoryInterface = None
+        layerInterface: \AllBinaryLayer = None
+        charArray: list[\str] = None
+        for index in range(self.startIndex, size):
+            countedLayerInterfaceFactory = self.partInterfaceArray[index]
+            if countedLayerInterfaceFactory.getTotal() > 0:
+                pickedUpLayerInterfaceFactoryInterface = countedLayerInterfaceFactory.getCountedPickedUpLayerInterfaceFactory()
+                layerInterface = pickedUpLayerInterfaceFactoryInterface.getIconLayer()
+                y = 40 + (\count * self.height)
+                layerInterface.setPosition(widthEdge, y, layerInterface.getZP())
+                layerInterface.paint(\graphics)
+                \graphics.setColor(self.countedTotalStringColor)
+                countedLayerInterfaceFactory.paint(\graphics)
+                charArray = countedLayerInterfaceFactory.getTotalString()
+                \graphics.drawChars(charArray, 0, len(charArray), widthEdge - countedLayerInterfaceFactory.getXOffset(), y, 0)
+                \count += 1
+        if \count > 0:
+            \graphics.setColor(self.countedPartsBorder)
+            \graphics.drawRect(lastWidth - (CountedLayersHudPaintable.XXStringWidth + self.dropSize), 40, CountedLayersHudPaintable.XXStringWidth + self.dropSize, (\count * self.height) + 3)
+
+
+    def paintThreed(self, \graphics: \Graphics) -> None:
+        from javax.microedition.lcdui.Graphics import \Graphics
+        pass
+# from javax.microedition.lcdui.Font import Font
+# from javax.microedition.lcdui.Graphics import Graphics
+# from org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface import PickedUpLayerInterfaceFactoryInterface
+# from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
+# from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
+# from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
+# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+

@@ -1,0 +1,60 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.thread
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_super_call
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import lazy_static
+from org.allbinary.thread.ThreadPool import ThreadPool
+
+
+#This is mainly for network communications.
+@java_inherited_overloads
+class PathFindingThreadPool(\ThreadPool):
+    instance: \ThreadPool = None
+
+
+    @staticmethod
+    def getInstance() -> \ThreadPool:
+        return PathFindingThreadPool.instance
+
+
+    def __init__(self, poolName: str, numThreads: int, priority: int) -> None:
+        from org.allbinary.thread.ThreadPool import \ThreadPool
+        super().__init__(poolName, numThreads, \ThreadPool.NORMAL_PRIORITY)
+
+
+    def runTaskWithPriority(self, task: \PriorityRunnable) -> None:
+        java_super_call(super(), "runTaskWithPriority", task)
+
+
+    def runTask(self, task: object) -> None:
+        java_super_call(super(), "runTask", task)
+
+
+    def startTask(self, task: object) -> None:
+        pass
+
+
+    def completedTask(self, task: object) -> None:
+        pass
+
+
+def _PathFindingThreadPool_instance() -> object:
+    return PathFindingThreadPool("PathFinding", 1, 1)
+
+lazy_static(PathFindingThreadPool, "instance", _PathFindingThreadPool_instance)
+

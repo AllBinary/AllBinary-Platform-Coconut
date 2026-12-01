@@ -1,0 +1,22 @@
+# Generated Code Do Not Modify
+# package org.allbinary.logic.control.crypt
+
+from __future__ import annotations
+
+
+
+class SuperCrypt:
+    KEYMAX: \int = 0
+
+
+    def __init__(self, key: \int) -> None:
+        pass
+
+
+    def encrypt(self, value: str) -> str:
+        return None
+
+
+    def decrypt(self, value: str) -> str:
+        return None
+

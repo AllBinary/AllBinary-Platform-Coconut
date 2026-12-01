@@ -1,0 +1,84 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.input.event
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class GameKeyEventFactory:
+    instance: \object = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.game.input.InputFactory import InputFactory
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+        self.TOUCH_BUTTON_SOURCE_ID: \int = 2
+        self.MOTION_GESTURE_SOURCE_ID: \int = 3
+        self.MAX_SOURCES: \int = 4
+        self.ARRAY: list[list[\GameKeyEvent]] = [[None] * (InputFactory.getInstance().MAX) for _ in range(self.MAX_SOURCES)]
+
+
+    @staticmethod
+    def getInstance() -> \GameKeyEventFactory:
+        from org.allbinary.logic.NullUtil import NullUtil
+        if GameKeyEventFactory.instance == \NullUtil.getInstance().NULL_OBJECT:
+            GameKeyEventFactory.instance = GameKeyEventFactory()
+        return GameKeyEventFactory.instance
+
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    def init(self) -> None:
+        from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
+        from org.allbinary.game.input.InputFactory import \InputFactory
+        from org.allbinary.logic.NullUtil import \NullUtil
+        nullUtil: \NullUtil = \NullUtil.getInstance()
+        size: \int = InputFactory.getInstance().MAX
+        index = self.MAX_SOURCES
+        while (index := index - 1) >= 0:
+            index2 = size
+            while (index2 := index2 - 1) >= 0:
+                self.ARRAY[index][index2] = \GameKeyEvent.createEvent(nullUtil.NULL_OBJECT, index, index2)
+
+
+    # throws Exception
+    def getInstanceForKey(self, anyType: \GameKeyEventSourceInterface, key: \int) -> \GameKeyEvent:
+        from org.allbinary.game.input.GameKeyEventSourceInterface import GameKeyEventSourceInterface
+        gameKeyEvent: \GameKeyEvent = self.ARRAY[anyType.getSourceId()][key]
+        return gameKeyEvent
+
+
+    # throws Exception
+    def getInstanceForInput(self, anyType: \GameKeyEventSourceInterface, \input: \Input) -> \GameKeyEvent:
+        from org.allbinary.game.input.GameKeyEventSourceInterface import \GameKeyEventSourceInterface
+        from org.allbinary.game.input.Input import Input
+        gameKeyEvent: \GameKeyEvent = self.ARRAY[anyType.getSourceId()][\input.getId()]
+        return gameKeyEvent
+# from org.allbinary.game.input.GameKeyEventSourceInterface import GameKeyEventSourceInterface
+# from org.allbinary.game.input.Input import Input
+# from org.allbinary.game.input.InputFactory import InputFactory
+# from org.allbinary.logic.NullUtil import NullUtil
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+
+
+def _GameKeyEventFactory_instance() -> \object:
+    from org.allbinary.logic.NullUtil import \NullUtil
+    return \NullUtil.getInstance().NULL_OBJECT
+
+lazy_static(GameKeyEventFactory, "instance", _GameKeyEventFactory_instance)
+

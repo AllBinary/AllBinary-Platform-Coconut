@@ -1,0 +1,15 @@
+# Generated Code Do Not Modify
+# package org.allbinary.game.collision
+
+from __future__ import annotations
+
+
+
+class CollisionProcessor:
+
+
+    def isCollision(self, myLayer: \AllBinaryLayer, myLayer2: \AllBinaryLayer) -> bool:
+        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+        return False
+# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+

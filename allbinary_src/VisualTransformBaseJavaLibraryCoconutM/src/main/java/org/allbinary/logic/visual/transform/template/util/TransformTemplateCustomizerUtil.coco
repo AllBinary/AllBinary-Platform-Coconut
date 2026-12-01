@@ -1,0 +1,107 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.util
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class TransformTemplateCustomizerUtil:
+    instance: \TransformTemplateCustomizerUtil = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+        if "CUSTOMIZER_NAME" not in vars(self): self.CUSTOMIZER_NAME: \str = None
+        if "BODY_VIEWNAMEKEY" not in vars(self): self.BODY_VIEWNAMEKEY: \str = None
+        if "TITLE_VIEWNAMEKEY" not in vars(self): self.TITLE_VIEWNAMEKEY: \str = None
+        if "GLOBALS_NEW" not in vars(self): self.GLOBALS_NEW: \str = None
+        if "GLOBALS_INSERT" not in vars(self): self.GLOBALS_INSERT: \str = None
+        if "GLOBALS_DELETE" not in vars(self): self.GLOBALS_DELETE: \str = None
+        if "GLOBALS_EDIT" not in vars(self): self.GLOBALS_EDIT: \str = None
+        if "GLOBALS_UPDATE" not in vars(self): self.GLOBALS_UPDATE: \str = None
+
+
+    @staticmethod
+    def getInstance() -> \TransformTemplateCustomizerUtil:
+        return TransformTemplateCustomizerUtil.instance
+
+
+    def __init__(self) -> None:
+        from org.allbinary.globals.GLOBALS2 import GLOBALS2
+        from org.allbinary.logic.visual.transform.info.CustomizerTransformInfoData import CustomizerTransformInfoData
+        from org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
+        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
+        from org.allbinary.string.CommonSeps import CommonSeps
+        from org.allbinary.string.CommonStrings import CommonStrings
+        \__class__._init_fields(self)
+        commonStrings: \CommonStrings = \CommonStrings.getInstance()
+        SPACE: \str = CommonSeps.getInstance().SPACE
+        self.CUSTOMIZER_NAME = SPACE + \str(CustomizerTransformInfoData.NAME)
+        self.BODY_VIEWNAMEKEY = SPACE + \str(BodyData.getInstance().VIEWNAMEKEY)
+        self.TITLE_VIEWNAMEKEY = SPACE + \str(TitleData.getInstance().VIEWNAMEKEY)
+        self.GLOBALS_NEW = \str(GLOBALS2.NEW) + SPACE
+        self.GLOBALS_INSERT = \str(commonStrings.INSERT) + SPACE
+        self.GLOBALS_DELETE = \str(commonStrings.DELETE) + SPACE
+        self.GLOBALS_EDIT = \str(GLOBALS2.EDIT) + SPACE
+        self.GLOBALS_UPDATE = \str(commonStrings.UPDATE) + SPACE
+
+
+    def getPageNameHack(self, viewName: \str, storeName: \str) -> \str:
+        from java.util.HashMap import HashMap
+        from org.allbinary.logic.StdUtil import StdUtil
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        from org.allbinary.logic.string.regex.replace.Replace import Replace
+        from org.allbinary.string.CommonSeps import \CommonSeps
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        SPACE: \str = CommonSeps.getInstance().SPACE
+        ONE_EMPTY_STRING_ARRAY: list[\str] = StringUtil.getInstance().ONE_EMPTY_STRING_ARRAY
+        hashMap: \HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put([viewName + SPACE], ONE_EMPTY_STRING_ARRAY)
+        hashMap.put([storeName + SPACE], ONE_EMPTY_STRING_ARRAY)
+        hashMap.put([self.CUSTOMIZER_NAME], ONE_EMPTY_STRING_ARRAY)
+        hashMap.put([self.BODY_VIEWNAMEKEY], ONE_EMPTY_STRING_ARRAY)
+        hashMap.put([self.TITLE_VIEWNAMEKEY], ONE_EMPTY_STRING_ARRAY)
+        hashMap.put([self.GLOBALS_NEW], ONE_EMPTY_STRING_ARRAY)
+        hashMap.put([self.GLOBALS_INSERT], ONE_EMPTY_STRING_ARRAY)
+        hashMap.put([self.GLOBALS_DELETE], ONE_EMPTY_STRING_ARRAY)
+        hashMap.put([self.GLOBALS_EDIT], ONE_EMPTY_STRING_ARRAY)
+        hashMap.put([self.GLOBALS_UPDATE], ONE_EMPTY_STRING_ARRAY)
+        \replace: \Replace = None
+        rootViewName: \str = \replace.all(viewName)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            self.logUtil.putF("RootViewName for ObjectConfig: " + rootViewName, self, "getPageNameHack")
+        return rootViewName
+# from java.util.HashMap import HashMap
+# from org.allbinary.globals.GLOBALS2 import GLOBALS2
+# from org.allbinary.logic.StdUtil import StdUtil
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.logic.string.regex.replace.Replace import Replace
+# from org.allbinary.logic.visual.transform.info.CustomizerTransformInfoData import CustomizerTransformInfoData
+# from org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
+# from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
+# from org.allbinary.string.CommonSeps import CommonSeps
+# from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+
+
+def _TransformTemplateCustomizerUtil_instance() -> object:
+    return TransformTemplateCustomizerUtil()
+
+lazy_static(TransformTemplateCustomizerUtil, "instance", _TransformTemplateCustomizerUtil_instance)
+

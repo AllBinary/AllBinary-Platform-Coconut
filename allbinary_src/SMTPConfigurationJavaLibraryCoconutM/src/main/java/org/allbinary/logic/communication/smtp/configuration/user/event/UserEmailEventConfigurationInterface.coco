@@ -1,0 +1,42 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.user.event
+
+from __future__ import annotations
+
+
+
+# Java interface
+class UserEmailEventConfigurationInterface:
+
+
+    def getName(self) -> str:
+        raise NotImplementedError()
+
+
+    def setName(self, name: str) -> None:
+        raise NotImplementedError()
+
+
+    def getEventListenerClassPath(self) -> str:
+        raise NotImplementedError()
+
+
+    def setEventListenerClassPath(self, eventListenerClassPath: str) -> None:
+        raise NotImplementedError()
+
+
+    def log(self) -> str:
+        raise NotImplementedError()
+

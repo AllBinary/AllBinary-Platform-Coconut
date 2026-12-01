@@ -1,0 +1,137 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_super_call
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_bases
+from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
+from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterface import RaceTrackGeographicMapInterface
+
+
+@java_inherited_overloads
+class BaseRaceTrackGeographicMap(*java_bases(BasicGeographicMap, RaceTrackGeographicMapInterface)):
+    def _java_defaults(self):
+        vars(self).setdefault("logUtil", None)
+        vars(self).setdefault("raceTrackInfo", None)
+        vars(self).setdefault("raceTrackData", None)
+        vars(self).setdefault("miniGeographicMap", None)
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+        if "raceTrackInfo" not in vars(self): self.raceTrackInfo: \RaceTrackInfo = None
+        if "raceTrackData" not in vars(self): self.raceTrackData: \RaceTrackData = None
+        if "miniGeographicMap" not in vars(self): self.miniGeographicMap: \BasicGeographicMap = None
+
+
+    def __init__(self, raceTrackInfo: \RaceTrackInfo, raceTrackData: \RaceTrackData, tiledLayer: \AllBinaryTiledLayer, miniGeographicMap: \BasicGeographicMap, geographicMapCellPositionFactoryInterface: \GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: \GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: \GeographicMapCellTypeFactory) -> None:
+        \__class__._java_defaults(self)
+        from org.allbinary.string.CommonStrings import CommonStrings
+        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory import GeographicMapCellPositionBaseFactory
+        from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface import GeographicMapCellPositionFactoryInterface
+        from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
+        super().__init__(raceTrackInfo.getId(), raceTrackInfo.getName(), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayer, raceTrackInfo.getForegroundBasicColor(), raceTrackInfo.getBackgroundBasicColor(), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
+        \__class__._init_fields(self)
+        self.raceTrackInfo = raceTrackInfo
+        self.raceTrackData = raceTrackData
+        self.miniGeographicMap = miniGeographicMap
+        miniTiledLayer: \AllBinaryTiledLayer = self.miniGeographicMap.getAllBinaryTiledLayer()
+        if miniTiledLayer.getColumns() != self.getGeographicMapCellPositionFactory().getColumns():
+            error: \str = \str(StringMaker().append("RaceTrackMap has incorrect Mini Map columns: ").appendint(int(miniTiledLayer.getColumns())).append(" != ").appendint(int(self.getGeographicMapCellPositionFactory().getColumns())))
+            commonStrings: \CommonStrings = \CommonStrings.getInstance()
+            self.logUtil.putF(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR)
+            raise Exception(error)
+        if miniTiledLayer.getRows() != self.getGeographicMapCellPositionFactory().getRows():
+            error: \str = "RaceTrackMap has incorrect Mini Map rows"
+            commonStrings: \CommonStrings = \CommonStrings.getInstance()
+            self.logUtil.putF(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR)
+            raise Exception(error)
+
+
+    def getRaceTrackInfo(self) -> \RaceTrackInfo:
+        return self.raceTrackInfo
+
+
+    def setRaceTrackInfo(self, aRaceTrackInfo: \RaceTrackInfo) -> None:
+        self.raceTrackInfo = aRaceTrackInfo
+
+
+    def setMiniBasicGeographicMap(self, miniBasicGeographicMap: \BasicGeographicMap) -> None:
+        self.miniGeographicMap = miniBasicGeographicMap
+
+
+    def getMiniBasicGeographicMap(self) -> \BasicGeographicMap:
+        return self.miniGeographicMap
+
+
+    def getRaceTrackData(self) -> \RaceTrackData:
+        return self.raceTrackData
+
+
+    def setRaceTrackData(self, raceTrackData: \RaceTrackData) -> None:
+        self.raceTrackData = raceTrackData
+
+
+    def getId(self) -> int:
+        return java_super_call(super(), "getId")
+
+
+    def getName(self) -> \str:
+        return java_super_call(super(), "getName")
+
+
+    def reset(self) -> None:
+        java_super_call(super(), "reset")
+
+
+    def getAllBinaryTiledLayer(self) -> \AllBinaryTiledLayer:
+        from org.allbinary.game.layer.AllBinaryTiledLayer import \AllBinaryTiledLayer
+        return java_super_call(super(), "getAllBinaryTiledLayer")
+
+
+    def getCellTypeFromMapCellTypeInt(self, cellTypeId: int) -> int:
+        return java_super_call(super(), "getCellTypeFromMapCellTypeInt", cellTypeId)
+
+
+    # throws Exception
+    def getCellTypeAt(self, cellPosition: \GeographicMapCellPosition) -> \GeographicMapCellType:
+        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
+        return java_super_call(super(), "getCellTypeAt", cellPosition)
+
+
+    def getForegroundBasicColor(self) -> \BasicColor:
+        from org.allbinary.graphics.color.BasicColor import BasicColor
+        return java_super_call(super(), "getForegroundBasicColor")
+
+
+    def getBackgroundBasicColor(self) -> \BasicColor:
+        from org.allbinary.graphics.color.BasicColor import \BasicColor
+        return java_super_call(super(), "getBackgroundBasicColor")
+# from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory import GeographicMapCellPositionBaseFactory
+# from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface import GeographicMapCellPositionFactoryInterface
+# from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
+# from org.allbinary.graphics.color.BasicColor import BasicColor
+# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+# from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
+

@@ -1,0 +1,47 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class GameTypeFactory:
+    instance: \GameTypeFactory = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        self.NULL_GAME_TYPE_ARRAY: list[\GameType] = [None] * (0)
+        self.NONE: \GameType = \GameType(StringUtil.getInstance().NULL_STRING)
+        self.SINGLE_PLAYER: \GameType = \GameType("Single Player")
+        self.MULTI_PLAYER: \GameType = \GameType("Multi Player")
+        self.BOT: \GameType = \GameType("Artificial Player")
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    @staticmethod
+    def getInstance() -> \GameTypeFactory:
+        return GameTypeFactory.instance
+# from org.allbinary.logic.string.StringUtil import StringUtil
+from org.allbinary.game.GameType import GameType
+
+
+def _GameTypeFactory_instance() -> object:
+    return GameTypeFactory()
+
+lazy_static(GameTypeFactory, "instance", _GameTypeFactory_instance)
+

@@ -1,0 +1,198 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.category.properties
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_predicate
+from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
+
+
+class CategoryProperties(CategoryPropertiesInterface):
+    MAXDEPTH: \int = 100
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+        if "category" not in vars(self): self.category: str = None
+
+    def __init__(self, *args) -> None:
+        if len(args) == 1:
+            \__class__.__jconstructor1(self, *args)
+
+    def __jconstructor1(self, *args) -> None:
+        if True and (args[0] is None or isinstance(args[0], str)):
+            \__class__._constructor1_1(self, *args)
+        elif True and (args[0] is None or any(base.__name__ == "Node" for base in \type(args[0]).__mro__)):
+            \__class__._constructor1_2(self, *args)
+        else:
+            \__class__._constructor1_3(self, *args)
+
+
+    def _constructor1_1(self, name: str) -> None:
+        \__class__._init_fields(self)
+        self.category = name
+
+
+    def _constructor1_2(self, node: \Node) -> None:
+        from org.allbinary.business.category.CategoryUtil import CategoryUtil
+        from org.w3c.dom.Node import Node
+        \__class__._init_fields(self)
+        self.category = CategoryUtil.getNameFromNode(node)
+
+
+    def _constructor1_3(self, categoryPropertiesHashMap: \HashMap) -> None:
+        from java.util.HashMap import HashMap
+        from org.allbinary.business.category.CategoryData import CategoryData
+        \__class__._init_fields(self)
+        self.category = str(categoryPropertiesHashMap.get(CategoryData.getInstance().NAME))
+
+
+    def isRealRoot(self) -> \bool:
+        return False
+
+
+    def isRoot(self) -> \bool:
+        return False
+
+
+    def getKey(self) -> object:
+        return self.getValue()
+
+
+    def getValue(self) -> str:
+        return self.category
+
+
+    # throws Exception
+    def getPath(self, categoryHierarchyInterface: \CategoryHierarchyInterface) -> \AbPath:
+        from org.allbinary.business.category.CategoryInterface import CategoryInterface
+        from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
+        from org.allbinary.logic.io.path.AbPath import AbPath
+        from org.allbinary.logic.io.path.AbPathData import AbPathData
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        from org.allbinary.util.BasicArrayList import BasicArrayList
+        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        abPathData: \AbPathData = \AbPathData.getInstance()
+        pathStringBuffer: \StringMaker = \StringMaker()
+        list_: \BasicArrayList = BasicArrayListD()
+        nextParentCategoryInterface: \CategoryInterface = categoryHierarchyInterface.getParent()
+        if self is not nextParentCategoryInterface.getProperties():
+            depthIndex: \int = 0
+            while nextParentCategoryInterface is not None:
+                if java_predicate(nextParentCategoryInterface.getProperties(), "isRealRoot"):
+                    break
+                if java_predicate(nextParentCategoryInterface.getProperties(), "isRoot"):
+                    list_.addAt(0, str(nextParentCategoryInterface.getPath()))
+                else:
+                    pathStringBuffer.delete(0, pathStringBuffer.length())
+                    list_.addAt(0, str(pathStringBuffer.append(abPathData.SEPARATOR).append(nextParentCategoryInterface.getProperties().getValue())))
+                if nextParentCategoryInterface == nextParentCategoryInterface.getHierarchy().getParent():
+                    break
+                nextParentCategoryInterface = nextParentCategoryInterface.getHierarchy().getParent()
+                depthIndex += 1
+                if depthIndex > CategoryProperties.MAXDEPTH:
+                    raise Exception("Probably Major Error")
+        pathStringBuffer.delete(0, pathStringBuffer.length())
+        pathStringBuffer.append(abPathData.SEPARATOR).append(self.getValue())
+        size: \int = list_.size()
+        for index in range(0, size):
+            pathStringBuffer.append(list_.get(index))
+        pathStringBuffer.append(abPathData.SEPARATOR)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+            self.logUtil.putF("path = " + str(pathStringBuffer), self, "getPath")
+        return AbPath(str(pathStringBuffer), StringUtil.getInstance().EMPTY_STRING)
+
+
+    def getFileName(self) -> str:
+        from org.allbinary.business.category.CategoryData import \CategoryData
+        from org.allbinary.logic.io.path.AbPathData import \AbPathData
+        return self.getValue() + \AbPathData.getInstance().EXTENSION_SEP + CategoryData.getInstance().UNCRYPTED_EXTENSION
+
+
+    # throws Exception
+    def getWebAppPath(self) -> \AbPath:
+        from org.allbinary.logic.io.path.AbPath import \AbPath
+        raise Exception("Not Root")
+
+
+    def setValue(self, value: str) -> None:
+        self.category = value
+
+
+    def isValid(self) -> \bool:
+        from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
+        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+        returnBoolean: \bool = False
+        if StringValidationUtil.getInstance().isValidRequired(self.category, 1, AbSqlData.MAXSTRING):
+            returnBoolean = True
+        return returnBoolean
+
+
+    def toHashMap(self) -> \HashMap:
+        from java.util.HashMap import \HashMap
+        from org.allbinary.business.category.CategoryData import \CategoryData
+        from org.allbinary.logic.StdUtil import StdUtil
+        categoryHashMap: \HashMap = StdUtil.getInstance().createHashMap()
+        categoryHashMap.put(CategoryData.getInstance().NAME, self.category)
+        return categoryHashMap
+
+
+    def toVector(self) -> \BasicArrayList:
+        from org.allbinary.util.BasicArrayList import \BasicArrayList
+        from org.allbinary.util.BasicArrayListD import \BasicArrayListD
+        categoryVector: \BasicArrayList = BasicArrayListD()
+        categoryVector.add(self.category)
+        return categoryVector
+
+
+    # throws Exception
+    def toValidationInfoDoc(self) -> \Document:
+        from org.w3c.dom.Document import Document
+        return None
+
+
+    # throws Exception
+    def toValidationInfoNode(self, document: \Document) -> \Node:
+        from org.w3c.dom.Document import \Document
+        from org.w3c.dom.Node import \Node
+        return None
+
+
+    # throws Exception
+    def validationInfo(self) -> str:
+        return None
+# from java.util.HashMap import HashMap
+# from org.allbinary.business.category.CategoryData import CategoryData
+# from org.allbinary.business.category.CategoryInterface import CategoryInterface
+# from org.allbinary.business.category.CategoryUtil import CategoryUtil
+# from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
+# from org.allbinary.logic.StdUtil import StdUtil
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
+# from org.allbinary.logic.io.path.AbPath import AbPath
+# from org.allbinary.logic.io.path.AbPathData import AbPathData
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+# from org.w3c.dom.Document import Document
+# from org.w3c.dom.Node import Node
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+

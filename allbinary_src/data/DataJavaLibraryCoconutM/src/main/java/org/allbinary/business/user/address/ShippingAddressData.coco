@@ -1,0 +1,40 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.address
+
+from __future__ import annotations
+
+
+
+class ShippingAddressData:
+    SETTOBILLINGADDRESS: \str = "Set To Billing Address"
+    SELECT: \str = "Select Shipping Address"
+    SELECTNAME: \str = "SELECTSHIPPINGADDRESS"
+    MULTIPLE: \str = "SHIPPINGADDRESSES"
+    SHIPPINGADDRESSES: \str = "SHIPPINGADDRESSES"
+    SHIPPINGADDRESS: \str = "SHIPPINGADDRESS"
+    ID: \str = "SHIPPINGADDRESS_ID"
+    ADDRESS: \str = "SHIPPINGADDRESS_ADDRESS"
+    NAME: \str = "SHIPPINGADDRESS_NAME"
+    STREET: \str = "SHIPPINGADDRESS_STREET"
+    CITY: \str = "SHIPPINGADDRESS_CITY"
+    STATE: \str = "SHIPPINGADDRESS_STATE"
+    CODE: \str = "SHIPPINGADDRESS_CODE"
+    COUNTRY: \str = "SHIPPINGADDRESS_COUNTRY"
+    TAX: \str = "SHIPPINGADDRESS_TAX"
+
+
+    def __init__(self) -> None:
+        pass
+

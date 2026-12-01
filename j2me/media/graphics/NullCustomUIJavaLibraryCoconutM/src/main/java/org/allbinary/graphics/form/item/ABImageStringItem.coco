@@ -1,0 +1,10 @@
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.form.item
+
+from __future__ import annotations
+
+
+
+class ABImageStringItem:
+    pass
+

@@ -1,0 +1,264 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.layer
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_super_call
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_divide  # NOQA
+from java.lang.JavaRuntimeStatic import lazy_static
+from java.lang.JavaRuntimeStatic import java_bases
+from org.allbinary.layer.Layer import Layer
+from org.allbinary.layer.LayerInterface import LayerInterface
+
+
+@java_inherited_overloads
+class AllBinaryLayer(*java_bases(Layer, LayerInterface)):
+    NULL_ALLBINARY_LAYER: \AllBinaryLayer = None
+    TYPE: \str = "Type: "
+    def _java_defaults(self):
+        vars(self).setdefault("viewPositionEvent", None)
+        vars(self).setdefault("halfWidth", 0)
+        vars(self).setdefault("halfHeight", 0)
+        vars(self).setdefault("name", None)
+        vars(self).setdefault("viewPosition", None)
+
+    def _init_fields(self) -> None:
+        from org.allbinary.view.ViewPositionBase import ViewPositionBase
+        from org.allbinary.view.event.ViewPositionEvent import ViewPositionEvent
+        self.viewPositionEvent: \ViewPositionEvent = \ViewPositionEvent(self)
+        if "halfWidth" not in vars(self): self.halfWidth: int = 0
+        if "halfHeight" not in vars(self): self.halfHeight: int = 0
+        if "name" not in vars(self): self.name: \str = None
+        self.viewPosition: \ViewPositionBase = \ViewPositionBase.NULL_VIEW_POSITION
+
+
+    def __init__(self, name: \str, rectangle: \Rectangle, viewPosition: \ViewPositionBase) -> None:
+        \__class__._java_defaults(self)
+        from org.allbinary.graphics.GPoint import GPoint
+        from org.allbinary.graphics.Rectangle import Rectangle
+        from org.allbinary.TsUtil import TsUtil
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        from org.allbinary.string.CommonSeps import CommonSeps
+        from org.allbinary.view.ViewPositionBase import \ViewPositionBase
+        super().__init__(rectangle.getWidth(), rectangle.getHeight())
+        \__class__._init_fields(self)
+        localName: \str = None
+        localName = \str(\StringMaker().append(name).append(\CommonSeps.getInstance().COLON).append(format(TsUtil.getInstance().hashCode(self), "x")))
+        self.name = localName
+        point: \GPoint = rectangle.getPoint()
+        self.setPosition(point.getX(), point.getY(), point.getZ())
+        self.setHalfWidth((int(self.getWidth()) >> (int(1) & 31)))
+        self.setHalfHeight((int(self.getHeight()) >> (int(1) & 31)))
+        self.viewPosition = viewPosition
+        self.viewPosition.setAllbinaryLayer(self)
+
+
+    def setPosition(self, x: int, y: int, z: int) -> None:
+        java_super_call(super(), "setPosition", x, y, z)
+
+
+    def moveDXYZ(self, dx: int, dy: int, dz: int) -> None:
+        java_super_call(super(), "moveDXYZ", dx, dy, dz)
+
+
+    def getXP(self) -> int:
+        return java_super_call(super(), "getXP")
+
+
+    def getYP(self) -> int:
+        return java_super_call(super(), "getYP")
+
+
+    def getZP(self) -> int:
+        return java_super_call(super(), "getZP")
+
+
+    def getWidth(self) -> int:
+        return java_super_call(super(), "getWidth")
+
+
+    def getHeight(self) -> int:
+        return java_super_call(super(), "getHeight")
+
+
+    def setVisible(self, visible: bool) -> None:
+        java_super_call(super(), "setVisible", visible)
+
+
+    def isVisible(self) -> bool:
+        return java_super_call(super(), "isVisible")
+
+
+    def paint(self, \graphics: \Graphics) -> None:
+        from javax.microedition.lcdui.Graphics import Graphics
+        java_super_call(super(), "paint", \graphics)
+
+
+    # throws Exception
+    def onChangeEvent(self, layerManagerEvent: \ViewPositionEvent) -> None:
+        from org.allbinary.view.event.ViewPositionEvent import \ViewPositionEvent
+        pass
+
+
+    def paintThreed(self, \graphics: \Graphics) -> None:
+        from javax.microedition.lcdui.Graphics import \Graphics
+        pass
+
+
+    def getX2(self) -> int:
+        return self.getXP() + self.getWidth()
+
+
+    def getY2(self) -> int:
+        return self.getYP() + self.getHeight()
+
+
+    def getZ2(self) -> int:
+        return int((self.getZP() + self.getDepth()))
+
+
+    def getName(self) -> \str:
+        return self.name
+
+
+    def setHalfWidth(self, halfWidth: int) -> None:
+        self.halfWidth = halfWidth
+
+
+    def getHalfWidth(self) -> int:
+        return self.halfWidth
+
+
+    def setHalfHeight(self, halfHeight: int) -> None:
+        self.halfHeight = halfHeight
+
+
+    def getHalfHeight(self) -> int:
+        return self.halfHeight
+
+
+    def getHalfDepth(self) -> int:
+        return int(int(self.getDepth()) / 2)
+
+
+    def getViewPosition(self) -> \ViewPositionBase:
+        from org.allbinary.view.ViewPositionBase import \ViewPositionBase
+        return self.viewPosition
+
+
+    def setViewPosition(self, viewPosition: \ViewPositionBase) -> None:
+        from org.allbinary.view.ViewPositionBase import \ViewPositionBase
+        self.viewPosition = viewPosition
+
+
+    def getGroupInterface(self) -> list[\Group]:
+        from org.allbinary.game.identification.BasicGroupFactory import BasicGroupFactory
+        from org.allbinary.game.identification.Group import Group
+        return BasicGroupFactory.getInstance().NONE_ARRAY
+
+
+    def implmentsTickableInterface(self) -> bool:
+        return False
+
+
+    def implmentsGameInputInterface(self) -> bool:
+        return False
+
+
+    def implmentsArtificialIntelligenceCompositeInterface(self) -> bool:
+        return False
+
+
+    def implmentsCollidableInterface(self) -> bool:
+        return False
+
+
+    def implementsThreedInterface(self) -> bool:
+        from org.allbinary.graphics.opengles.OpenGLFeatureUtil import OpenGLFeatureUtil
+        return java_predicate(OpenGLFeatureUtil.getInstance(), "isAnyThreed")
+
+
+    def getType(self) -> int:
+        return -1
+
+
+    def getMultiPlayerType(self) -> int:
+        return -1
+
+
+    def toStringAppend(self, stringBuffer: \StringMaker) -> None:
+        from org.allbinary.logic.string.StringMaker import \StringMaker
+        from org.allbinary.math.PositionStrings import PositionStrings
+        from org.allbinary.string.CommonLabels import CommonLabels
+        from org.allbinary.string.CommonSeps import \CommonSeps
+        commonSeps: \CommonSeps = \CommonSeps.getInstance()
+        positionStrings: \PositionStrings = \PositionStrings.getInstance()
+        commonLabels: \CommonLabels = \CommonLabels.getInstance()
+        stringBuffer.append(self.getName())
+        stringBuffer.append(commonSeps.COLON)
+        stringBuffer.append(AllBinaryLayer.TYPE)
+        stringBuffer.appendint(self.getType())
+        stringBuffer.append(commonSeps.SPACE)
+        stringBuffer.append(positionStrings.X_LABEL)
+        stringBuffer.appendint(self.getXP())
+        stringBuffer.append(commonSeps.SPACE)
+        stringBuffer.append(positionStrings.Y_LABEL)
+        stringBuffer.appendint(self.getYP())
+        stringBuffer.append(commonSeps.SPACE)
+        stringBuffer.append(positionStrings.Z_LABEL)
+        stringBuffer.appendint(self.getZP())
+        stringBuffer.append(commonSeps.SPACE)
+        stringBuffer.append(commonLabels.WIDTH_LABEL)
+        stringBuffer.appendint(self.getWidth())
+        stringBuffer.append(commonSeps.SPACE)
+        stringBuffer.append(commonLabels.HEIGHT_LABEL)
+        stringBuffer.appendint(self.getHeight())
+
+
+    def toString(self) -> \str:
+        from org.allbinary.logic.string.StringMaker import \StringMaker
+        stringBuffer: \StringMaker = \StringMaker()
+        self.toStringAppend(stringBuffer)
+        return \str(stringBuffer)
+
+    def __str__(self) -> \str:
+        return self.toString()
+# from javax.microedition.lcdui.Graphics import Graphics
+# from org.allbinary.game.identification.BasicGroupFactory import BasicGroupFactory
+# from org.allbinary.game.identification.Group import Group
+# from org.allbinary.graphics.GPoint import GPoint
+# from org.allbinary.graphics.Rectangle import Rectangle
+# from org.allbinary.graphics.RectangleFactory import RectangleFactory
+# from org.allbinary.graphics.opengles.OpenGLFeatureUtil import OpenGLFeatureUtil
+# from org.allbinary.TsUtil import TsUtil
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.math.PositionStrings import PositionStrings
+# from org.allbinary.string.CommonLabels import CommonLabels
+# from org.allbinary.string.CommonSeps import CommonSeps
+# from org.allbinary.view.ViewPositionBase import ViewPositionBase
+# from org.allbinary.view.event.ViewPositionEvent import ViewPositionEvent
+
+
+def _AllBinaryLayer_NULL_ALLBINARY_LAYER() -> object:
+    from org.allbinary.graphics.RectangleFactory import RectangleFactory
+    from org.allbinary.logic.string.StringUtil import StringUtil
+    from org.allbinary.view.ViewPositionBase import \ViewPositionBase
+    return AllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, RectangleFactory.SINGLETON, \ViewPositionBase.NULL_VIEW_POSITION)
+
+lazy_static(AllBinaryLayer, "NULL_ALLBINARY_LAYER", _AllBinaryLayer_NULL_ALLBINARY_LAYER)
+

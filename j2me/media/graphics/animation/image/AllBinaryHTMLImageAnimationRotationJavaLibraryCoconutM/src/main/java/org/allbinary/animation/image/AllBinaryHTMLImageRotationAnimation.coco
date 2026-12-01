@@ -1,0 +1,149 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.animation.image
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_super_call
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_divide
+from org.allbinary.animation.image.ImageBaseRotationAnimation import ImageBaseRotationAnimation
+
+
+@java_inherited_overloads
+class AllBinaryHTMLImageRotationAnimation(ImageBaseRotationAnimation):
+    def _java_defaults(self):
+        vars(self).setdefault("imageRotationUtil", None)
+        vars(self).setdefault("imageModifierUtil", None)
+        vars(self).setdefault("originalImage", None)
+        vars(self).setdefault("twoImages", None)
+        vars(self).setdefault("canvasSurfaceArray", None)
+        vars(self).setdefault("imageToShow", None)
+        vars(self).setdefault("bufferedImageIndex", 0)
+        vars(self).setdefault("alphaProcessor", None)
+
+    def _init_fields(self) -> None:
+        from javax.microedition.lcdui.Image import Image
+        from org.allbinary.media.image.ImageModifierUtil import ImageModifierUtil
+        from org.allbinary.media.image.ImageRotationUtil import ImageRotationUtil
+        from playn.core.CanvasSurface import CanvasSurface
+        self.imageRotationUtil: \ImageRotationUtil = \ImageRotationUtil.getInstance()
+        self.imageModifierUtil: \ImageModifierUtil = \ImageModifierUtil.getInstanceOrCreate()
+        if "originalImage" not in vars(self): self.originalImage: \Image = None
+        self.twoImages: list[\Image] = [None] * (2)
+        self.canvasSurfaceArray: list[\CanvasSurface] = [None] * (2)
+        if "imageToShow" not in vars(self): self.imageToShow: \Image = None
+        if "bufferedImageIndex" not in vars(self): self.bufferedImageIndex: int = 0
+        self.alphaProcessor: \AlphaBaseProcessor = \AlphaBaseProcessor.getInstance()
+
+
+    def __init__(self, originalImage: \Image, \image: \Image, angleInfo: \AngleInfo, totalAngle: int, animationBehavior: \AnimationBehavior) -> None:
+        \__class__._java_defaults(self)
+        from javax.microedition.lcdui.Image import \Image
+        from org.allbinary.animation.AnimationBehavior import AnimationBehavior
+        from org.allbinary.math.AngleInfo import AngleInfo
+        from org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
+        super().__init__(\image, angleInfo, totalAngle, animationBehavior)
+        \__class__._init_fields(self)
+        self.originalImage = originalImage
+        self.imageToShow = \image
+        self.twoImages[0] = \image
+        self.twoImages[1] = ImageCopyUtil.getInstance().createImage(\image)
+        self.canvasSurfaceArray[0] = self.getCanvasSurface(self.twoImages[0])
+        self.canvasSurfaceArray[1] = self.getCanvasSurface(self.twoImages[1])
+
+
+    def getCanvasSurface(self, \image: \Image) -> \CanvasSurface:
+        from javax.microedition.lcdui.Image import \Image
+        from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
+        from playn.core.CanvasImage import CanvasImage
+        from playn.core.CanvasSurface import \CanvasSurface
+        htmlImage: \PlaynMutableImage = \image
+        canvasImage: \CanvasImage = htmlImage.getImage()
+        canvasSurface: \CanvasSurface = htmlImage.getCanvasSurface(canvasImage)
+        canvasSurface.translate(java_divide(self.originalImage.getWidth(), 2), java_divide(self.originalImage.getHeight(), 2))
+        return canvasSurface
+
+
+    def setBasicColorP(self, basicColor: \BasicColor) -> None:
+        from org.allbinary.graphics.color.BasicColor import BasicColor
+        changed: \bool = False
+        if self.getBasicColorP() is None or int(self.getBasicColorP()) != int(basicColor):
+            changed = True
+        java_super_call(super(), "setBasicColorP", basicColor)
+        if changed:
+            self.updateImage()
+
+
+    def setAlpha(self, alpha: int) -> None:
+        from org.allbinary.animation.image.AlphaProcessor import AlphaProcessor
+        changed: \bool = False
+        if self.alphaP != alpha:
+            changed = True
+        java_super_call(super(), "setAlpha", alpha)
+        if changed:
+            self.alphaProcessor = AlphaProcessor.getInstance()
+            self.updateImage()
+
+
+    def nextRotation(self) -> None:
+        java_super_call(super(), "nextRotation")
+        self.updateImage()
+
+
+    def previousRotation(self) -> None:
+        java_super_call(super(), "previousRotation")
+        self.updateImage()
+
+
+    def updateImage(self) -> None:
+        from playn.core.CanvasSurface import \CanvasSurface
+        canvasSurface: \CanvasSurface = self.canvasSurfaceArray[self.bufferedImageIndex]
+        canvasSurface.save()
+        self.imageRotationUtil.rotateImageCanvasSurfaceClear(self.originalImage, self.twoImages[self.bufferedImageIndex], canvasSurface, self.angleInfo.getAngle() + 90)
+        self.alphaProcessor.setAlpha(self.imageModifierUtil, self.originalImage, self.twoImages[self.bufferedImageIndex], self.alphaP)
+        self.imageRotationUtil.drawImage(self.originalImage, self.imageToShow, canvasSurface)
+        canvasSurface.restore()
+        self.swap()
+
+
+    def setFrame(self, index: int) -> None:
+        java_super_call(super(), "setFrame", index)
+        self.updateImage()
+
+
+    def swap(self) -> None:
+        self.imageToShow = self.twoImages[self.bufferedImageIndex]
+        if self.bufferedImageIndex == 0:
+            self.bufferedImageIndex = 1
+        else:
+            self.bufferedImageIndex = 0
+
+
+    def paintXY(self, \graphics: \Graphics, x: int, y: int) -> None:
+        from javax.microedition.lcdui.Graphics import Graphics
+        \graphics.drawImage(self.imageToShow, x, y, self.anchor)
+# from javax.microedition.lcdui.Graphics import Graphics
+# from javax.microedition.lcdui.Image import Image
+# from org.allbinary.animation.AnimationBehavior import AnimationBehavior
+# from org.allbinary.math.AngleInfo import AngleInfo
+# from org.allbinary.graphics.color.BasicColor import BasicColor
+# from org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
+# from org.allbinary.media.image.ImageModifierUtil import ImageModifierUtil
+# from org.allbinary.media.image.ImageRotationUtil import ImageRotationUtil
+# from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
+# from playn.core.CanvasImage import CanvasImage
+# from playn.core.CanvasSurface import CanvasSurface
+from org.allbinary.animation.image.AlphaBaseProcessor import AlphaBaseProcessor
+

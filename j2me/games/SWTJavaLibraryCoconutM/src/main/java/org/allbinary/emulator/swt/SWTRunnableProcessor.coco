@@ -1,0 +1,47 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.emulator.swt
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import lazy_static
+from org.allbinary.emulator.swt.SWTProcessor import SWTProcessor
+
+
+@java_inherited_overloads
+class SWTRunnableProcessor(SWTProcessor):
+    instanceR: \SWTRunnableProcessor = None
+
+
+    @staticmethod
+    def getInstance() -> \SWTRunnableProcessor:
+        return SWTRunnableProcessor.instanceR
+
+
+    def __init__(self) -> None:
+        super().__init__()
+
+
+    def process(self, display: \Display) -> None:
+        from org.eclipse.swt.widgets.Display import Display
+        self.runnable.run()
+# from org.eclipse.swt.widgets.Display import Display
+
+
+def _SWTRunnableProcessor_instanceR() -> object:
+    return SWTRunnableProcessor()
+
+lazy_static(SWTRunnableProcessor, "instanceR", _SWTRunnableProcessor_instanceR)
+

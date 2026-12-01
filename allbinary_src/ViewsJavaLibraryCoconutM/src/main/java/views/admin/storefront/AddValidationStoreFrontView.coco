@@ -1,0 +1,145 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.admin.storefront
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_super_call
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_bases
+from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
+from views.business.context.HttpContextView import HttpContextView
+
+
+@java_inherited_overloads
+class AddValidationStoreFrontView(*java_bases(HttpContextView, ValidationComponentInterface)):
+    def _java_defaults(self):
+        vars(self).setdefault("logUtil", None)
+        vars(self).setdefault("newStoreFrontInterface", None)
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+        if "newStoreFrontInterface" not in vars(self): self.newStoreFrontInterface: \StoreFrontInterface = None
+
+
+    def __init__(self, transformInfoInterface: \TransformInfoInterface) -> None:
+        \__class__._java_defaults(self)
+        from org.allbinary.business.context.modules.storefront.StoreFront import StoreFront
+        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
+        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+        super().__init__(transformInfoInterface)
+        \__class__._init_fields(self)
+        self.newStoreFrontInterface = StoreFront(self.getPageContext().getRequest())
+        if self.newStoreFrontInterface.getName() is None:
+            self.newStoreFrontInterface.setName(self.getWeblisketSession().getStoreName())
+
+
+    def isValid(self) -> \bool:
+        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
+        from org.allbinary.logic.io.file.AbFile import AbFile
+        from org.allbinary.logic.io.path.AbPath import AbPath
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            valid: \bool = True
+            if java_predicate(self.newStoreFrontInterface, "isValid") == False:
+                valid = False
+            if StoreFrontFactory.getInstance(self.newStoreFrontInterface.getName()) is not None:
+                valid = False
+            if java_predicate(AbFile.createAbFileFromAbPath(AbPath(self.getStoreViewsPath(), StringUtil.getInstance().EMPTY_STRING)), "isFile"):
+                valid = False
+            return valid
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                self.logUtil.put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
+            return False
+
+
+    # throws Exception
+    def getStoreViewsPath(self) -> str:
+        from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
+        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        stringBuffer: \StringMaker = \StringMaker()
+        stringBuffer.append(URLGLOBALS.getMainPath())
+        stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
+        stringBuffer.append(self.newStoreFrontInterface.getName())
+        return str(stringBuffer)
+
+
+    def validationInfo(self) -> str:
+        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import \StoreFrontFactory
+        from org.allbinary.logic.io.file.AbFile import \AbFile
+        from org.allbinary.logic.io.path.AbPath import \AbPath
+        from org.allbinary.logic.string.StringMaker import \StringMaker
+        from org.allbinary.logic.string.StringUtil import \StringUtil
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import \LogConfigTypeFactory
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
+        try:
+            stringBuffer: \StringMaker = \StringMaker()
+            if java_predicate(self.newStoreFrontInterface, "isValid") == False:
+                stringBuffer.append(self.newStoreFrontInterface.validationInfo())
+            if StoreFrontFactory.getInstance(self.newStoreFrontInterface.getName()) is not None:
+                stringBuffer.append("Store name already used<br/>")
+            if java_predicate(AbFile.createAbFileFromAbPath(AbPath(self.getStoreViewsPath(), StringUtil.getInstance().EMPTY_STRING)), "isFile"):
+                stringBuffer.append("Store name clashes with template name<br/>")
+            return str(stringBuffer)
+        except Exception as e:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            return "Error Validating Form"
+
+
+    def toValidationInfoDoc(self) -> \Document:
+        from org.w3c.dom.Document import Document
+        return None
+
+
+    def toValidationInfoNode(self, document: \Document) -> \Node:
+        from org.w3c.dom.Document import \Document
+        from org.w3c.dom.Node import Node
+        return None
+
+
+    # throws Exception
+    def view(self) -> str:
+        from views.ValidationOnlyTempUtil import ValidationOnlyTempUtil
+        return ValidationOnlyTempUtil.getInstance().view(self)
+
+
+    # throws Exception
+    def getTransformInfoInterface(self) -> \TransformInfoInterface:
+        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import \TransformInfoInterface
+        return java_super_call(super(), "getTransformInfoInterface")
+# from javax.servlet.http.HttpServletRequest import HttpServletRequest
+# from org.allbinary.business.context.modules.storefront.StoreFront import StoreFront
+# from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
+# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
+# from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
+# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.io.file.AbFile import AbFile
+# from org.allbinary.logic.io.path.AbPath import AbPath
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+# from org.w3c.dom.Document import Document
+# from org.w3c.dom.Node import Node
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+# from views.ValidationOnlyTempUtil import ValidationOnlyTempUtil
+

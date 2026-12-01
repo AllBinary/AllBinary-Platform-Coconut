@@ -1,0 +1,140 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io.file.zip
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class ZipFileUtil:
+    instance: \ZipFileUtil = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from org.allbinary.string.CommonStrings import CommonStrings
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+        self.commonStrings: \CommonStrings = \CommonStrings.getInstance()
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    @staticmethod
+    def getInstance() -> \ZipFileUtil:
+        return ZipFileUtil.instance
+
+
+    def create(self, outFilename: \str, fileBasicArrayList: \BasicArrayList) -> None:
+        from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
+        from org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
+        from org.allbinary.logic.io.StreamUtil import StreamUtil
+        from org.allbinary.logic.io.file.AbFile import AbFile
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        from org.allbinary.util.BasicArrayList import BasicArrayList
+        try:
+            zipFile: \AbFile = \AbFile.createAbFile(outFilename)
+            if zipFile.exists():
+                zipFile.delete()
+            zipFile.createNewFile()
+            outputStream: \ZipOutputStream = ZipOutputStream(AbFileOutputStream.createFromAbFile(zipFile))
+            streamUtil: \StreamUtil = \StreamUtil.getInstance()
+            stringBuffer: \StringMaker = \StringMaker()
+            byteArray: list[\int] = [0] * (16384)
+            fileInputStream: \AbFileInputStream = None
+            size: \int = fileBasicArrayList.size()
+            current: \int = 0
+            for i in range(0, size):
+                \file: \AbFile = fileBasicArrayList.get(i)
+                if java_predicate(\file, "isDirectory"):
+                    pass
+                elif java_predicate(\file, "isFile"):
+                    stringBuffer.delete(0, stringBuffer.length())
+                    stringBuffer.appendint(current)
+                    stringBuffer.append(" Creating Zip File Entry: ")
+                    stringBuffer.append(\file.getPath())
+                    self.logUtil.putF(\str(stringBuffer), self, "create()")
+                    try:
+                        fileInputStream = \AbFileInputStream.createFromAbFile(\file)
+                        outputStream.putNextEntry(ZipEntry(\file.getPath()))
+                        streamUtil.get(fileInputStream, outputStream, byteArray)
+                        outputStream.closeEntry()
+                        streamUtil.close(fileInputStream)
+                    except Exception as e:
+                        self.logUtil.putF("Skipping File (Probably Local): " + \str(\file.getPath()), self, "create()")
+                current += 1
+            streamUtil.close(outputStream)
+        except Exception as e:
+            self.logUtil.put(self.commonStrings.EXCEPTION, self, "create", e)
+
+
+    # throws Exception
+    def unzip(self, path: \str, zipFile: \AbFile, fileName: \str) -> None:
+        from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
+        from org.allbinary.logic.io.AbFileInputStream import \AbFileInputStream
+        from org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
+        from org.allbinary.logic.io.StreamUtil import \StreamUtil
+        from org.allbinary.logic.io.file.AbFile import \AbFile
+        from org.allbinary.logic.io.file.FileUtil import FileUtil
+        from org.allbinary.logic.string.StringMaker import \StringMaker
+        buffer: list[\int] = [0] * (16384)
+        inputStream: \ZipInputStream = None
+        try:
+            inputStream = ZipInputStream(\AbFileInputStream.createFromAbFile(zipFile))
+            zipEntry: \ZipEntry = None
+            stringBuffer: \StringMaker = \StringMaker()
+            fileUtil: \FileUtil = \FileUtil.getInstance()
+            while ((zipEntry := inputStream.getNextEntry())) is not None:
+                entryName: \str = zipEntry.getName()
+                if java_predicate(zipEntry, "isDirectory"):
+                    pass
+                else:
+                    entryFile: \AbFile = \AbFile.createAbFile(path + entryName)
+                    stringBuffer.delete(0, stringBuffer.length())
+                    stringBuffer.append("ZipEntry Name: ")
+                    stringBuffer.append(entryName)
+                    stringBuffer.append(" isFile: ")
+                    stringBuffer.appendboolean(java_predicate(entryFile, "isFile"))
+                    stringBuffer.append(" isDirectory: ")
+                    stringBuffer.appendboolean(java_predicate(entryFile, "isDirectory"))
+                    stringBuffer.append(" getParent: ")
+                    stringBuffer.append(entryFile.getParent())
+                    self.logUtil.putF(\str(stringBuffer), self, "unzip")
+                    dataOutputStream: \AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(entryFile)
+                    fileUtil.write(inputStream, dataOutputStream, buffer)
+                inputStream.closeEntry()
+        finally:
+            \StreamUtil.getInstance().close(inputStream)
+# from java.util.zip.ZipEntry import ZipEntry
+# from java.util.zip.ZipInputStream import ZipInputStream
+# from java.util.zip.ZipOutputStream import ZipOutputStream
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
+# from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
+# from org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
+# from org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
+# from org.allbinary.logic.io.StreamUtil import StreamUtil
+# from org.allbinary.logic.io.file.AbFile import AbFile
+# from org.allbinary.logic.io.file.FileUtil import FileUtil
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+
+
+def _ZipFileUtil_instance() -> object:
+    return ZipFileUtil()
+
+lazy_static(ZipFileUtil, "instance", _ZipFileUtil_instance)
+

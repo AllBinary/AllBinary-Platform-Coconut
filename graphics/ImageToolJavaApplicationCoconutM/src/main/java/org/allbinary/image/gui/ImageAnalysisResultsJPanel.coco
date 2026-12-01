@@ -1,0 +1,180 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.image.gui
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+# from javax.swing.JPanel import JPanel
+
+
+@java_inherited_overloads
+class ImageAnalysisResultsJPanel(JPanel):
+    def _java_defaults(self):
+        vars(self).setdefault("avgBlueJTextField", None)
+        vars(self).setdefault("avgGreenJTextField", None)
+        vars(self).setdefault("avgRedJTextField", None)
+        vars(self).setdefault("jComboBox1", None)
+        vars(self).setdefault("jLabel1", None)
+        vars(self).setdefault("jLabel10", None)
+        vars(self).setdefault("jLabel11", None)
+        vars(self).setdefault("jLabel12", None)
+        vars(self).setdefault("jLabel13", None)
+        vars(self).setdefault("jLabel2", None)
+        vars(self).setdefault("jLabel3", None)
+        vars(self).setdefault("jLabel4", None)
+        vars(self).setdefault("jLabel5", None)
+        vars(self).setdefault("jLabel6", None)
+        vars(self).setdefault("jLabel7", None)
+        vars(self).setdefault("jLabel8", None)
+        vars(self).setdefault("jLabel9", None)
+        vars(self).setdefault("matchingPixelsJTextField", None)
+        vars(self).setdefault("maxBlueJTextField", None)
+        vars(self).setdefault("maxGreenJTextField", None)
+        vars(self).setdefault("maxRedJTextField", None)
+        vars(self).setdefault("minBlueJTextField", None)
+        vars(self).setdefault("minGreenJTextField", None)
+        vars(self).setdefault("minRedJTextField", None)
+        vars(self).setdefault("percentMatchingJTextField", None)
+        vars(self).setdefault("totalPixelsJTextField", None)
+
+    def _init_fields(self) -> None:
+        if "avgBlueJTextField" not in vars(self): self.avgBlueJTextField: \JTextField = None
+        if "avgGreenJTextField" not in vars(self): self.avgGreenJTextField: \JTextField = None
+        if "avgRedJTextField" not in vars(self): self.avgRedJTextField: \JTextField = None
+        if "jComboBox1" not in vars(self): self.jComboBox1: \JComboBox = None
+        if "jLabel1" not in vars(self): self.jLabel1: \JLabel = None
+        if "jLabel10" not in vars(self): self.jLabel10: \JLabel = None
+        if "jLabel11" not in vars(self): self.jLabel11: \JLabel = None
+        if "jLabel12" not in vars(self): self.jLabel12: \JLabel = None
+        if "jLabel13" not in vars(self): self.jLabel13: \JLabel = None
+        if "jLabel2" not in vars(self): self.jLabel2: \JLabel = None
+        if "jLabel3" not in vars(self): self.jLabel3: \JLabel = None
+        if "jLabel4" not in vars(self): self.jLabel4: \JLabel = None
+        if "jLabel5" not in vars(self): self.jLabel5: \JLabel = None
+        if "jLabel6" not in vars(self): self.jLabel6: \JLabel = None
+        if "jLabel7" not in vars(self): self.jLabel7: \JLabel = None
+        if "jLabel8" not in vars(self): self.jLabel8: \JLabel = None
+        if "jLabel9" not in vars(self): self.jLabel9: \JLabel = None
+        if "matchingPixelsJTextField" not in vars(self): self.matchingPixelsJTextField: \JTextField = None
+        if "maxBlueJTextField" not in vars(self): self.maxBlueJTextField: \JTextField = None
+        if "maxGreenJTextField" not in vars(self): self.maxGreenJTextField: \JTextField = None
+        if "maxRedJTextField" not in vars(self): self.maxRedJTextField: \JTextField = None
+        if "minBlueJTextField" not in vars(self): self.minBlueJTextField: \JTextField = None
+        if "minGreenJTextField" not in vars(self): self.minGreenJTextField: \JTextField = None
+        if "minRedJTextField" not in vars(self): self.minRedJTextField: \JTextField = None
+        if "percentMatchingJTextField" not in vars(self): self.percentMatchingJTextField: \JTextField = None
+        if "totalPixelsJTextField" not in vars(self): self.totalPixelsJTextField: \JTextField = None
+
+
+    def __init__(self, imageAnalysisResultsArray: list[\ImageAnalysisResults]) -> None:
+        \__class__._java_defaults(self)
+        from org.allbinary.media.image.analysis.ImageAnalysisResults import ImageAnalysisResults
+        super().__init__()
+        \__class__._init_fields(self)
+        self.initComponents()
+        imageAnalysisResults: \ImageAnalysisResults = imageAnalysisResultsArray[0]
+        self.updateImageColorRangeResults(imageAnalysisResults)
+
+
+    def initComponents(self) -> None:
+        from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
+        self.jLabel1 = JLabel()
+        self.jLabel2 = JLabel()
+        self.jLabel3 = JLabel()
+        self.percentMatchingJTextField = JTextField()
+        self.totalPixelsJTextField = JTextField()
+        self.matchingPixelsJTextField = JTextField()
+        self.jComboBox1 = JComboBox()
+        self.jLabel4 = JLabel()
+        self.jLabel5 = JLabel()
+        self.jLabel6 = JLabel()
+        self.jLabel7 = JLabel()
+        self.avgRedJTextField = JTextField()
+        self.avgGreenJTextField = JTextField()
+        self.avgBlueJTextField = JTextField()
+        self.minGreenJTextField = JTextField()
+        self.jLabel8 = JLabel()
+        self.jLabel9 = JLabel()
+        self.jLabel10 = JLabel()
+        self.minRedJTextField = JTextField()
+        self.minBlueJTextField = JTextField()
+        self.jLabel11 = JLabel()
+        self.jLabel12 = JLabel()
+        self.jLabel13 = JLabel()
+        self.maxRedJTextField = JTextField()
+        self.maxGreenJTextField = JTextField()
+        self.maxBlueJTextField = JTextField()
+        self.jLabel1.setText("Matching Pixels:")
+        self.jLabel2.setText("Total Pixels:")
+        self.jLabel3.setText("Percent Matching:")
+        self.percentMatchingJTextField.setEditable(False)
+        self.totalPixelsJTextField.setEditable(False)
+        self.matchingPixelsJTextField.setEditable(False)
+        self.jComboBox1.setModel(DefaultComboBoxModel([CommonPhoneStrings.getInstance().ONE]))
+        self.jComboBox1.setEnabled(False)
+        self.jLabel4.setText("Image:")
+        self.jLabel5.setText("Average Red:")
+        self.jLabel6.setText("Average Green:")
+        self.jLabel7.setText("Average Blue:")
+        self.avgRedJTextField.setEditable(False)
+        self.avgGreenJTextField.setEditable(False)
+        self.avgBlueJTextField.setEditable(False)
+        self.minGreenJTextField.setEditable(False)
+        self.jLabel8.setText("Min Red:")
+        self.jLabel9.setText("Min Green:")
+        self.jLabel10.setText("Min Blue:")
+        self.minRedJTextField.setEditable(False)
+        self.minBlueJTextField.setEditable(False)
+        self.jLabel11.setText("Max Red:")
+        self.jLabel12.setText("Max Green:")
+        self.jLabel13.setText("Max Blue:")
+        self.maxRedJTextField.setEditable(False)
+        self.maxGreenJTextField.setEditable(False)
+        self.maxBlueJTextField.setEditable(False)
+        layout: \GroupLayout = GroupLayout(self)
+        self.setLayout(layout)
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.jLabel3).addComponent(self.jLabel2).addComponent(self.jLabel1).addComponent(self.jLabel5).addComponent(self.jLabel6).addComponent(self.jLabel7).addComponent(self.jLabel4)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.jComboBox1, GroupLayout.PREFERRED_SIZE, 81, GroupLayout.PREFERRED_SIZE).addComponent(self.avgBlueJTextField, GroupLayout.DEFAULT_SIZE, 81, Short.MAX_VALUE).addComponent(self.avgGreenJTextField, GroupLayout.DEFAULT_SIZE, 81, Short.MAX_VALUE).addComponent(self.avgRedJTextField, GroupLayout.DEFAULT_SIZE, 81, Short.MAX_VALUE).addComponent(self.totalPixelsJTextField, GroupLayout.DEFAULT_SIZE, 81, Short.MAX_VALUE).addComponent(self.percentMatchingJTextField, GroupLayout.DEFAULT_SIZE, 81, Short.MAX_VALUE).addComponent(self.matchingPixelsJTextField, GroupLayout.DEFAULT_SIZE, 81, Short.MAX_VALUE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.jLabel12).addComponent(self.jLabel13).addComponent(self.jLabel8).addComponent(self.jLabel9).addComponent(self.jLabel10).addComponent(self.jLabel11)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.minRedJTextField, GroupLayout.PREFERRED_SIZE, 82, GroupLayout.PREFERRED_SIZE).addComponent(self.maxGreenJTextField, GroupLayout.PREFERRED_SIZE, 82, GroupLayout.PREFERRED_SIZE).addComponent(self.minGreenJTextField, GroupLayout.PREFERRED_SIZE, 82, GroupLayout.PREFERRED_SIZE).addComponent(self.minBlueJTextField, GroupLayout.PREFERRED_SIZE, 82, GroupLayout.PREFERRED_SIZE).addComponent(self.maxRedJTextField, GroupLayout.PREFERRED_SIZE, 82, GroupLayout.PREFERRED_SIZE).addComponent(self.maxBlueJTextField, GroupLayout.PREFERRED_SIZE, 82, GroupLayout.PREFERRED_SIZE)).addContainerGap(18, Short.MAX_VALUE)))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel4).addComponent(self.jComboBox1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel1).addComponent(self.matchingPixelsJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.jLabel8).addComponent(self.minRedJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel2).addComponent(self.totalPixelsJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.jLabel9).addComponent(self.minGreenJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel3).addComponent(self.percentMatchingJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.jLabel10).addComponent(self.minBlueJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel5).addComponent(self.avgRedJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.jLabel11).addComponent(self.maxRedJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel6).addComponent(self.avgGreenJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.maxGreenJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.jLabel12)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel7).addComponent(self.avgBlueJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.jLabel13).addComponent(self.maxBlueJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))))
+
+
+    def updateImageColorRangeResults(self, imageAnalysisResults: \ImageAnalysisResults) -> None:
+        from org.allbinary.media.image.analysis.ImageAnalysisResults import \ImageAnalysisResults
+        from org.allbinary.media.image.analysis.ImageColorRangeResults import ImageColorRangeResults
+        from org.allbinary.media.image.analysis.ImageColorResults import ImageColorResults
+        imageColorRangeResults: \ImageColorRangeResults = imageAnalysisResults.getImageColorRangeResults()
+        self.matchingPixelsJTextField.setText(str(int(imageColorRangeResults.getMatchingPixelsChecked())))
+        self.totalPixelsJTextField.setText(str(int(imageColorRangeResults.getTotalPixelsChecked())))
+        self.percentMatchingJTextField.setText(str(float(imageColorRangeResults.getPercent())))
+        imageColorResults: \ImageColorResults = imageAnalysisResults.getImageColorResults()
+        self.avgRedJTextField.setText(str(float(imageColorResults.getColorAverage().getAvgRed())))
+        self.avgGreenJTextField.setText(str(float(imageColorResults.getColorAverage().getAvgGreen())))
+        self.avgBlueJTextField.setText(str(float(imageColorResults.getColorAverage().getAvgBlue())))
+        self.minRedJTextField.setText(str(int(imageColorResults.getColorRange().getMinRed())))
+        self.minGreenJTextField.setText(str(int(imageColorResults.getColorRange().getMinGreen())))
+        self.minBlueJTextField.setText(str(int(imageColorResults.getColorRange().getMinBlue())))
+        self.maxRedJTextField.setText(str(int(imageColorResults.getColorRange().getMaxRed())))
+        self.maxGreenJTextField.setText(str(int(imageColorResults.getColorRange().getMaxGreen())))
+        self.maxBlueJTextField.setText(str(int(imageColorResults.getColorRange().getMaxBlue())))
+# from org.allbinary.media.image.analysis.ImageAnalysisResults import ImageAnalysisResults
+# from org.allbinary.media.image.analysis.ImageColorRangeResults import ImageColorRangeResults
+# from org.allbinary.media.image.analysis.ImageColorResults import ImageColorResults
+# from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
+# from javax.swing.DefaultComboBoxModel import DefaultComboBoxModel
+# from javax.swing.GroupLayout import GroupLayout
+# from javax.swing.JComboBox import JComboBox
+# from javax.swing.JLabel import JLabel
+# from javax.swing.JTextField import JTextField
+# from javax.swing.LayoutStyle import LayoutStyle
+

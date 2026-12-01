@@ -1,0 +1,20 @@
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
+
+from __future__ import annotations
+
+from org.allbinary.game.input.CompleteMotionGestureInputEventListenerInterface import CompleteMotionGestureInputEventListenerInterface
+
+
+class CompleteMotionGestureInputEventListener(CompleteMotionGestureInputEventListenerInterface):
+
+
+    def onEvent(self, eventObject: \AllBinaryEventObject) -> None:
+        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+        pass
+
+
+    def onCompleteMotionGestureInputEvent(self, completeMotionGestureInputEvent: \CompleteMotionGestureInputEvent) -> None:
+        pass
+# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+

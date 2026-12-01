@@ -1,0 +1,154 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.select
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_predicate
+from org.allbinary.logic.visual.dhtml.html.HtmlTag import HtmlTag
+
+
+@java_inherited_overloads
+class HtmlSelect(HtmlTag):
+    def _java_defaults(self):
+        vars(self).setdefault("END", None)
+        vars(self).setdefault("STARTSELECT", None)
+        vars(self).setdefault("ENDSELECT", None)
+        vars(self).setdefault("SIZE", None)
+        vars(self).setdefault("NAME", None)
+        vars(self).setdefault("STARTOPTION", None)
+        vars(self).setdefault("SELETED", None)
+        vars(self).setdefault("ENDOPTION", None)
+        vars(self).setdefault("before", None)
+        vars(self).setdefault("name", None)
+        vars(self).setdefault("after", None)
+        vars(self).setdefault("size", None)
+        vars(self).setdefault("selected", None)
+        vars(self).setdefault("options", None)
+        vars(self).setdefault("multiple", None)
+        vars(self).setdefault("isMultipleSelect", False)
+
+    def _init_fields(self) -> None:
+        self.END: \str = ">"
+        self.STARTSELECT: \str = "<SELECT "
+        self.ENDSELECT: \str = "</SELECT>"
+        self.SIZE: \str = "SIZE=\""
+        self.NAME: \str = "NAME=\""
+        self.STARTOPTION: \str = "<OPTION"
+        self.SELETED: \str = "SELECTED"
+        self.ENDOPTION: \str = "</OPTION>"
+        if "before" not in vars(self): self.before: \str = None
+        if "name" not in vars(self): self.name: \str = None
+        if "after" not in vars(self): self.after: \str = None
+        if "size" not in vars(self): self.size: \str = None
+        if "selected" not in vars(self): self.selected: \str = None
+        if "options" not in vars(self): self.options: \BasicArrayList = None
+        self.multiple: \str = "multiple"
+        self.isMultipleSelect: \bool = False
+
+
+    def __init__(self, before: \str, size: \str, name: \str, after: \str) -> None:
+        \__class__._java_defaults(self)
+        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        super().__init__()
+        \__class__._init_fields(self)
+        self.before = before
+        self.size = size
+        self.name = name
+        self.after = after
+        self.options = BasicArrayListD()
+
+
+    def addOption(self, key: \str) -> None:
+        self.options.add(key)
+
+
+    def addOptions(self, fileName: \str) -> None:
+        from org.allbinary.logic.io.LineReader import LineReader
+        try:
+            lineReader: \LineReader = \LineReader(fileName)
+            while java_predicate(lineReader, "hasNext"):
+                option: \str = lineReader.next()
+                self.addOption(option)
+        except Exception as e:
+            self.addOption("Error")
+
+
+    def setSelected(self, selected: \str) -> None:
+        self.selected = selected
+
+
+    def isMultiple(self) -> \bool:
+        return self.isMultipleSelect
+
+
+    def setMultiple(self, value: \bool) -> None:
+        self.isMultipleSelect = value
+
+
+    def getOptions(self) -> \str:
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        stringUtil: \StringUtil = \StringUtil.getInstance()
+        result: \str = stringUtil.EMPTY_STRING
+        optionsArray: list[object] = self.options.toArray()
+        optionsSize: \int = len(optionsArray)
+        for i in range(0, optionsSize):
+            value: \str = optionsArray[i]
+            if value is not None and value.compareTo(stringUtil.EMPTY_STRING) != 0:
+                result += \str(self.STARTOPTION)
+                result += \str(self.END)
+                result += \str(value)
+                result += \str(self.ENDOPTION)
+        return result
+
+
+    def toString(self) -> \str:
+        from org.allbinary.logic.string.StringUtil import \StringUtil
+        stringUtil: \StringUtil = \StringUtil.getInstance()
+        result: \str = stringUtil.EMPTY_STRING
+        attributeKeys: list[object] = self.otherAttributes.keySet().toArray()
+        attributeSize: \int = len(attributeKeys)
+        result = self.before
+        result += \str(self.STARTSELECT)
+        result += \str(self.NAME)
+        result += \str(self.name)
+        result += "\" "
+        result += \str(self.SIZE)
+        result += \str(self.size)
+        result += "\" "
+        for i in range(0, attributeSize):
+            key: \str = attributeKeys[i]
+            value: \str = self.otherAttributes.get(key)
+            if value is not None and value.compareTo(stringUtil.EMPTY_STRING) != 0:
+                result += \str(key)
+                result += "=\""
+                result += \str(value)
+                result += "\" "
+        if java_predicate(self, "isMultiple"):
+            result += " " + self.multiple + " "
+        result += \str(self.END)
+        result += \str(self.getOptions())
+        result += \str(self.ENDSELECT)
+        result += \str(self.after)
+        return result
+
+    def __str__(self) -> \str:
+        return self.toString()
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+# from org.allbinary.logic.StdUtil import StdUtil
+# from org.allbinary.logic.io.LineReader import LineReader
+# from org.allbinary.logic.string.StringUtil import StringUtil
+

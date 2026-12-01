@@ -1,0 +1,64 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.physics.velocity
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import lazy_static
+from org.allbinary.game.physics.velocity.VelocityBehaviorBase import VelocityBehaviorBase
+
+
+@java_inherited_overloads
+class DragVelocityBehavior(VelocityBehaviorBase):
+    instance: \DragVelocityBehavior = None
+
+    def __init__(self) -> None:
+        super().__init__()
+
+
+    def \reduce(self, velocityProperties: \BasicVelocityProperties, nominator: int, denominator: int) -> None:
+        from org.allbinary.logic.math.BasicDecimal import BasicDecimal
+        if velocityProperties.getVelocityXBasicDecimalP().getUnscaled() != 0:
+            basicDecimal: \BasicDecimal = velocityProperties.getVelocityXBasicDecimalP()
+            basicDecimal.multiplyint(nominator)
+            basicDecimal.divideint(denominator)
+        if velocityProperties.getVelocityYBasicDecimalP().getUnscaled() != 0:
+            basicDecimal: \BasicDecimal = velocityProperties.getVelocityYBasicDecimalP()
+            basicDecimal.multiplyint(nominator)
+            basicDecimal.divideint(denominator)
+
+
+    def reduceX(self, velocityProperties: \BasicVelocityProperties, nominator: int, denominator: int) -> None:
+        from org.allbinary.logic.math.BasicDecimal import \BasicDecimal
+        basicDecimal: \BasicDecimal = velocityProperties.getVelocityXBasicDecimalP()
+        if basicDecimal.getUnscaled() != 0:
+            basicDecimal.multiplyint(nominator)
+            basicDecimal.divideint(denominator)
+
+
+    def reduceY(self, velocityProperties: \BasicVelocityProperties, nominator: int, denominator: int) -> None:
+        from org.allbinary.logic.math.BasicDecimal import \BasicDecimal
+        if velocityProperties.getVelocityYBasicDecimalP().getUnscaled() != 0:
+            basicDecimal: \BasicDecimal = velocityProperties.getVelocityYBasicDecimalP()
+            basicDecimal.multiplyint(nominator)
+            basicDecimal.divideint(denominator)
+# from org.allbinary.logic.math.BasicDecimal import BasicDecimal
+
+
+def _DragVelocityBehavior_instance() -> object:
+    return DragVelocityBehavior()
+
+lazy_static(DragVelocityBehavior, "instance", _DragVelocityBehavior_instance)
+

@@ -1,0 +1,49 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway
+
+from __future__ import annotations
+
+from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
+
+
+class PaymentGatewayMapping(TableMappingInterface):
+
+    def _init_fields(self) -> None:
+        if "paymentGatewayInterface" not in vars(self): self.paymentGatewayInterface: \PaymentGatewayInterface = None
+
+
+    def __init__(self, paymentGatewayInterface: \PaymentGatewayInterface) -> None:
+        \__class__._init_fields(self)
+        self.paymentGatewayInterface = paymentGatewayInterface
+
+
+    # throws Exception
+    def toHashMap(self) -> \HashMap:
+        from java.util.HashMap import HashMap
+        return self.paymentGatewayInterface.toHashMap(False)
+
+
+    def toVector(self) -> \BasicArrayList:
+        from org.allbinary.util.BasicArrayList import BasicArrayList
+        return self.paymentGatewayInterface.toVector(False)
+
+
+    # throws Exception
+    def getKey(self) -> object:
+        return self.paymentGatewayInterface.getKey()
+# from java.util.HashMap import HashMap
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+

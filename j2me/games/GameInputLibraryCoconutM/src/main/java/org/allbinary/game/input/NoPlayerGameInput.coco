@@ -1,0 +1,64 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+import threading
+from java.lang.JavaRuntimeStatic import lazy_static
+from org.allbinary.game.input.PlayerGameInput import PlayerGameInput
+
+
+@java_inherited_overloads
+class NoPlayerGameInput(PlayerGameInput):
+    SINGLETON: \NoPlayerGameInput = None
+    _lock = threading.RLock()
+
+
+    @staticmethod
+    def getInstance() -> \NoPlayerGameInput:
+        return NoPlayerGameInput.SINGLETON
+
+
+    def __init__(self) -> None:
+        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        super().__init__(BasicArrayListD(), BasicArrayListD(), -1)
+
+
+    def onDownGameKeyEvent(self, gameKeyEvent: \GameKeyEvent) -> None:
+        with self._lock:
+            return \__class__.__dict__["_onDownGameKeyEvent_unlocked"].__get__(self, \__class__)(gameKeyEvent)
+
+    def _onDownGameKeyEvent_unlocked(self, gameKeyEvent: \GameKeyEvent) -> None:
+        from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
+        pass
+
+
+    def onUpGameKeyEvent(self, gameKeyEvent: \GameKeyEvent) -> None:
+        with self._lock:
+            return \__class__.__dict__["_onUpGameKeyEvent_unlocked"].__get__(self, \__class__)(gameKeyEvent)
+
+    def _onUpGameKeyEvent_unlocked(self, gameKeyEvent: \GameKeyEvent) -> None:
+        from org.allbinary.game.input.event.GameKeyEvent import \GameKeyEvent
+        pass
+# from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+
+
+def _NoPlayerGameInput_SINGLETON() -> object:
+    return NoPlayerGameInput()
+
+lazy_static(NoPlayerGameInput, "SINGLETON", _NoPlayerGameInput_SINGLETON)
+

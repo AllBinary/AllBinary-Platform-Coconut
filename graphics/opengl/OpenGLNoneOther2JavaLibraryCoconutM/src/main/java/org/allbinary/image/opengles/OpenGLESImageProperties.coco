@@ -1,0 +1,36 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.image.opengles
+
+from __future__ import annotations
+
+
+
+class OpenGLESImageProperties:
+
+    def _init_fields(self) -> None:
+        self.textureID: \int = -1
+        self.scaleX: \float = 1.0
+        self.scaleY: \float = 1.0
+        self.scaleX2: \float = 1.0
+        self.scaleY2: \float = 1.0
+        if "angle" not in vars(self): self.angle: \int = 0
+        self.redf: \float = 1.0
+        self.greenf: \float = 1.0
+        self.bluef: \float = 1.0
+        self.alphaf: \float = 1.0
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+

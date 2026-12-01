@@ -1,0 +1,40 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import lazy_static
+from org.allbinary.graphics.opengles.OpenGLVUtilBase import OpenGLVUtilBase
+
+
+@java_inherited_overloads
+class OpenGLVUtil(OpenGLVUtilBase):
+    instance: \OpenGLVUtil = None
+
+    def __init__(self) -> None:
+        super().__init__()
+
+
+    @staticmethod
+    def getInstance() -> \OpenGLVUtil:
+        return OpenGLVUtil.instance
+
+
+def _OpenGLVUtil_instance() -> object:
+    return OpenGLVUtil()
+
+lazy_static(OpenGLVUtil, "instance", _OpenGLVUtil_instance)
+

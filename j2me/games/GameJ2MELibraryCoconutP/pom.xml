@@ -1,0 +1,192 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>GameJ2MELibraryPOMCoconut</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>GameJ2MELibraryPOMCoconut</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+
+        <!--
+        NoGyroSensorLibrary
+
+        -->
+        <!--<module>../../android/AndroidUtilJavaLibraryCoconutM</module>-->
+
+        <module>../../../allbinary_src/security/SimpleCryptLibraryCoconutM</module>
+        <!--
+        <module>../../../../working_thirdparty/security/BouncyCastleDESJavaLibraryCoconutM</module>
+        <module>../../../../working_thirdparty/communication/XmlRpc/XmlRpcJavaLibraryCoconutM</module>
+        -->
+        <module>../../../allbinary_src/TokenizerJavaLibraryCoconutM</module>
+        <module>../../../allbinary_src/security/BasicSecurityJavaLibraryCoconutM</module>
+        <!--<module>../../../replace_these_stub_projects/security/YourCryptFileJavaLibraryCoconutM</module>-->
+        <module>../../../replace_these_stub_projects/security/YourSecurityJavaLibraryCoconutM</module>
+        <module>../../../replace_these_stub_projects/communication/YourXmlRpcJavaLibraryCoconutM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEOnlyJavaLibraryCoconutM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MECompatibilityJavaLibraryCoconutM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEJsInteropCompatibilityJavaLibraryCoconutM</module>
+
+        <module>../../DebugJavaLibraryCoconutM</module>             
+        <module>../../ResourceLibraryCoconutM</module>
+        <module>../../ResourceJ2MEJavaLibraryCoconutM</module>
+        <!--<module>../../AndroidResourceLibraryCoconutM</module>-->
+        <!--<module>../../../allbinary_src/hardware/AndroidSystemJavaLibraryCoconutM</module>-->
+
+        <module>../../../game/behavior/ArtificialIntelligenceLibraryCoconutM</module>
+
+        <module>../../media/graphics/PlatformNullImageJavaLibraryCoconutM</module>
+        <module>../../media/graphics/ImageCacheBaseJ2MEJavaLibraryCoconutM</module>
+        <module>../../media/graphics/ImageCacheJ2MEJavaLibraryCoconutM</module>
+        <module>../../../graphics/opengl/OpenGLJ2MENoneJavaLibraryCoconutM</module>
+        <module>../../../graphics/opengl/OpenGLNoneJavaLibraryCoconutM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOtherJavaLibraryCoconutM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOther2JavaLibraryCoconutM</module>
+        <module>../../../graphics/opengl/OpenGLESBaseJ2MEJavaLibraryCoconutM</module>
+
+        <module>../../media/graphics/animation/AnimationLibraryCoconutM</module>
+        <module>../../media/graphics/animation/RotationAnimationJavaLibraryCoconutM</module>
+
+        <module>../../games/GameInputLibraryCoconutM</module>
+
+        <module>../../games/GameScoresBaseJavaLibraryCoconutM</module>
+        <module>../../games/GameScoresBaseJ2MELibraryCoconutM</module>
+
+        <module>../../statistics/ApplicationStatisticsHTMLLibraryCoconutM</module>
+        <!--
+        <module>../../games/GameConfigurationHTMLJavaLibraryCoconutM</module>
+        -->
+        <module>../../games/GameConfigurationJ2MEJavaLibraryCoconutM</module>   
+        <module>../../games/GameConfigurationJavaLibraryCoconutM</module>
+
+        <module>../../games/GameIntermissionLibraryCoconutM</module>
+
+        <module>../../GroupLibraryCoconutM</module>
+
+        <module>../../input/NoSensorJavaLibraryCoconutM</module>
+
+        <module>../../input/AllBinarySensorJavaLibraryCoconutM</module>
+
+        <module>../../input/platform/me/GameInputMEJavaLibraryCoconutM</module>
+        <module>../../input/platform/me/GameInputMEKeyOnlyJavaLibraryCoconutM</module>
+        <module>../../input/platform/me/GameInputMEMotionJavaLibraryCoconutM</module>
+        <module>../../input/platform/pc/GameInputPCBaseJavaLibraryCoconutM</module>
+        <module>../../input/platform/pc/GameInputPCJavaLibraryCoconutM</module>
+        <module>../../input/platform/pc/GameInputPCKeyOnlyJavaLibraryCoconutM</module>
+        <module>../../input/platform/pc/GameInputPCMotionJavaLibraryCoconutM</module>
+        <module>../../input/platform/pc/GameInputSwtJavaLibraryCoconutM</module>
+
+        <module>../../input/AllBinaryGyroSensorJavaLibraryCoconutM</module>
+        <module>../../input/MotionGestureJavaLibraryCoconutM</module>
+        
+        <module>../../input/MotionGestureBaseJavaLibraryCoconutM</module>
+
+        <module>../../games/GameInputPersistanceLibraryCoconutM</module>
+        <module>../../games/GameInputNoPersistanceLibraryCoconutM</module>
+        
+        <module>../../lib/VectorThreeDimensionalLibraryCoconutM</module>
+        <module>../../input/AllBinaryAccelerometerSensorJavaLibraryCoconutM</module>
+        <module>../../input/NoGyroSensorJavaLibraryCoconutM</module>
+        <module>../../input/JSEGyroSensorJavaLibraryCoconutM</module>
+        <!--
+        <module>../../input/android/</module>
+        <module>../../input/platform/android/GameInputAndroidBaseJavaLibraryCoconutM</module>
+        -->
+
+        <module>../../media/sound/BasicPlayerJavaLibraryCoconutM</module>
+        <module>../../media/sound/BasicPlayerMIDP2JavaLibraryCoconutM</module>
+        <module>../../media/sound/NoPlayerJavaLibraryCoconutM</module>
+        <module>../../media/sound/SoundJ2MELibraryCoconutM</module>
+
+        <module>../../media/motion/AllBinaryVibrationJavaLibraryCoconutM</module>
+        <module>../../media/motion/NoVibrateJavaLibraryCoconutM</module>
+        <!--<module>../../media/motion/VibrateAndroidJavaLibraryCoconutM</module>-->
+
+        <module>../../media/graphics/NullCustomUIJavaLibraryCoconutM</module>
+        <module>../../media/graphics/NullCustomUIBaseJavaLibraryCoconutM</module>
+
+        <module>../../media/graphics/FormValidationJavaLibraryCoconutM</module>
+        
+        <module>../../media/graphics/FormJavaLibraryCoconutM</module>
+        <module>../../media/graphics/FormBaseJavaLibraryCoconutM</module>
+        <!--
+        <module>../../media/graphics/FormJMEJavaLibraryCoconutM</module>
+        -->
+        <module>../../../j2me/media/graphics/FormJMEJavaLibraryCoconutM</module>
+
+        <module>../../media/graphics/animation/AnimationResourceJavaLibraryCoconutM</module>
+        <module>../../media/graphics/animation/TransitionAnimationJavaLibraryCoconutM</module>
+        <module>../../media/graphics/animation/NoTransitionAnimationJavaLibraryCoconutM</module>
+        <!--
+        AndroidTransitionAnimationJavaLibraryM
+        -->
+        <module>../../media/graphics/animation/GameAnimationJavaLibraryCoconutM</module>
+        <module>../../games/GameResourceJavaLibraryCoconutM</module>
+        <module>../../games/GameSoundsJavaLibraryCoconutM</module>
+
+        <module>../../input/TouchInputLibraryCoconutP</module>
+
+        <module>../../media/MediaDataCoconutM</module>
+        <module>../../media/sound/NotDeviceSpecificNoMediaMIDP1LibraryCoconutM</module>
+
+        <module>../../../allbinary_src/content/ContentNoneJavaLibraryCoconutM</module>
+        <!--<module>../../../allbinary_src/content/ContentAndroidJavaLibraryCoconutM</module>-->
+
+        <module>../../games/GameConfigurationFormJavaLibraryCoconutM</module>
+
+        <module>../../FullScreenNoneJavaLibraryCoconutM</module>
+        <!--
+        <module>../../FullScreenJavaLibraryCoconutM</module>
+        -->
+
+        <module>../../../physics/VelocityLibraryCoconutM</module>
+
+        <module>../../games/weapon/SoundsBasicWeaponsJavaLibraryCoconutM</module>
+
+        <module>../../lib/TrigJ2MELibraryCoconutM</module>
+
+        <module>../../media/graphics/geography/map/LayerPlacementLibraryCoconutM</module>
+        <module>../../media/graphics/layer/AllBinaryLayerJavaLibraryCoconutM</module>
+
+        <module>../../ScreenCaptureNoneJavaLibraryCoconutM</module>
+        
+        <module>../licensing/GameLicensingNullJavaLibraryCoconutM</module>
+        
+        <module>../../business/advertisement/AllBinaryAdvertisementClientJavaLibraryCoconutM</module>
+        <module>../../business/advertisement/AdvertisementClientNoneJavaLibraryCoconutM</module>
+
+        <module>../GameNotificationJavaLibraryCoconutM</module>
+
+        <module>../../../graphics/opengl/NoSWTJavaLibraryCoconutM</module>
+        <module>../../../graphics/opengl/SWTWithoutJOGLJavaLibraryCoconutM</module>
+        <module>../SWTJavaLibraryCoconutM</module>
+        <module>../GameJ2MELibraryCoconutM</module>
+        
+        <!--
+        <module>../GameJ2MEOptionalLibraryPOCoconutM</module>
+        -->
+    
+    </modules>
+
+</project>
+

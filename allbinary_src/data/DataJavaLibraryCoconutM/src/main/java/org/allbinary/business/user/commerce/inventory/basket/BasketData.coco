@@ -1,0 +1,36 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.basket
+
+from __future__ import annotations
+
+
+
+class BasketData:
+    BASKET: \str = "BASKET"
+    NAME: \str = "NAME"
+    BASKETREVIEW: \str = "BASKET_REVIEW"
+    TOTALWEIGHT: \str = "BASKET_TOTALWEIGTH"
+    ITEMTOTAL: \str = "BASKET_ITEMTOTAL"
+    ITEMTOTALINBASKET: \str = "BASKET_ITEMTOTALINBASKET"
+    SUBTOTAL: \str = "BASKET_SUBTOTAL"
+    ISEMPTY: \str = "BASKET_ISEMPTY"
+    INSERT: \str = "BASKET_INSERT"
+    DELETE: \str = "BASKET_DELETE"
+    ADJUST: \str = "BASKET_ADJUST"
+
+
+    def __init__(self) -> None:
+        pass
+

@@ -1,0 +1,203 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.form
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_super_call
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_bases
+from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
+from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
+
+
+@java_inherited_overloads
+class ScrollCurrentSelectionForm(*java_bases(ScrollSelectionForm, UpdateMyFontInterface)):
+    def _java_defaults(self):
+        vars(self).setdefault("moveForSmallScreen", False)
+        vars(self).setdefault("updateMyFontProcessor", None)
+        vars(self).setdefault("myFontProcessor", None)
+        vars(self).setdefault("processor", None)
+        vars(self).setdefault("preItemIndexDx", None)
+        vars(self).setdefault("dx", 0)
+        vars(self).setdefault("dy", 0)
+        vars(self).setdefault("maxWidth", 0)
+
+    def _init_fields(self) -> None:
+        from org.allbinary.canvas.Processor import Processor
+        from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
+        if "moveForSmallScreen" not in vars(self): self.moveForSmallScreen: bool = False
+        self.updateMyFontProcessor: \MyFontProcessor = UpdateMyFontProcessor(self)
+        self.myFontProcessor: \MyFontProcessor = self.updateMyFontProcessor
+        self.processor: \Processor = \Processor.getInstance()
+        self.preItemIndexDx: \ItemIndexDx = \ItemIndexDx.getInstance()
+        if "dx" not in vars(self): self.dx: \int = 0
+        if "dy" not in vars(self): self.dy: \int = 0
+        self.maxWidth: \int = 0
+
+
+    def __init__(self, title: str, items: list[\ABCustomItem], formPaintableFactory: \ItemPaintableFactory, border: \int, adjustedExtraBorder: \int, moveForSmallScreen: bool, backgroundBasicColor: \BasicColor, foregroundBasicColor: \BasicColor) -> None:
+        \__class__._java_defaults(self)
+        from org.allbinary.graphics.color.BasicColor import BasicColor
+        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+        super().__init__(title, items, formPaintableFactory, border, adjustedExtraBorder, backgroundBasicColor, foregroundBasicColor)
+        \__class__._init_fields(self)
+        self.moveForSmallScreen = moveForSmallScreen
+
+
+    # throws Exception
+    def init(self, rectangle: \Rectangle, formType: \FormType) -> None:
+        from org.allbinary.graphics.form.FormTypeFactory import FormTypeFactory
+        from org.allbinary.graphics.form.VerticalFormProcessor import VerticalFormProcessor
+        from org.allbinary.graphics.form.VerticalItemIndexDx import VerticalItemIndexDx
+        from org.allbinary.graphics.form.HorizontalFormProcessor import HorizontalFormProcessor
+        from org.allbinary.graphics.form.HorizontalItemIndexDx import HorizontalItemIndexDx
+        from org.allbinary.graphics.form.TempHorizontalFormProcessor import TempHorizontalFormProcessor
+        from org.allbinary.graphics.form.TempHorizontalItemIndexDx import TempHorizontalItemIndexDx
+        from org.allbinary.graphics.Rectangle import Rectangle
+        java_super_call(super(), "init", rectangle, formType)
+        formTypeFactory: \FormTypeFactory = \FormTypeFactory.getInstance()
+        if formType == formTypeFactory.TEMP_HORIZONTAL_FORM:
+            self.processor = TempHorizontalFormProcessor(self)
+            self.preItemIndexDx = TempHorizontalItemIndexDx(self)
+        elif formType == formTypeFactory.HORIZONTAL_FORM:
+            self.processor = HorizontalFormProcessor(self)
+            self.preItemIndexDx = HorizontalItemIndexDx(self)
+        elif formType == formTypeFactory.VERTICAL_CENTER_FORM:
+            self.processor = VerticalFormProcessor(self)
+            self.preItemIndexDx = VerticalItemIndexDx(self)
+        elif formType == formTypeFactory.NULL_FORM_TYPE:
+            pass
+        else:
+            self.logUtil.putF(formTypeFactory.UNK, self, self.commonStrings.INIT)
+        self.myFontProcessor = self.updateMyFontProcessor
+
+
+    def updateMeasurement(self, \graphics: \Graphics) -> None:
+        from javax.microedition.lcdui.Graphics import Graphics
+        from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
+        self.myFontProcessor = \MyFontProcessor.getInstance()
+
+
+    def processTempHorizontalForm(self) -> None:
+        self.dx = self.x - 30 + (self.rectangle.getWidth() >> 1)
+        self.dy = self.y
+
+
+    def processHorizontalForm(self) -> None:
+        from org.allbinary.graphics.form.item.ABCustomItem import \ABCustomItem
+        size: \int = self.size()
+        totalWidth: \int = 0
+        \item: \ABCustomItem = None
+        for index in range(0, size):
+            \item = self.get(index)
+            totalWidth += \item.getMinimumWidth() + self.border
+        self.dx = self.x + (self.rectangle.getWidth() >> 1) - (\int(totalWidth) >> (\int(1) & 31))
+        self.dy = self.y + (self.rectangle.getHeight() >> 1)
+        if self.moveForSmallScreen:
+            maxTitleHeight: \int = 175
+            if self.dy < maxTitleHeight:
+                self.dy = maxTitleHeight
+
+
+    def processVerticalForm(self) -> None:
+        from org.allbinary.graphics.form.item.ABCustomItem import \ABCustomItem
+        totalHeight: \int = 0
+        size: \int = self.size()
+        item2: \ABCustomItem = None
+        for index in range(0, size):
+            item2 = self.get(index)
+            if self.maxWidth < item2.getMinimumWidth():
+                self.maxWidth = item2.getMinimumWidth()
+            totalHeight += item2.getMinimumHeight() + self.border
+        self.dx = (java_divide((self.rectangle.getWidth() - self.maxWidth), 2))
+        if self.size() > 0:
+            self.dy = self.y + (java_divide((self.rectangle.getHeight() - totalHeight), 2))
+            if self.moveForSmallScreen:
+                maxTitleHeight: \int = 175
+                if self.dy < maxTitleHeight:
+                    self.dy = maxTitleHeight
+        else:
+            self.dy = self.y
+
+
+    def getXTempHorizontalForm(self, index: \int, \item: \ABCustomItem, dx: \int, dy: \int) -> \int:
+        from org.allbinary.graphics.form.item.ABCustomItem import \ABCustomItem
+        return self.getDiffX(\item)
+
+
+    def getXHorizontalForm(self, index: \int, \item: \ABCustomItem, dx: \int, dy: \int) -> \int:
+        from org.allbinary.graphics.form.item.ABCustomItem import \ABCustomItem
+        return 0
+
+
+    def getXVerticalForm(self, index: \int, \item: \ABCustomItem, dx: \int, dy: \int) -> \int:
+        from org.allbinary.graphics.form.item.ABCustomItem import \ABCustomItem
+        return self.getDiffX(\item) + self.halfBorder
+
+
+    def getDiffX(self, \item: \ABCustomItem) -> \int:
+        from org.allbinary.graphics.form.item.ABCustomItem import \ABCustomItem
+        return ((self.maxWidth - \item.getMinimumWidth()) >> 1)
+
+
+    def getDx(self) -> \int:
+        return self.dx
+
+
+    def getDy(self) -> \int:
+        return self.dy
+
+
+    def paint(self, \graphics: \Graphics) -> None:
+        from org.allbinary.graphics.form.FormTypeFactory import \FormTypeFactory
+        from javax.microedition.lcdui.Graphics import \Graphics
+        from org.allbinary.graphics.form.item.ABCustomItem import \ABCustomItem
+        try:
+            self.processor.process()
+            delta: \int = 0
+            deltaX: \int = self.getDx()
+            deltaY: \int = self.getDy()
+            size: \int = self.size()
+            formTypeFactory: \FormTypeFactory = \FormTypeFactory.getInstance()
+            \item: \ABCustomItem = None
+            for index in range(0, size):
+                \item = self.get(index)
+                diffX: \int = self.preItemIndexDx.getDx(index, \item, self.dx, self.dy)
+                if index == self.getSelectedIndex():
+                    delta = self.paintItem(\graphics, index, \item, deltaX + diffX, deltaY)
+                    self.paintable.paint(\graphics, index, deltaX + diffX, deltaY)
+                else:
+                    delta = self.paintUnselectedItem(\graphics, index, \item, deltaX + diffX, deltaY)
+                    self.paintable.paint(\graphics, index, deltaX + diffX, deltaY)
+                if self.formType == formTypeFactory.TEMP_HORIZONTAL_FORM:
+                    pass
+                elif self.formType == formTypeFactory.HORIZONTAL_FORM:
+                    deltaX = delta
+                elif self.formType == formTypeFactory.VERTICAL_CENTER_FORM:
+                    deltaY = delta
+                else:
+                    raise Exception(formTypeFactory.UNK)
+        except Exception as e:
+            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.canvasStrings.PAINT, e)
+# from javax.microedition.lcdui.Graphics import Graphics
+# from org.allbinary.canvas.Processor import Processor
+# from org.allbinary.graphics.Rectangle import Rectangle
+# from org.allbinary.graphics.color.BasicColor import BasicColor
+# from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
+# from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
+# from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+from org.allbinary.graphics.form.ItemIndexDx import ItemIndexDx
+

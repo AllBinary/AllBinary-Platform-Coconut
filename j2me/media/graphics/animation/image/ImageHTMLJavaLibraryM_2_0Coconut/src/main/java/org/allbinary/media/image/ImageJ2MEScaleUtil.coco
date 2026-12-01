@@ -1,0 +1,89 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2023 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class ImageJ2MEScaleUtil:
+    instance: \ImageJ2MEScaleUtil = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+
+
+    @staticmethod
+    def getInstance() -> \ImageJ2MEScaleUtil:
+        return ImageJ2MEScaleUtil.instance
+
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    # throws Exception
+    def scaleArray(self, images: list[\Image], width: int, height: int) -> list[\Image]:
+        from javax.microedition.lcdui.Image import Image
+        scaledImages: list[\Image] = [None] * (len(images))
+        index = len(images)
+        while (index := index - 1) >= 0:
+            scaledImages[index] = self.scale(images[index], width, height)
+        return scaledImages
+
+
+    # throws Exception
+    def scale(self, image: \Image, width: int, height: int) -> \Image:
+        from javax.microedition.lcdui.Image import \Image
+        from org.microemu.device.playn.PlaynImmutableImage import PlaynImmutableImage
+        from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
+        from playn.core.Canvas import Canvas
+        from playn.core.CoreImage import CoreImage
+        from playn.core.ImageImpl import ImageImpl
+        from playn.core.PlayN import PlayN
+        from playn.html.HtmlGraphics import HtmlGraphics  # NOQA
+        from playn.html.HtmlImage import HtmlImage  # NOQA
+        originalPlayNImage: \CoreImage = None
+        if java_predicate(image, "isMutable"):
+            originalHTMLImage: \PlaynMutableImage = image
+            originalPlayNImage = originalHTMLImage.getImage()
+        else:
+            originalHTMLImage: \PlaynImmutableImage = image
+            originalPlayNImage = originalHTMLImage.getImage()
+        scaledImage: \Image = \Image.createImageWH(width, height)
+        htmlImage: \PlaynMutableImage = scaledImage
+        scaledPlayNImage: \ImageImpl = htmlImage.getImage()
+        canvas: \Canvas = (PlayN.getInstance().graphics()).get(scaledPlayNImage)
+        canvas.drawScale(originalPlayNImage, 0, 0, scaledImage.getWidth(), scaledImage.getHeight(), 0, 0, image.getWidth(), image.getHeight())
+        return scaledImage
+# from javax.microedition.lcdui.Image import Image
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.microemu.device.playn.PlaynImmutableImage import PlaynImmutableImage
+# from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
+# from playn.core.Canvas import Canvas
+# from playn.core.CoreImage import CoreImage
+# from playn.core.ImageImpl import ImageImpl
+# from playn.core.PlayN import PlayN
+# from playn.html.HtmlGraphics import HtmlGraphics
+# from playn.html.HtmlImage import HtmlImage
+
+
+def _ImageJ2MEScaleUtil_instance() -> object:
+    return ImageJ2MEScaleUtil()
+
+lazy_static(ImageJ2MEScaleUtil, "instance", _ImageJ2MEScaleUtil_instance)
+

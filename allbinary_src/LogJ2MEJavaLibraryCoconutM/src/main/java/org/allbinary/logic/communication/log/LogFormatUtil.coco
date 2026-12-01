@@ -1,0 +1,116 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+#ActualPlatform
+class LogFormatUtil:
+    instance: \LogFormatUtil = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.NullUtil import NullUtil
+        from org.allbinary.logic.java.exception.ExceptionUtil import ExceptionUtil
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        from org.allbinary.string.CommonLabels import CommonLabels
+        from org.allbinary.string.CommonSeps import CommonSeps
+        from org.allbinary.time.TimeStampUtil import TimeStampUtil
+        self.timeStampUtil: \TimeStampUtil = \TimeStampUtil.getInstance()
+        self.commonSeps: \CommonSeps = \CommonSeps.getInstance()
+        self.NONE: \str = "None"
+        self.LOG_ERROR: \str = "\nLog-Error: "
+        self.EMPTY: \str = "Empty"
+        self.STACK_TRACE: \str = "\nStack Trace: "
+        self.TIME: \str = "Time: "
+        self.CLASS_NAME: \str = self.commonSeps.SPACE
+        self.FUNCTION_CALL: \str = CommonLabels.getInstance().COLON_SEP
+        self.SPECIAL_MESSAGE: \str = "> "
+        self.stringUtil: \StringUtil = \StringUtil.getInstance()
+        self.exceptionUtil: \ExceptionUtil = \ExceptionUtil.getInstance()
+        self.nullUtil: \NullUtil = \NullUtil.getInstance()
+
+
+    @staticmethod
+    def getInstance() -> \LogFormatUtil:
+        return LogFormatUtil.instance
+
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    def get(self, className: \str, functionName: \str, specialMessage: \str, \exception: object) -> \str:
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        stringBuffer: \StringMaker = self.getF(className, functionName)
+        stringBuffer.append(self.getO(\exception))
+        stringBuffer.append(self.SPECIAL_MESSAGE)
+        stringBuffer.append(specialMessage)
+        stringBuffer.append(self.commonSeps.NEW_LINE)
+        return \str(stringBuffer)
+
+
+    def getS(self, className: \str, functionName: \str, specialMessage: \str) -> \str:
+        from org.allbinary.logic.string.StringMaker import \StringMaker
+        stringBuffer: \StringMaker = self.getF(className, functionName)
+        stringBuffer.append(self.SPECIAL_MESSAGE)
+        stringBuffer.append(specialMessage)
+        stringBuffer.append(self.commonSeps.NEW_LINE)
+        return \str(stringBuffer)
+
+
+    def getF(self, className: \str, functionName: \str) -> \StringMaker:
+        from org.allbinary.logic.string.StringMaker import \StringMaker
+        stringBuffer: \StringMaker = \StringMaker()
+        stringBuffer.append(self.TIME)
+        stringBuffer.append(self.timeStampUtil.getAsString())
+        stringBuffer.append(self.CLASS_NAME)
+        stringBuffer.append(className)
+        stringBuffer.append(self.FUNCTION_CALL)
+        stringBuffer.append(functionName)
+        return stringBuffer
+
+
+    def getO(self, \exception: object) -> \str:
+        from org.allbinary.logic.string.StringMaker import \StringMaker
+        from org.allbinary.logic.string.StringUtil import \StringUtil
+        if \exception != self.nullUtil.NULL_OBJECT:
+            stringBuffer: \StringMaker = \StringMaker()
+            stringBuffer.append(self.LOG_ERROR)
+            exceptionAsString: \str = \str(\exception)
+            stringBuffer.append(exceptionAsString)
+            stringBuffer.append(self.STACK_TRACE)
+            if \exception != self.nullUtil.NULL_OBJECT:
+                stringBuffer.append(self.exceptionUtil.getStackTrace(\exception))
+            else:
+                stringBuffer.append(self.stringUtil.NULL_STRING)
+            return \str(stringBuffer)
+        else:
+            return \StringUtil.getInstance().EMPTY_STRING
+# from org.allbinary.logic.NullUtil import NullUtil
+# from org.allbinary.logic.java.exception.ExceptionUtil import ExceptionUtil
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.string.CommonLabels import CommonLabels
+# from org.allbinary.string.CommonSeps import CommonSeps
+# from org.allbinary.time.TimeStampUtil import TimeStampUtil
+
+
+def _LogFormatUtil_instance() -> object:
+    return LogFormatUtil()
+
+lazy_static(LogFormatUtil, "instance", _LogFormatUtil_instance)
+

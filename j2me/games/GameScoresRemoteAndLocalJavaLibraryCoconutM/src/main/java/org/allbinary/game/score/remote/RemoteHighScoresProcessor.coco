@@ -1,0 +1,80 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.score.remote
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_predicate
+import threading
+from org.allbinary.game.score.remote.RemoteHighScoresProcessorInterface import RemoteHighScoresProcessorInterface
+
+
+class RemoteHighScoresProcessor(RemoteHighScoresProcessorInterface):
+    _lock = threading.RLock()
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from org.allbinary.logic.system.security.crypt.jcehelper.NoCrypt import NoCrypt
+        from org.allbinary.string.CommonStrings import CommonStrings
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+        self.commonStrings: \CommonStrings = \CommonStrings.getInstance()
+        self.noCrypt: \NoCrypt = \NoCrypt()
+
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    # throws Exception
+    def process(self, remoteHighScores: \RemoteHighScores, abeClientInformation: \AbeClientInformationInterface, gameInfo: \GameInfo) -> None:
+        with self._lock:
+            return \__class__.__dict__["_process_unlocked"].__get__(self, \__class__)(remoteHighScores, abeClientInformation, gameInfo)
+
+    def _process_unlocked(self, remoteHighScores: \RemoteHighScores, abeClientInformation: \AbeClientInformationInterface, gameInfo: \GameInfo) -> None:
+        from org.allbinary.game.score.remote.RemoteHighScoresData import RemoteHighScoresData
+        from org.allbinary.game.score.remote.XmlRpcRemoteHighScoresClient import XmlRpcRemoteHighScoresClient
+        from org.allbinary.game.GameInfo import GameInfo
+        from org.allbinary.game.GameInfoData import GameInfoData
+        from org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
+        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
+        from org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient import XmlRpcAbeClient
+        from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
+        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
+        from org.allbinary.util.ABHashtable import ABHashtable
+        from org.allbinary.util.HashtableUtil import HashtableUtil
+        self.logUtil.putF("Begin Remote HighScores Retrieval", self, self.commonStrings.PROCESS)
+        gameInfoData: \GameInfoData = \GameInfoData.getInstance()
+        hashtable: \ABHashtable[object, object] = abeClientInformation.toHashtable()
+        HashtableUtil.getInstance().putAll(gameInfo.toHashtable(), hashtable)
+        hashtable.put(gameInfoData.SOFTWARE_INFORMATION, str(remoteHighScores.getSoftwareInformation()))
+        hashtable.put(remoteHighScores.ASCENDING, str(remoteHighScores.getAscending()))
+        displayInfoSingleton: \DisplayInfoSingleton = \DisplayInfoSingleton.getInstance()
+        hashtable.put(displayInfoSingleton.ORIENTATION, BooleanFactory.getInstance().toStringb(java_predicate(displayInfoSingleton, "isPortrait")))
+        hashtable.put(RemoteHighScoresData.getInstance().GAME_CONFIGURATION, str(GameConfigurationCentral.getInstance()))
+        if XmlRpcAbeClient.isOnline:
+            resultHashtable: \ABHashtable[object, object] = XmlRpcRemoteHighScoresClient(abeClientInformation, "highscoresservicessl.php", "HighScoresService.process").get(hashtable, self.noCrypt)
+            remoteHighScores.update(resultHashtable)
+# from org.allbinary.game.GameInfo import GameInfo
+# from org.allbinary.game.GameInfoData import GameInfoData
+# from org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
+# from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient import XmlRpcAbeClient
+# from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
+# from org.allbinary.logic.system.security.crypt.jcehelper.NoCrypt import NoCrypt
+# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
+# from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.util.ABHashtable import ABHashtable
+# from org.allbinary.util.HashtableUtil import HashtableUtil
+

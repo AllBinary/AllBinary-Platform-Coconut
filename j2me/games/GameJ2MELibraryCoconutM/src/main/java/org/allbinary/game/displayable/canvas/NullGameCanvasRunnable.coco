@@ -1,0 +1,158 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.displayable.canvas
+
+from __future__ import annotations
+
+from java.lang.JavaThread import JavaThread
+import threading  # NOQA
+from java.lang.JavaRuntimeStatic import lazy_static
+from org.allbinary.game.displayable.canvas.GameCanvasRunnableInterface import GameCanvasRunnableInterface
+
+
+class NullGameCanvasRunnable(GameCanvasRunnableInterface):
+    NULL_GAME_CANVAS_RUNNABLE: \NullGameCanvasRunnable = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.game.state.GameStateFactory import GameStateFactory
+        self.gameStateFactory: \GameStateFactory = \GameStateFactory.getInstance()
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    def getTitle(self) -> str:
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        return StringUtil.getInstance().EMPTY_STRING
+
+
+    def isInitialized(self) -> bool:
+        return False
+
+
+    def isPaused(self) -> bool:
+        return False
+
+
+    def unPause(self) -> None:
+        pass
+
+
+    def pause(self) -> None:
+        pass
+
+
+    def isHighScoreSubmitted(self) -> bool:
+        return False
+
+
+    # throws Exception
+    def setHighScoreSubmitted(self, highScoreSubmitted: bool) -> None:
+        pass
+
+
+    # throws Exception
+    def processGameOver(self) -> None:
+        pass
+
+
+    def isGameOver(self) -> bool:
+        return False
+
+
+    def initCommands(self, cmdListener: \CommandListener) -> None:
+        from javax.microedition.lcdui.CommandListener import CommandListener
+        pass
+
+
+    # throws Exception
+    def getCurrentStateHashtable(self) -> \ABHashtable[\object, \object]:
+        from org.allbinary.logic.StdUtil import StdUtil
+        from org.allbinary.util.ABHashtable import ABHashtable
+        return StdUtil.getInstance().NULL_TABLE
+
+
+    # throws Exception
+    def getLoadStateHashtable(self) -> \ABHashtable[\object, \object]:
+        from org.allbinary.logic.StdUtil import \StdUtil
+        from org.allbinary.util.ABHashtable import \ABHashtable
+        return StdUtil.getInstance().NULL_TABLE
+
+
+    # throws Exception
+    def setLoadStateHashtable(self, hashtable: \ABHashtable[\object, \object]) -> None:
+        from org.allbinary.util.ABHashtable import \ABHashtable
+        pass
+
+
+    def getType(self) -> int:
+        return -1
+
+
+    # throws Exception
+    def setGameState(self, gameState: \GameState) -> None:
+        from org.allbinary.game.state.GameState import GameState
+        pass
+
+
+    def getGameState(self) -> \GameState:
+        from org.allbinary.game.state.GameState import \GameState
+        return self.gameStateFactory.NO_GAME_STATE
+
+
+    def itemStateChanged(self, item: \Item) -> None:
+        from javax.microedition.lcdui.Item import Item
+        pass
+
+
+    def paint(self, graphics: \Graphics) -> None:
+        from javax.microedition.lcdui.Graphics import Graphics
+        pass
+
+
+    def paintThreed(self, graphics: \Graphics) -> None:
+        from javax.microedition.lcdui.Graphics import \Graphics
+        pass
+
+
+    def isRunning(self) -> bool:
+        return False
+
+
+    def setRunning(self, isRunning: bool) -> None:
+        pass
+
+
+    # throws Exception
+    def setThread(self, thread: \JavaThread) -> None:
+        pass
+
+
+    def run(self) -> None:
+        pass
+# from javax.microedition.lcdui.CommandListener import CommandListener
+# from javax.microedition.lcdui.Graphics import Graphics
+# from javax.microedition.lcdui.Item import Item
+# from org.allbinary.game.state.GameState import GameState
+# from org.allbinary.game.state.GameStateFactory import GameStateFactory
+# from org.allbinary.logic.StdUtil import StdUtil
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.util.ABHashtable import ABHashtable
+
+
+def _NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE() -> \object:
+    return NullGameCanvasRunnable()
+
+lazy_static(NullGameCanvasRunnable, "NULL_GAME_CANVAS_RUNNABLE", _NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE)
+

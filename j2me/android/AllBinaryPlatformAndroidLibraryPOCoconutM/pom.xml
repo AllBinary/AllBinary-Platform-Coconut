@@ -1,0 +1,53 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryPlatformAndroidLibraryPOMCoconut</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryPlatformAndroidLibraryPOMCoconut</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+
+        <module>../../../j2me/AndroidBaseJavaLibraryCoconutM</module>
+        <module>../../../j2me/input/platform/android/GameInputAndroidBaseJavaLibraryCoconutM</module>
+        <module>../../../j2me/android/AndroidThroughAPI4JavaLibraryCoconutM</module>
+        <module>../../../j2me/android/AndroidAPI5AndUpJavaLibraryCoconutM</module>
+        <module>../../../j2me/android/AndroidAPI16UpTo19JavaLibraryCoconutM</module>        
+        <module>../../../j2me/android/AndroidAPI19UpTo29JavaLibraryCoconutM</module>
+        
+        <module>../../../j2me/input/android/MotionInputAndroidJavaLibraryCoconutM</module>
+        <module>../../../j2me/input/android/MotionInputAPI5AndUpAndroidJavaLibraryCoconutM</module>
+        <module>../../../j2me/input/android/MotionInputThroughAPI4AndroidJavaLibraryCoconutM</module>
+        
+<!--        <module>../j2me/input/android/MotionInputAndroidxAPI21OnUpDynamicJavaLibraryCoconutM</module>-->
+        <module>../../../j2me/input/android/MotionInputAndroidDynamicJavaLibraryCoconutM</module>
+
+        <module>../../../j2me/android/AndroidAPI3AndUpJavaLibraryCoconutM</module>
+        <module>../../../j2me/FullScreenAndroidJavaLibraryCoconutM</module>
+        
+                
+        <module>../../../j2me/AndroidToJ2MELibraryCoconutM</module>
+                
+    </modules>
+
+</project>
+

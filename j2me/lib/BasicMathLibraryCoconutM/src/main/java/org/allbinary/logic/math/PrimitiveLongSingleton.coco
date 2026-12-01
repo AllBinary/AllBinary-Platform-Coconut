@@ -1,0 +1,55 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.math
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class PrimitiveLongSingleton:
+    instance: \PrimitiveLongSingleton = None
+
+    def _init_fields(self) -> None:
+        self.UNK: list[str] = ['U', 'n', 'k']
+        self.NUMBER_ARRAY: list[\int] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        self.NUMBER_CHAR_ARRAY: list[str] = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+        self.NUMBER_CHAR_ARRAYS: list[list[str]] = [['0'], ['1'], ['2'], ['3'], ['4'], ['5'], ['6'], ['7'], ['8'], ['9']]
+        self.ZERO: list[str] = [self.NUMBER_CHAR_ARRAY[0]]
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    @staticmethod
+    def getInstance() -> \PrimitiveLongSingleton:
+        return PrimitiveLongSingleton.instance
+
+
+    # throws Exception
+    def getNumberFromChar(self, numberAsChar: str) -> \int:
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        size: \int = len(self.NUMBER_CHAR_ARRAY)
+        for index in range(0, size):
+            if self.NUMBER_CHAR_ARRAY[index] == numberAsChar:
+                return self.NUMBER_ARRAY[index]
+        raise Exception(str(StringMaker().append("numberAsChar was not in array: ").appendchar(numberAsChar)))
+# from org.allbinary.logic.string.StringMaker import StringMaker
+
+
+def _PrimitiveLongSingleton_instance() -> object:
+    return PrimitiveLongSingleton()
+
+lazy_static(PrimitiveLongSingleton, "instance", _PrimitiveLongSingleton_instance)
+

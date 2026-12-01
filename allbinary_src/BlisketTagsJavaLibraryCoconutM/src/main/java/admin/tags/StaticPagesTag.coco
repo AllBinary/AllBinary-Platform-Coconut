@@ -1,0 +1,132 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.tags
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_super_call
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_predicate
+from admin.tags.TableTag import TableTag
+
+
+@java_inherited_overloads
+class StaticPagesTag(TableTag):
+    def _java_defaults(self):
+        vars(self).setdefault("logUtil", None)
+        vars(self).setdefault("xslFile", None)
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+        if "xslFile" not in vars(self): self.xslFile: \str = None
+
+
+    def __init__(self) -> None:
+        \__class__._java_defaults(self)
+        from admin.taghelpers.StaticPagesHelperFactory import StaticPagesHelperFactory
+        from admin.taghelpers.StaticPagesRequestHelperFactory import StaticPagesRequestHelperFactory
+        super().__init__()
+        \__class__._init_fields(self)
+        self.setTagHelperFactory(StaticPagesHelperFactory())
+        self.setTagRequestHelperFactory(StaticPagesRequestHelperFactory())
+
+
+    def setXsl(self, value: \str) -> None:
+        self.xslFile = value
+
+
+    # throws LicensingException
+    def generateStaticPages(self) -> \str:
+        from admin.taghelpers.StaticPagesRequestHelperFactory import \StaticPagesRequestHelperFactory
+        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        try:
+            anyType: \object = StaticPagesRequestHelperFactory().getInstance(self.getPropertiesHashMap(), self.pageContext)
+            helperClass: \type = \type(anyType)
+            method: \Method = helperClass.getMethod("generateStaticPages", None)
+            result: \str = method.invoke(anyType, None)
+            return result
+        except LicensingException as e:
+            raise e
+        except Exception as e:
+            error: \str = "Failed to generate staticpages table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, "generateStaticPages()", e)
+            return error
+
+
+    # throws LicensingException
+    def makePublic(self) -> \str:
+        from admin.taghelpers.StaticPagesRequestHelperFactory import \StaticPagesRequestHelperFactory
+        from org.allbinary.logic.system.security.licensing.LicensingException import \LicensingException
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import \LogConfigTypeFactory
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
+        try:
+            anyType: \object = StaticPagesRequestHelperFactory().getInstance(self.getPropertiesHashMap(), self.pageContext)
+            helperClass: \type = \type(anyType)
+            method: \Method = helperClass.getMethod("makePublic", None)
+            result: \str = method.invoke(anyType, None)
+            return result
+        except LicensingException as e:
+            raise e
+        except Exception as e:
+            error: \str = "Failed to makePublic"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, "makePublic()", e)
+            return error
+
+
+    # throws JspTagException
+    def doStartTag(self) -> int:
+        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
+        from org.allbinary.logic.control.search.SearchData import SearchData
+        from org.allbinary.logic.system.security.licensing.LicensingException import \LicensingException
+        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import \LogConfigTypeFactory
+        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
+        try:
+            if java_predicate(self, "isEnabled"):
+                if self.getCommand() is not None:
+                    if self.getCommand().compareTo(SearchData.GENERATESTATICPAGES) == 0:
+                        self.getPropertiesHashMap().put(TransformInfoData.getInstance().TEMPLATEFILENAME, self.xslFile)
+                        output: \str = self.generateStaticPages()
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
+                            self.pageContext.getOut().print_(output)
+                    elif self.getCommand().compareTo(SearchData.MAKEPUBLIC) == 0:
+                        output: \str = self.makePublic()
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
+                            self.pageContext.getOut().print_(output)
+                    else:
+                        return java_super_call(super(), "doStartTag")
+            return self.SKIP_BODY
+        except LicensingException as e:
+            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
+            return self.SKIP_BODY
+        except Exception as e:
+            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
+            return self.SKIP_BODY
+# from java.lang.reflect.Method import Method
+# from javax.servlet.jsp.JspTagException import JspTagException
+# from admin.taghelpers.StaticPagesHelperFactory import StaticPagesHelperFactory
+# from admin.taghelpers.StaticPagesRequestHelperFactory import StaticPagesRequestHelperFactory
+# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.control.search.SearchData import SearchData
+# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+# from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+

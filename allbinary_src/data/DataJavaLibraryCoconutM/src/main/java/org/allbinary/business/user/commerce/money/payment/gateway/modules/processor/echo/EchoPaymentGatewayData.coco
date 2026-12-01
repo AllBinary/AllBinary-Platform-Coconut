@@ -1,0 +1,95 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.echo
+
+from __future__ import annotations
+
+
+
+class EchoPaymentGatewayData:
+    TRANSACTION_TYPE: \str = "transaction_type"
+    MERCHANT_ECHO_ID: \str = "merchant_echo_id"
+    ORDER_TYPE: \str = "order_type"
+    MERCHANT_PIN: \str = "merchant_pin"
+    ISP_ECHO_ID: \str = "isp_echo_id"
+    ISP_PIN: \str = "isp_pin"
+    BILLING_IP_ADDRESS: \str = "billing_ip_address"
+    MERCHANT_EMAIL: \str = "merchant_email"
+    AUTHORIZATION: \str = "authorization"
+    BILLING_PREFIX: \str = "billing_prefix"
+    BILLING_NAME: \str = "billing_name"
+    BILLING_FIRST_NAME: \str = "billing_first_name"
+    BILLING_LAST_NAME: \str = "billing_last_name"
+    BILLING_COMPANY_NAME: \str = "billing_company_name"
+    BILLING_ADDRESS1: \str = "billing_address1"
+    BILLING_ADDRESS2: \str = "billing_address2"
+    BILLING_CITY: \str = "billing_city"
+    BILLING_STATE: \str = "billing_state"
+    BILLING_ZIP: \str = "billing_zip"
+    BILLING_COUNTRY: \str = "billing_country"
+    BILLING_PHONE: \str = "billing_phone"
+    BILLING_FAX: \str = "billing_fax"
+    BILLING_EMAIL: \str = "billing_email"
+    CC_NUMBER: \str = "cc_number"
+    CCEXP_MONTH: \str = "ccexp_month"
+    CCEXP_YEAR: \str = "ccexp_year"
+    CNP_RECURRING: \str = "cnp_recurring"
+    cnp_security: \str = "cnp_security"
+    COUNTER: \str = "counter"
+    DEBUG: \str = "debug"
+    EC_ACCOUNT: \str = "ec_account"
+    EC_ACCOUNT_TYPE: \str = "ec_account_type"
+    EC_ADDRESS1: \str = "ec_address1"
+    EC_ADDRESS2: \str = "ec_address2"
+    EC_BANK_NAME: \str = "ec_bank_name"
+    EC_CITY: \str = "ec_city"
+    EC_EMAIL: \str = "ec_email"
+    EC_FIRST_NAME: \str = "ec_first_name"
+    EC_ID_COUNTRY: \str = "ec_id_country"
+    EC_ID_EXP_MM: \str = "ec_id_exp_mm"
+    EC_ID_EXP_DD: \str = "ec_id_exp_dd"
+    EC_ID_EXP_YY: \str = "ec_id_exp_yy"
+    EC_ID_NUMBER: \str = "ec_id_number"
+    EC_ID_STATE: \str = "ec_id_state"
+    EC_ID_TYPE: \str = "ec_id_type"
+    EC_LAST_NAME: \str = "ec_last_name"
+    EC_BUSINESS_NAME: \str = "ec_BUSINESS_NAME"
+    EC_LICENSE_NUMBER: \str = "ec_LICENSE_NUMBER"
+    EC_LICENSE_STATE: \str = "ec_LICENSE_STATE"
+    EC_MERCHANT_REF: \str = "ec_MERCHANT_REF"
+    EC_NBDS_CODE: \str = "ec_NBDS_CODE"
+    EC_OTHER_NAME: \str = "ec_other_name"
+    EC_PAYEE: \str = "ec_payee"
+    EC_PAYMENT_TYPE: \str = "ec_payment_type"
+    EC_RT: \str = "ec_rt"
+    EC_SERIAL_NUMBER: \str = "ec_serial_number"
+    EC_STATE: \str = "ec_state"
+    EC_TRANSACTION_DT: \str = "ec_transaction_dt"
+    EC_ZIP: \str = "ec_zip"
+    GRAND_TOTAL: \str = "grand_total"
+    MERCHANT_TRACE_NBR: \str = "merchant_trace_nbr"
+    ORDER_NUMBER: \str = "order_number"
+    ORIGINAL_AMOUNT: \str = "original_amount"
+    ORIGINAL_TRANDATE_MM: \str = "original_trandate_mm"
+    ORIGINAL_TRANDATE_DD: \str = "original_trandate_dd"
+    ORIGINAL_TRANDATE_YYYY: \str = "original_trandate_yyyy"
+    ORIGINAL_REFERENCE: \str = "original_reference"
+    PRODUCT_DESCRIPTION: \str = "product_description"
+    PURCHASE_ORDER_NUMBER: \str = "purchase_order_number"
+    SALES_TAX: \str = "sales_tax"
+
+
+    def __init__(self) -> None:
+        pass
+

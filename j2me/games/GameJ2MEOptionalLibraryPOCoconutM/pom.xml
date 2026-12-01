@@ -1,0 +1,76 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>GameJ2MEOptionalLibraryPOMCoconut</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>GameJ2MEOptionalLibraryPOMCoconut</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+        
+        <module>../../ProgressLazyJ2MEJavaLibraryCoconutM</module>
+        <!--
+                <module>../../games/GameScoresBaseHTMLLibraryCoconutM</module>
+                <module>../../games/GameScoresJ2MEJavaLibraryCoconutM</module>
+                <module>../../../allbinary_src/licensing/RemoteXmlRpcJavaLibraryCoconutM</module>
+                <module>../../games/GameScoresLocalLibraryCoconutM</module>
+                <module>../../games/GameScoresRemoteAndLocalLibraryCoconutM</module>
+        -->
+<!-- in GameJ2MELibraryPOM <module>../../media/graphics/ImageCacheJ2MEJavaLibraryCoconutM</module>-->
+        <module>../../media/graphics/ImageCacheLazyJ2MEJavaLibraryCoconutM</module>
+        <!--        <module>../../media/graphics/ImageCacheOpenGLESJavaLibraryCoconutM</module>-->
+        <module>../../media/graphics/LazyGameResourceNoneJavaLibraryCoconutM</module>
+
+<!-- in GameJ2MELibraryPOM <module>../../../graphics/opengl/OpenGLNoneJavaLibraryCoconutM</module>-->
+
+        <!--
+                <module>../../../graphics/opengl/OpenGLESJavaLibraryCoconutM</module>
+        -->
+
+<!-- in GameJ2MELibraryPOM <module>../../input/JSEGyroSensorJavaLibraryCoconutM</module>-->
+        <!--        
+                <module>../../ProgressJ2MEJavaLibraryCoconutM</module>
+        -->
+        <!--        
+                //At some point the GameInput libraries were here
+        -->
+        
+        <!--
+        ../../
+        <module>../../../../work/j2me/media/graphics/FormJMEJavaLibraryCoconutM</module>
+        -->
+        <!--
+        ../../
+        <module>../../../../work/j2me/media/graphics/FormJSEJavaLibraryCoconutM</module>
+        -->
+
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryCoconutM</module>
+<!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryCoconutM</module>-->
+        <module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryCoconutM</module>
+
+        <!--
+                <module>../../../../work/j2me/ScreenCaptureAndroidJavaLibraryCoconutM</module>
+        -->
+    </modules>
+
+</project>
+

@@ -1,0 +1,49 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.device
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class OpenGLESGraphicsCompositeFactory:
+    instance: \OpenGLESGraphicsCompositeFactory = None
+
+    def _init_fields(self) -> None:
+        self.openGLESGraphicsFactory: \OpenGLESGraphicsFactory = \OpenGLESGraphicsFactory()
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    @staticmethod
+    def getInstance() -> \OpenGLESGraphicsCompositeFactory:
+        return OpenGLESGraphicsCompositeFactory.instance
+
+
+    def \set(self, openGLESGraphicsFactory: \OpenGLESGraphicsFactory) -> None:
+        self.openGLESGraphicsFactory = openGLESGraphicsFactory
+
+
+    def get(self) -> \OpenGLESGraphicsFactory:
+        return self.openGLESGraphicsFactory
+from org.allbinary.device.OpenGLESGraphicsFactory import OpenGLESGraphicsFactory
+
+
+def _OpenGLESGraphicsCompositeFactory_instance() -> object:
+    return OpenGLESGraphicsCompositeFactory()
+
+lazy_static(OpenGLESGraphicsCompositeFactory, "instance", _OpenGLESGraphicsCompositeFactory_instance)
+

@@ -1,0 +1,143 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>CombatGameJavaLibraryPOMCoconut</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>CombatGameJavaLibraryPOMCoconut</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+
+        -->
+
+        <module>../../games/TickableJavaLibraryCoconutM</module>
+
+        <module>../../games/CommonHeadsUpDisplayLibraryCoconutM</module>
+
+        <module>../../../physics/MovementJavaLibraryCoconutM</module>
+        <!--        -->
+        <module>../../games/PartsJavaLibraryCoconutM</module>
+        <module>../../games/PickupGameJavaLibraryCoconutM</module>
+
+        <module>../../../allbinary_src/licensing/HardCodedLicenseInitInfoJavaLibraryCoconutM</module>
+        <module>../../../allbinary_src/licensing/FileLicenseInitInfoJavaLibraryCoconutM</module>
+        <module>../../../allbinary_src/licensing/ClientInfoLicensingJavaLibraryCoconutM</module>
+
+        <module>../../games/licensing/PartnerJ2MEJavaLibraryCoconutM</module>
+        <module>../../games/licensing/PartnerHTMLJavaLibraryCoconutM</module>
+        <!--<module>../../games/licensing/PartnerAndroidJavaLibraryCoconutM</module>-->
+        <module>../../games/licensing/NoGameLicensingJavaLibraryCoconutM</module>
+        <module>../../games/licensing/GameLicensingOnlyDemoJavaLibraryCoconutM</module>
+        <module>../../games/licensing/GameLicensingOnlyNormalJavaLibraryCoconutM</module>
+        <module>../../games/licensing/GameLicensingBaseJavaLibraryCoconutM</module>
+
+        <!--
+        <module>../../games/GameScoresBaseLibraryCoconutM</module>
+        <module>../../games/GameScoresBaseHTMLLibraryCoconutM</module>
+        <module>../../games/GameScoresBaseJ2MELibraryCoconutM</module>
+        -->
+        <module>../../games/GameScoresLocalJavaLibraryCoconutM</module>
+        <module>../../games/GameScoresRemoteAndLocalJavaLibraryCoconutM</module>
+
+        <module>../../../store/ThirdPartyStoreJavaLibraryCoconutM</module>
+        <module>../../../store/NoThirdPartyStoreJavaLibraryCoconutM</module>
+
+        <module>../../media/graphics/layer/CollisionLayerJavaLibraryCoconutM</module>
+        <module>../../games/CollisionLibraryCoconutM</module>
+
+        <module>../../games/multiplayer/AllBinaryGameClientBaseNullJavaLibraryCoconutM</module>
+
+        <module>../../games/PickupLayerJavaLibraryCoconutM</module>
+
+        <module>../../games/DamageGameJavaLibraryCoconutM</module>
+        <module>../../games/DropJavaLibraryCoconutM</module>
+        <module>../../games/WeaponLayerJavaLibraryCoconutM</module>
+
+        <module>../../games/CombatGameJavaLibraryCoconutM</module>
+        <module>../../games/LifeJavaLibraryCoconutM</module>
+
+        <module>../../games/CommonHeadsUpDisplayCombatGameLibraryCoconutM</module>
+        <module>../../games/LifeOrDeathDataJavaLibraryCoconutM</module>
+
+        <module>../../games/BasicWeaponPartsJavaLibraryCoconutM</module>
+        <module>../../games/weapon/WeaponPropertiesJavaLibraryCoconutM</module>
+
+        <module>../../games/weapon/WeaponMineJavaLibraryCoconutM</module>
+
+        <!--
+        <module>../../media/graphics/effects/fireworks/FireworksJavaLibraryCoconutM</module>
+        -->
+
+        <module>../../media/graphics/geography/map/TerrainEventJavaLibraryCoconutM</module>
+
+<!--
+        <module>../../media/graphics/geography/map/BasicPlatformGeographicMapJavaLibraryCoconutM</module>
+        -->
+
+        <!--
+        <module>../../media/graphics/geography/map/RaceTrackP</module>
+        -->
+
+        <!--
+        XmlRpcJavaLibrary
+        RemoteXmlRpcJavaLibrary
+
+        Since POMs are built before the other libs is it best to handle this differently
+        ../../
+        <module>../../../../work/j2me/games/strategy/rts/RTSGameJavaLibraryP</module>
+        -->
+
+        <module>../../media/graphics/OtherGraphicsMediaLibraryCoconutP</module>
+
+        <module>../../input/NoTouchButtonResourceAnimationJavaLibraryCoconutM</module>
+        <module>../../input/TouchButtonResourceAnimationJavaLibraryCoconutM</module>
+        <module>../../input/TouchButtonResourceOpenGLESAnimationJavaLibraryCoconutM</module>
+
+        <module>../../input/TrackingEventJavaLibraryCoconutM</module>
+        <module>../../../game/behavior/BehaviorLibraryCoconutP</module>
+
+        <module>../../media/sound/OtherSoundMediaLibraryCoconutP</module>
+
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationJavaLibraryCoconutM</module>
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationNoFSJavaLibraryCoconutM</module>
+        <!--<module>../../input/AllBinaryMagneticFieldSensorJavaLibraryCoconutM</module>-->
+        <module>../../android/VirtualKeyboardJavaLibraryCoconutM</module>
+
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+
+
+</dependencies>
+</project>
+

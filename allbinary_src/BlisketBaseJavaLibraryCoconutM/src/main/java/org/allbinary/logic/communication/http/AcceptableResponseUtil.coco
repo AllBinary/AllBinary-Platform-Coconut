@@ -1,0 +1,67 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class AcceptableResponseUtil:
+    instance: \AcceptableResponseUtil = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        self.candidateVector: \BasicArrayList = BasicArrayListD()
+        self.tagNameVector: \BasicArrayList = BasicArrayListD()
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    @staticmethod
+    def getInstance() -> \AcceptableResponseUtil:
+        return AcceptableResponseUtil.instance
+
+
+    @staticmethod
+    def _static_init() -> None:
+        from org.allbinary.TsUtil import TsUtil
+        TsUtil.getInstance().hashCode(AcceptableResponseFactory.getInstance().HTML)
+
+
+    def get(self, index: int) -> str:
+        return self.candidateVector.get(index)
+
+
+    def getTagName(self, index: int) -> str:
+        return self.tagNameVector.get(index)
+
+
+    def size(self) -> int:
+        return self.candidateVector.size()
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+# from org.allbinary.TsUtil import TsUtil
+# from org.allbinary.logic.StdUtil import StdUtil
+from org.allbinary.logic.communication.http.AcceptableResponseFactory import AcceptableResponseFactory
+
+
+def _AcceptableResponseUtil_instance() -> object:
+    return AcceptableResponseUtil()
+
+lazy_static(AcceptableResponseUtil, "instance", _AcceptableResponseUtil_instance)
+
+AcceptableResponseUtil._static_init()
+

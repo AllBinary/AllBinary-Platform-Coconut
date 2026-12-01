@@ -1,0 +1,148 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.business</groupId>
+    <artifactId>BlisketJavaLibraryPCoconut</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>BlisketJavaLibraryPCoconut</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+
+    
+    </dependencies>
+    <modules>
+
+        <!--
+        <module>../../j2me/AllBinaryJ2MELibraryP</module>
+        -->
+        <!--
+        <module>../data/DataJavaLibraryCoconutM</module>
+        -->
+
+        <module>../licensing/TestServiceClientInfoJavaLibraryCoconutM</module>        
+
+        <module>../data/DataTableInterfacesCoconutM</module>
+        
+        <module>../QueueJavaLibraryCoconutM</module>
+        
+        <!--
+        <module>../TokenizerJavaLibraryCoconutM</module>
+        -->
+
+        <module>../logging/LogConfigTypeFreeblisketJavaLibraryCoconutM</module>
+
+        <module>../JavaUtilLibraryCoconutM</module>
+        <module>../NullInitInfoJavaLibraryCoconutM</module>        
+        <module>../InitInfoJavaLibraryCoconutM</module>
+        <module>../PreLoaderHttpJavaLibraryCoconutM</module>
+        
+        <module>../TagsBaseJavaLibraryCoconutM</module>
+        <module>../CustomLoaderJavaLibraryCoconutM</module>
+        
+        <!--
+        <module>../logic/data/file/FileJ2SEJavaLibraryCoconutM</module>
+        <module>../logic/data/file/FileJavaLibraryCoconutM</module>
+        -->
+
+        <module>../data/SQLAllBinaryJavaLibraryCoconutM</module>
+
+        <!--
+        <module>../licensing/FileLicenseInitInfoJavaLibraryCoconutM</module>
+        -->
+
+        <module>../DocumentObjectModelJavaLibraryCoconutM</module>
+
+        <module>../VisualStyleJavaLibraryCoconutM</module>
+
+        <module>../ConfigurationJavaLibraryCoconutM</module>
+
+        <module>../VisualTransformBaseJavaLibraryCoconutM</module>
+
+        <module>../CategoryBaseJavaLibraryCoconutM</module>
+        <module>../CategoryJavaLibraryCoconutM</module>
+
+        <module>../UserJavaLibraryCoconutM</module>
+
+        <module>../PaymentGatewayBaseJavaLibraryCoconutM</module>
+
+        <module>../data/vo/EntitiesBlisketVOJavaLibraryCoconutM</module>
+        <module>../PaymentGatewayJavaLibraryCoconutM</module>
+        <module>../data/vo/EntitiesOrderHistoryVOJavaLibraryCoconutM</module>
+        <module>../data/vo/EntityPaymentGatewayVOJavaLibraryCoconutM</module>
+        <module>../data/vo/EntityStoreFrontVOJavaLibraryCoconutM</module>
+
+        <module>../data/EntitiesBlisketBaseInterfacesJavaLibraryCoconutM</module>
+        <module>../data/EntitiesBlisketBaseJavaLibraryCoconutM</module>
+        
+        <module>../data/EntitiesAdvertisementBaseJavaLibraryCoconutM</module>
+        <module>../data/EntityOrderHistoryJavaLibraryCoconutM</module>
+        <module>../data/EntityPaymentGatewayJavaLibraryCoconutM</module>
+        <module>../data/EntityVisualTransformJavaLibraryCoconutM</module>
+        <module>../data/EntityUserJavaLibraryCoconutM</module>
+        <module>../data/EntityWorkflowJavaLibraryCoconutM</module>
+
+        <module>../SMTPConfigurationJavaLibraryCoconutM</module>
+        <module>../SMTPBaseJavaLibraryCoconutM</module>
+
+        <module>../VisualTransformJavaLibraryCoconutM</module>
+
+        <module>../../replace_these_stub_projects/allbinary_src/YourRuntimeEnvironmentJavaLibraryCoconutM</module>
+        <module>../GatewayJavaLibraryCoconutM</module>
+        
+        <module>../WorkflowBaseJavaLibraryCoconutM</module>
+        <module>../WorkflowJavaLibraryCoconutM</module>
+
+        <module>../IdGeneratorUsingFilesJavaLibraryCoconutM</module>
+        <module>../BlisketPreVOJavaLibraryCoconutM</module>
+
+        <!-- 
+        EntitiesOrderHistoryVOJavaLibrary
+        UserJavaLibrary
+        -->
+        
+        <module>../BlisketVOJavaLibraryCoconutM</module>
+
+        <module>../UserCommerceJavaLibraryCoconutM</module>
+
+        <module>../CustomizerValidatorsJavaLibraryCoconutM</module>
+
+        <!-- 
+        AllBinaryCacheForShiftOneJavaLibrary
+        AllBinaryJSECacheJavaLibrary
+        ColorJavaLibrary
+        ImageJavaLibrary
+        -->
+        
+        <module>../logic/data/file/FileMediaJ2SEJavaLibraryCoconutM</module>
+        <module>../BlisketBaseJavaLibraryCoconutM</module>
+
+        <module>../logging/LoggingGAEAllCoconutM</module>
+        <module>../BlisketJavaLibraryCoconutM</module>
+        
+    </modules>
+
+</project>
+

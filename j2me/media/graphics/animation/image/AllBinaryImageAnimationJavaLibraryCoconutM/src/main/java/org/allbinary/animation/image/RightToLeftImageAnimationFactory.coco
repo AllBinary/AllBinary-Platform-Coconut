@@ -1,0 +1,49 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.animation.image
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from org.allbinary.animation.image.BaseImageAnimationFactory import BaseImageAnimationFactory
+
+
+@java_inherited_overloads
+class RightToLeftImageAnimationFactory(BaseImageAnimationFactory):
+
+
+    def __init__(self, \image: \Image, dx: int, dy: int, animationBehaviorFactory: \AnimationBehaviorFactory) -> None:
+        from javax.microedition.lcdui.Image import Image
+        from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
+        from org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
+        super().__init__(\image, PrimitiveIntUtil.getArrayInstance(), \image.getWidth(), \image.getHeight(), dx, dy, animationBehaviorFactory)
+
+
+    # throws Exception
+    def getInstance(self, instanceId: int) -> \Animation:
+        from org.allbinary.animation.image.RightToLeftImageAnimation import RightToLeftImageAnimation
+        from org.allbinary.animation.image.AdjustedRightToLeftImageAnimation import AdjustedRightToLeftImageAnimation
+        from javax.microedition.lcdui.Image import \Image
+        from org.allbinary.animation.Animation import Animation
+        scaledImage: \Image = self.animationFactoryImageScaleUtil.createImage(self.getImage(), self.animationFactoryInitializationVisitor.width, self.animationFactoryInitializationVisitor.height, self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
+        if self.animationFactoryInitializationVisitor.dx != 0 or self.animationFactoryInitializationVisitor.dy != 0:
+            self.animationFactoryImageScaleUtil.processAdjust(self)
+            return AdjustedRightToLeftImageAnimation(scaledImage, self.animationFactoryInitializationVisitor.dx, self.animationFactoryInitializationVisitor.dy, self.animationBehaviorFactory.getOrCreateInstance())
+        else:
+            return RightToLeftImageAnimation(scaledImage, self.animationBehaviorFactory.getOrCreateInstance())
+# from javax.microedition.lcdui.Image import Image
+# from org.allbinary.animation.Animation import Animation
+# from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
+# from org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
+

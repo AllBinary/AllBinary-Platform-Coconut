@@ -1,0 +1,63 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
+
+from __future__ import annotations
+
+from org.allbinary.game.input.TestInputInterface import TestInputInterface
+
+
+class TestInputExample(TestInputInterface):
+
+    def _init_fields(self) -> None:
+        if "testValue" not in vars(self): self.testValue: int = 0
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    def up(self) -> None:
+        pass
+
+
+    def down(self) -> None:
+        pass
+
+
+    def left(self) -> None:
+        self.testValue += 1
+
+
+    def right(self) -> None:
+        self.testValue -= 1
+
+
+    def strafeLeft(self) -> None:
+        pass
+
+
+    def strafeRight(self) -> None:
+        pass
+
+
+    def paint(self, graphics: \Graphics) -> None:
+        from javax.microedition.lcdui.Graphics import Graphics
+        pass
+
+
+    def paintThreed(self, graphics: \Graphics) -> None:
+        from javax.microedition.lcdui.Graphics import \Graphics
+        pass
+# from javax.microedition.lcdui.Graphics import Graphics
+

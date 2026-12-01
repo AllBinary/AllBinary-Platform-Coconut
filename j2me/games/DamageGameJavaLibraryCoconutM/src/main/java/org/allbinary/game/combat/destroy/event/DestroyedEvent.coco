@@ -1,0 +1,82 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.combat.destroy.event
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+
+
+@java_inherited_overloads
+class DestroyedEvent(AllBinaryEventObject):
+    def _java_defaults(self):
+        vars(self).setdefault("allBinaryGameCanvas", None)
+        vars(self).setdefault("allBinaryLayerInterface", None)
+
+    def _init_fields(self) -> None:
+        from org.allbinary.game.displayable.canvas.NullGameCanvas import NullGameCanvas
+        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+        self.allBinaryGameCanvas: \AllBinaryGameCanvas = NullGameCanvas.getInstance()
+        self.allBinaryLayerInterface: \AllBinaryLayer = \AllBinaryLayer.NULL_ALLBINARY_LAYER
+
+
+    def __init__(self, combatGameCanvas: \AllBinaryGameCanvas) -> None:
+        \__class__._java_defaults(self)
+        from org.allbinary.game.combat.destroy.event.DestroyedEventHandler import DestroyedEventHandler
+        from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
+        super().__init__(DestroyedEventHandler.getInstance())
+        \__class__._init_fields(self)
+        self.setAllBinaryGameCanvas(combatGameCanvas)
+
+
+    def getAllBinaryGameCanvas(self) -> \AllBinaryGameCanvas:
+        from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import \AllBinaryGameCanvas
+        return self.allBinaryGameCanvas
+
+
+    def getLayerInterface(self) -> \AllBinaryLayer:
+        from org.allbinary.layer.AllBinaryLayer import \AllBinaryLayer
+        return self.allBinaryLayerInterface
+
+
+    def setAllBinaryGameCanvas(self, allBinaryGameCanvas: \AllBinaryGameCanvas) -> None:
+        from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import \AllBinaryGameCanvas
+        self.allBinaryGameCanvas = allBinaryGameCanvas
+
+
+    def setLayerInterfaceForCircularStaticPool(self, allBinaryLayerInterface: \AllBinaryLayer) -> None:
+        from org.allbinary.layer.AllBinaryLayer import \AllBinaryLayer
+        self.allBinaryLayerInterface = allBinaryLayerInterface
+
+
+    def toString(self) -> str:
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        stringBuffer: \StringMaker = \StringMaker()
+        stringBuffer.append("DestroyedEvent: \n")
+        stringBuffer.append("AllBinaryLayerInterface: ")
+        stringBuffer.append(str(self.allBinaryLayerInterface))
+        stringBuffer.append("\nAllBinaryGameCanvas: ")
+        stringBuffer.append(StringUtil.getInstance().toString(self.getAllBinaryGameCanvas()))
+        return str(stringBuffer)
+
+    def __str__(self) -> str:
+        return self.toString()
+# from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
+# from org.allbinary.game.displayable.canvas.NullGameCanvas import NullGameCanvas
+# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+

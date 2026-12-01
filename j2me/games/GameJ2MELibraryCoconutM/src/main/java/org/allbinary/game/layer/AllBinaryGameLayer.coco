@@ -1,0 +1,155 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_super_call
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_bases
+from org.allbinary.image.opengles.OpenGLSurfaceChangedInterface import OpenGLSurfaceChangedInterface
+from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+from org.allbinary.view.event.ViewPositionEventListenerInterface import ViewPositionEventListenerInterface
+
+
+@java_inherited_overloads
+class AllBinaryGameLayer(*java_bases(AllBinaryLayer, ViewPositionEventListenerInterface, OpenGLSurfaceChangedInterface)):
+    def _java_defaults(self):
+        vars(self).setdefault("commonStrings", None)
+        vars(self).setdefault("basicSetColorUtil", None)
+        vars(self).setdefault("RED", None)
+        vars(self).setdefault("paintable", None)
+        vars(self).setdefault("gameKeyEventList", None)
+
+    def _init_fields(self) -> None:
+        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
+        from org.allbinary.graphics.color.BasicColorSetUtil import BasicColorSetUtil
+        from org.allbinary.string.CommonStrings import CommonStrings
+        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        self.commonStrings: \CommonStrings = \CommonStrings.getInstance()
+        self.basicSetColorUtil: \BasicColorSetUtil = \BasicColorSetUtil.getInstance()
+        self.RED: \BasicColor = BasicColorFactory.getInstance().RED
+        self.paintable: \Paintable = AllBinaryGameLayer.createPaintable()
+        self.gameKeyEventList: \BasicArrayList = BasicArrayListD()
+
+
+    @staticmethod
+    def createPaintable() -> \Paintable:
+        from org.allbinary.game.layer.SWTUtil import SWTUtil
+        from org.allbinary.game.layer.SWTBlackPaintable import SWTBlackPaintable
+        from org.allbinary.graphics.paint.NullPaintable import NullPaintable
+        from org.allbinary.graphics.paint.Paintable import Paintable
+        if SWTUtil.isSWT:
+            return SWTBlackPaintable()
+        return NullPaintable.getInstance()
+
+
+    def __init__(self, name: str, layerInfo: \Rectangle, viewPosition: \ViewPositionBase) -> None:
+        \__class__._java_defaults(self)
+        from org.allbinary.graphics.Rectangle import Rectangle
+        from org.allbinary.view.ViewPositionBase import ViewPositionBase
+        super().__init__(name, layerInfo, viewPosition)
+        \__class__._init_fields(self)
+
+
+    # throws Exception
+    def \set(self, gl: \GL) -> None:
+        from javax.microedition.khronos.opengles.GL import GL
+        raise Exception(self.commonStrings.NOT_IMPLEMENTED)
+
+
+    def move(self) -> None:
+        pass
+
+
+    def getGameKeyEventList(self) -> \BasicArrayList:
+        from org.allbinary.util.BasicArrayList import BasicArrayList
+        return self.gameKeyEventList
+
+
+    # throws Exception
+    def processInput(self, allBinaryLayerManager: \AllBinaryLayerManager) -> None:
+        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+        raise Exception(self.commonStrings.NOT_IMPLEMENTED)
+
+
+    # throws Exception
+    def processTick(self, allBinaryLayerManager: \AllBinaryLayerManager) -> None:
+        from org.allbinary.layer.AllBinaryLayerManager import \AllBinaryLayerManager
+        raise Exception(self.commonStrings.NOT_IMPLEMENTED)
+
+
+    def onEvent(self, eventObject: \AllBinaryEventObject) -> None:
+        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+        from org.allbinary.logic.util.event.EventStrings import EventStrings
+        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
+
+
+    # throws Exception
+    def onViewPositionChangeEvent(self) -> None:
+        self.onChangeEvent(self.viewPositionEvent)
+
+
+    # throws Exception
+    def onChangeEvent(self, layerManagerEvent: \ViewPositionEvent) -> None:
+        from org.allbinary.game.layer.GameLayerUtil import GameLayerUtil
+        from org.allbinary.view.event.ViewPositionEvent import ViewPositionEvent
+        if GameLayerUtil.isOnScreen(self):
+            self.setVisible(True)
+        else:
+            self.setVisible(False)
+
+
+    def paintFirst(self, \graphics: \Graphics) -> None:
+        from javax.microedition.lcdui.Graphics import Graphics
+        self.paintable.paint(\graphics)
+
+
+    def paintDebug(self, \graphics: \Graphics) -> None:
+        from javax.microedition.lcdui.Graphics import \Graphics
+        from org.allbinary.view.ViewPositionBase import \ViewPositionBase
+        viewPosition: \ViewPositionBase = self.getViewPosition()
+        viewX: \int = viewPosition.getX()
+        viewY: \int = viewPosition.getY()
+        self.basicSetColorUtil.setBasicColorP(\graphics, self.RED)
+        \graphics.drawRect(viewX, viewY, self.getWidth(), self.getHeight())
+
+
+    def setWidth(self, width: \int) -> None:
+        java_super_call(super(), "setLayerWidth", width)
+        self.setHalfWidth(\int(width) >> (\int(1) & 31))
+
+
+    def setHeight(self, height: \int) -> None:
+        java_super_call(super(), "setLayerHeight", height)
+        self.setHalfHeight(\int(height) >> (\int(1) & 31))
+# from javax.microedition.khronos.opengles.GL import GL
+# from javax.microedition.lcdui.Graphics import Graphics
+# from org.allbinary.graphics.Rectangle import Rectangle
+# from org.allbinary.graphics.color.BasicColor import BasicColor
+# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
+# from org.allbinary.graphics.color.BasicColorSetUtil import BasicColorSetUtil
+# from org.allbinary.graphics.paint.NullPaintable import NullPaintable
+# from org.allbinary.graphics.paint.Paintable import Paintable
+# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+# from org.allbinary.logic.util.event.EventStrings import EventStrings
+# from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+# from org.allbinary.view.ViewPositionBase import ViewPositionBase
+# from org.allbinary.view.event.ViewPositionEvent import ViewPositionEvent
+

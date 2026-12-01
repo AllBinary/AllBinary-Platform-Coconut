@@ -1,0 +1,78 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.init
+
+from __future__ import annotations
+
+
+
+class LicenseInitInfo:
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        self.id: \str = StringUtil.getInstance().EMPTY_STRING
+        self.serverVector: \BasicArrayList = BasicArrayListD()
+
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    def getLicenseId(self) -> \str:
+        return self.id
+
+
+    def getServer(self, index: int) -> \str:
+        return self.serverVector.objectArray[index]
+
+
+    def getNumberOfServers(self) -> int:
+        return self.serverVector.size()
+
+
+    def setLicenseId(self, value: \str) -> None:
+        self.id = value
+
+
+    def clearServers(self) -> None:
+        from org.allbinary.util.BasicArrayListD import \BasicArrayListD
+        self.serverVector = BasicArrayListD()
+
+
+    def setServer(self, value: \str, index: int) -> None:
+        self.serverVector.addAt(index, value)
+
+
+    def addServer(self, value: \str) -> None:
+        self.serverVector.add(value)
+
+
+    def getServerList(self) -> \BasicArrayList:
+        from org.allbinary.util.BasicArrayList import BasicArrayList
+        return self.serverVector
+
+
+    def setServerList(self, servers: \BasicArrayList) -> None:
+        from org.allbinary.debug.DebugFactory import DebugFactory
+        from org.allbinary.debug.NoDebug import NoDebug
+        from org.allbinary.util.BasicArrayList import \BasicArrayList
+        if DebugFactory.getInstance() == NoDebug.getInstance():
+            self.serverVector = servers
+# from org.allbinary.debug.DebugFactory import DebugFactory
+# from org.allbinary.debug.NoDebug import NoDebug
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+

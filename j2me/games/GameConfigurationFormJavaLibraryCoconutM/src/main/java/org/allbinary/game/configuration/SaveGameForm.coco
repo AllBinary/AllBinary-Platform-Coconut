@@ -1,0 +1,83 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.configuration
+
+from __future__ import annotations
+
+import time  # NOQA
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import lazy_static
+from org.allbinary.graphics.displayable.screen.CommandForm import CommandForm
+
+
+@java_inherited_overloads
+class SaveGameForm(\CommandForm):
+    FORM: \CommandForm = None
+    def _java_defaults(self):
+        vars(self).setdefault("meUtil", None)
+
+    def _init_fields(self) -> None:
+        from org.allbinary.MIDPUtil import MIDPUtil
+        self.meUtil: \MIDPUtil = \MIDPUtil.getInstance()
+
+
+    # throws Exception
+    @staticmethod
+    def createForm(commandListener: \CommandListener, title: \str, backgrounBasicColor: \BasicColor, foregroundBasicColor: \BasicColor) -> \CommandForm:
+        from javax.microedition.lcdui.CommandListener import CommandListener
+        from org.allbinary.graphics.color.BasicColor import BasicColor
+        SaveGameForm.FORM = SaveGameForm(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+        return SaveGameForm.FORM
+
+
+    @staticmethod
+    def getInstance() -> \CommandForm:
+        return SaveGameForm.FORM
+
+
+    def __init__(self, commandListener: \CommandListener, title: \str, backgrounBasicColor: \BasicColor, foregroundBasicColor: \BasicColor) -> None:
+        \__class__._java_defaults(self)
+        from javax.microedition.lcdui.CommandListener import \CommandListener
+        from javax.microedition.lcdui.TextField import TextField
+        from org.allbinary.graphics.color.BasicColor import \BasicColor
+        from org.allbinary.logic.ABSystemWrapper import ABSystemWrapper
+        super().__init__(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+        \__class__._init_fields(self)
+        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
+        timeString: \str = \str(ABSystemWrapper.getInstance().currentTimeMillis())
+        self.meUtil.appendItem(self, TextField("Name: ", timeString, 30, TextField.ANY))
+        self.initCommands(commandListener)
+
+
+    def initCommands(self, cmdListener: \CommandListener) -> None:
+        from javax.microedition.lcdui.CommandListener import \CommandListener
+        from org.allbinary.game.commands.GameCommandsFactory import GameCommandsFactory
+        gameCommandsFactory: \GameCommandsFactory = \GameCommandsFactory.getInstance()
+        self.removeAllCommands()
+        self.addCommand(gameCommandsFactory.SAVE)
+        self.addCommand(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS)
+        self.setCommandListener(cmdListener)
+# from javax.microedition.lcdui.CommandListener import CommandListener
+# from javax.microedition.lcdui.TextField import TextField
+# from org.allbinary.MIDPUtil import MIDPUtil
+# from org.allbinary.game.commands.GameCommandsFactory import GameCommandsFactory
+# from org.allbinary.graphics.color.BasicColor import BasicColor
+# from org.allbinary.logic.ABSystemWrapper import ABSystemWrapper
+
+
+def _SaveGameForm_FORM() -> object:
+    return \CommandForm.getNullCommandForm()
+
+lazy_static(SaveGameForm, "FORM", _SaveGameForm_FORM)
+

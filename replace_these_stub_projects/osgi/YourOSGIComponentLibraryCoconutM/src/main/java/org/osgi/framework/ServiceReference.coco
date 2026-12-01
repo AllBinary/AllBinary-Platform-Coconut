@@ -1,0 +1,20 @@
+# Generated Code Do Not Modify
+# package org.osgi.framework
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+
+
+# Java interface
+@java_inherited_overloads
+class ServiceReference():
+
+
+    def getProperty(self, key: str) -> object:
+        raise NotImplementedError()
+
+
+    def getPropertyKeys(self) -> list[str]:
+        raise NotImplementedError()
+

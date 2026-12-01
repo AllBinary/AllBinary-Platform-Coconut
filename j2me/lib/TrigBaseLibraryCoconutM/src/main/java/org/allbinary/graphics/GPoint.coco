@@ -1,0 +1,105 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics
+
+from __future__ import annotations
+
+
+
+class GPoint:
+    POINT_LABEL: \str = "Point: "
+
+    def _init_fields(self) -> None:
+        if "x" not in vars(self): self.x: int = 0
+        if "y" not in vars(self): self.y: int = 0
+        if "z" not in vars(self): self.z: int = 0
+
+
+    @staticmethod
+    def getInstance(point: \GPoint) -> \GPoint:
+        from jsinterop.annotations.JsMethod import JsMethod  # NOQA
+        return GPoint(point.getX(), point.getY(), point.getZ())
+
+
+    def __init__(self, x: int, y: int, z: int) -> None:
+        from jsinterop.annotations.JsConstructor import JsConstructor  # NOQA
+        \__class__._init_fields(self)
+        self.x = x
+        self.y = y
+        self.z = z
+
+
+    def getX(self) -> int:
+        from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
+        return self.x
+
+
+    def getY(self) -> int:
+        from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
+        return self.y
+
+
+    def getZ(self) -> int:
+        from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
+        return self.z
+
+
+    def getRawX(self) -> int:
+        from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
+        return self.x
+
+
+    def getRawY(self) -> int:
+        from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
+        return self.y
+
+
+    def getRawZ(self) -> int:
+        from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
+        return self.z
+
+
+    def toString(self) -> \str:
+        from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
+        return GPoint.toStringStatic(self.getX(), self.getY(), self.getZ())
+
+    def __str__(self) -> \str:
+        return self.toString()
+
+
+    @staticmethod
+    def toStringStatic(x: int, y: int, z: int) -> \str:
+        from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        from org.allbinary.math.PositionStrings import PositionStrings
+        from org.allbinary.string.CommonSeps import CommonSeps
+        stringBuffer: \StringMaker = \StringMaker()
+        positionStrings: \PositionStrings = \PositionStrings.getInstance()
+        stringBuffer.append(GPoint.POINT_LABEL)
+        stringBuffer.append(positionStrings.X_LABEL)
+        stringBuffer.appendint(x)
+        stringBuffer.append(CommonSeps.getInstance().SPACE)
+        stringBuffer.append(positionStrings.Y_LABEL)
+        stringBuffer.appendint(y)
+        stringBuffer.append(CommonSeps.getInstance().SPACE)
+        stringBuffer.append(positionStrings.Z_LABEL)
+        stringBuffer.appendint(z)
+        return \str(stringBuffer)
+# from jsinterop.annotations.JsType import JsType
+# from jsinterop.annotations.JsMethod import JsMethod
+# from jsinterop.annotations.JsConstructor import JsConstructor
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.math.PositionStrings import PositionStrings
+# from org.allbinary.string.CommonSeps import CommonSeps
+

@@ -1,0 +1,96 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.data.resource
+
+from __future__ import annotations
+
+from java.lang.ClassLoader import ClassLoader
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+#J2SE - PC
+class ResourceUtil:
+    instance: \ResourceUtil = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+        self.path: \str = StringUtil.getInstance().EMPTY_STRING
+        self.ext: \str = StringUtil.getInstance().EMPTY_STRING
+
+
+    @staticmethod
+    def getInstance() -> \ResourceUtil:
+        return ResourceUtil.instance
+
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    def setLoadingPaths(self, path: \str, ext: \str) -> None:
+        self.path = path
+        self.ext = ext
+
+
+    def setClassLoader(self, classLoader: \ClassLoader) -> None:
+        pass
+
+
+    # throws Exception
+    def getResourceAsStream(self, resource: \str) -> \InputStream:
+        from java.io.InputStream import InputStream
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        inputStream: \InputStream = self.getResourceAsStreamAtStart(resource, 2)
+        if inputStream is None:
+            inputStream = self.getResourceAsStreamAtStart(resource, 1)
+            if inputStream is None:
+                raise Exception(\str(StringMaker().append("Unable to obtain: ").append(resource)))
+        return inputStream
+
+
+    # throws Exception
+    def getResourceAsStreamAtStart(self, resource: \str, startIndex: int) -> \InputStream:
+        from java.io.ByteArrayInputStream import ByteArrayInputStream
+        from java.io.ByteArrayOutputStream import ByteArrayOutputStream
+        from java.io.FileInputStream import FileInputStream
+        from java.io.InputStream import \InputStream
+        from org.allbinary.logic.io.StreamUtil import StreamUtil
+        from org.allbinary.logic.string.StringMaker import \StringMaker
+        inputStream: \InputStream = FileInputStream(\str(StringMaker().append(self.path).append(resource).append(self.ext)))
+        if inputStream is not None:
+            byteArray: list[int] = [0] * (inputStream.available())
+            StreamUtil.getInstance().getByteArray(inputStream, ByteArrayOutputStream(), byteArray)
+            return ByteArrayInputStream(byteArray)
+        return inputStream
+
+
+    def addResource(self, resource: \str, value: int) -> None:
+        pass
+# from java.io.ByteArrayInputStream import ByteArrayInputStream
+# from java.io.ByteArrayOutputStream import ByteArrayOutputStream
+# from java.io.FileInputStream import FileInputStream
+# from java.io.InputStream import InputStream
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.io.StreamUtil import StreamUtil
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+
+
+def _ResourceUtil_instance() -> object:
+    return ResourceUtil()
+
+lazy_static(ResourceUtil, "instance", _ResourceUtil_instance)
+

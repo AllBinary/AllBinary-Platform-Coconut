@@ -1,0 +1,140 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.configuration
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_super_call
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from org.allbinary.graphics.displayable.screen.CommandForm import CommandForm
+
+
+@java_inherited_overloads
+class GameDifficultyOptions(CommandForm):
+    def _java_defaults(self):
+        vars(self).setdefault("meUtil", None)
+        vars(self).setdefault("list_", None)
+
+    def _init_fields(self) -> None:
+        from org.allbinary.MIDPUtil import MIDPUtil
+        self.meUtil: \MIDPUtil = \MIDPUtil.getInstance()
+        if "list_" not in vars(self): self.list_: \BasicArrayList = None
+
+
+    def __init__(self, commandListener: \CommandListener, title: \str, list_: \BasicArrayList, backgrounBasicColor: \BasicColor, foregroundBasicColor: \BasicColor) -> None:
+        \__class__._java_defaults(self)
+        from javax.microedition.lcdui.CommandListener import CommandListener
+        from org.allbinary.game.configuration.persistance.GameDifficultyFactory import GameDifficultyFactory
+        from org.allbinary.graphics.color.BasicColor import BasicColor
+        from org.allbinary.util.BasicArrayList import BasicArrayList
+        super().__init__(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+        \__class__._init_fields(self)
+        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
+        self.list_ = list_
+        self.update()
+        self.initCommands(commandListener)
+        gameDifficultyFactory: \GameDifficultyFactory = \GameDifficultyFactory.getInstance()
+        self.setSelectedId(gameDifficultyFactory.getLevel())
+
+
+    def \open(self) -> None:
+        java_super_call(super(), "open")
+
+
+    # throws Exception
+    def close(self) -> None:
+        java_super_call(super(), "close")
+        self.save()
+
+
+    # throws Exception
+    def save(self) -> None:
+        from org.allbinary.game.configuration.persistance.GameDifficultyFactory import \GameDifficultyFactory
+        gameDifficultyFactory: \GameDifficultyFactory = \GameDifficultyFactory.getInstance()
+        gameDifficultyFactory.setLevel(self.getSelectedId())
+
+
+    def initCommands(self, cmdListener: \CommandListener) -> None:
+        from javax.microedition.lcdui.CommandListener import \CommandListener
+        from org.allbinary.game.commands.GameCommandsFactory import GameCommandsFactory
+        gameCommandsFactory: \GameCommandsFactory = \GameCommandsFactory.getInstance()
+        self.removeAllCommands()
+        self.addCommand(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS)
+        self.setCommandListener(cmdListener)
+
+
+    # throws Exception
+    def update(self) -> None:
+        from javax.microedition.lcdui.Choice import Choice
+        self.deleteAll()
+        self.add(self.list_, "Difficulty", Choice.EXCLUSIVE)
+        java_super_call(super(), "update")
+
+
+    def add(self, list_: \BasicArrayList, name: \str, option: \int) -> None:
+        from javax.microedition.lcdui.ChoiceGroup import ChoiceGroup
+        from org.allbinary.util.BasicArrayList import \BasicArrayList
+        choiceGroup: \ChoiceGroup = self.getChoiceGroup(list_, name, option)
+        if list_.size() > 0:
+            choiceGroup.setSelectedIndex(0, True)
+        self.meUtil.appendItem(self, choiceGroup)
+
+
+    def getChoiceGroup(self, list_: \BasicArrayList, name: \str, option: \int) -> \ChoiceGroup:
+        from javax.microedition.lcdui.ChoiceGroup import \ChoiceGroup
+        from javax.microedition.lcdui.NullImage import NullImage
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        from org.allbinary.util.BasicArrayList import \BasicArrayList
+        METHOD_NAME: \str = "addChoiceGroup"
+        NAME: \str = "Adding Choice: "
+        choiceGroup: \ChoiceGroup = \ChoiceGroup(name, option, StringUtil.getInstance().getArrayInstance(), NullImage.NULL_IMAGE_ARRAY)
+        size: \int = list_.size()
+        anyType: \object = None
+        for index in range(0, size):
+            anyType = list_.objectArray[index]
+            self.logUtil.putF(\str(StringMaker().append(NAME).append(\str(anyType))), self, METHOD_NAME)
+            choiceGroup.append(\str(anyType), NullImage.NULL_IMAGE)
+        return choiceGroup
+
+
+    def setSelectedId(self, \id: \int) -> None:
+        from javax.microedition.lcdui.ChoiceGroup import \ChoiceGroup
+        choiceGroup: \ChoiceGroup = self.get(0)
+        choiceGroup.setSelectedIndex(\id, True)
+
+
+    def getSelectedId(self) -> \int:
+        from javax.microedition.lcdui.ChoiceGroup import \ChoiceGroup
+        choiceGroup: \ChoiceGroup = self.get(0)
+        return choiceGroup.getSelectedIndex()
+
+
+    def getSelectedText(self) -> \int:
+        from javax.microedition.lcdui.ChoiceGroup import \ChoiceGroup
+        choiceGroup: \ChoiceGroup = self.get(0)
+        value: \int = \int(\str(choiceGroup.getString(choiceGroup.getSelectedIndex())))
+        return value
+# from javax.microedition.lcdui.Choice import Choice
+# from javax.microedition.lcdui.ChoiceGroup import ChoiceGroup
+# from javax.microedition.lcdui.CommandListener import CommandListener
+# from javax.microedition.lcdui.NullImage import NullImage
+# from org.allbinary.MIDPUtil import MIDPUtil
+# from org.allbinary.game.commands.GameCommandsFactory import GameCommandsFactory
+# from org.allbinary.game.configuration.persistance.GameDifficultyFactory import GameDifficultyFactory
+# from org.allbinary.graphics.color.BasicColor import BasicColor
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+

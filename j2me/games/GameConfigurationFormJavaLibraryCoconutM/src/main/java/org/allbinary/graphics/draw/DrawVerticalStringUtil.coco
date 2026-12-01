@@ -1,0 +1,135 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.draw
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class DrawVerticalStringUtil:
+    instance: \DrawVerticalStringUtil = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.graphics.Anchor import Anchor
+        from org.allbinary.logic.NullUtil import NullUtil
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        self.EMPTY_STRING: \str = StringUtil.getInstance().EMPTY_STRING
+        self.anchor: \int = Anchor.TOP_LEFT
+        if "charHeight" not in vars(self): self.charHeight: \int = 0
+        if "offsetY" not in vars(self): self.offsetY: \int = 0
+        self.offsetXArray: list[\int] = NullUtil.getInstance().NULL_INT_ARRAY
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    @staticmethod
+    def getInstance() -> \DrawVerticalStringUtil:
+        return DrawVerticalStringUtil.instance
+
+
+    def updateMeasurement(self, \graphics: \Graphics, \string: \str) -> None:
+        from javax.microedition.lcdui.Font import Font
+        from javax.microedition.lcdui.Graphics import Graphics
+        from org.allbinary.AndroidUtil import AndroidUtil
+        from org.allbinary.J2MEUtil import J2MEUtil
+        from org.allbinary.graphics.opengles.OpenGLFeatureUtil import OpenGLFeatureUtil
+        openGLFeatureUtil: \OpenGLFeatureUtil = \OpenGLFeatureUtil.getInstance()
+        font: \Font = \graphics.getFont()
+        self.charHeight = font.getHeight()
+        self.offsetY = 0
+        if java_predicate(J2MEUtil, "isHTML"):
+            self.charHeight += 1
+        elif java_predicate(openGLFeatureUtil, "isAnyThreed"):
+            self.charHeight += 2
+            if java_predicate(AndroidUtil, "isAndroid"):
+                pass
+            else:
+                self.offsetY = 2 + (\int(self.charHeight * 2 / 3))
+        size: \int = len(\string)
+        aChar: \str = '\0'
+        offsetXArray: list[\int] = [0] * (size)
+        for index in range(size - 1, 0 - 1, -1):
+            aChar = \string[index]
+            if java_predicate(openGLFeatureUtil, "isAnyThreed"):
+                offsetXArray[index] = java_divide(font.charWidth(aChar), 2)
+        self.offsetXArray = offsetXArray
+
+
+    def paintVerticle(self, \graphics: \Graphics, \string: \str, x: \int, y: \int, anchor: \int) -> None:
+        from javax.microedition.lcdui.Graphics import \Graphics
+        size: \int = len(\string)
+        aChar: \str = '\0'
+        for index in range(size - 1, 0 - 1, -1):
+            aChar = \string[index]
+            \graphics.drawChar(aChar, x + self.offsetXArray[index], y + (self.charHeight * index) + self.offsetY, anchor)
+
+
+    def drawCenterString(self, \graphics: \Graphics, \string: \str, offset: \int, length: \int, x: \int, y: \int) -> None:
+        from javax.microedition.lcdui.Graphics import \Graphics
+        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        width: \int = (\graphics.getFont().substringWidth(\string, offset, length) >> 1)
+        try:
+            \graphics.drawSubstring(\string, offset, length, x - width, y, self.anchor)
+        except Exception as e:
+            PreLogUtil.put(\str(StringMaker().append("Exception: stringLength: ").appendint(len(\string)).append(" offset: ").appendint(offset).append(" currentLength: ").appendint(length)), self, "drawCenterString")
+
+
+    def drawCenterStrings(self, \graphics: \Graphics, stringArray: list[\str], maxWidth: \int, x: \int, y: \int) -> None:
+        from javax.microedition.lcdui.Graphics import \Graphics
+        extraLines: \int = 0
+        for index in range(0, len(stringArray)):
+            \string: \str = stringArray[index]
+            if \string != self.EMPTY_STRING:
+                width: \int = \graphics.getFont().stringWidth(\string)
+                minTotalLines: \int = 1
+                if width > maxWidth:
+                    minTotalLines = (\int(width / maxWidth)) + 1
+                linePortion: \int = \int(len(\string) / minTotalLines)
+                offset: \int = 0
+                currentLength: \int = linePortion
+                size: \int = len(\string)
+                while offset < size:
+                    if offset + currentLength > size:
+                        currentLength = size - offset
+                    if offset + currentLength != size:
+                        while currentLength > 0 and stringArray[index].charAt(offset + currentLength) != ' ':
+                            currentLength -= 1
+                        if currentLength <= 4:
+                            currentLength = linePortion
+                    self.drawCenterString(\graphics, \string, offset, currentLength, x, y + ((index + ((extraLines := extraLines + 1) - 1)) * self.charHeight))
+                    offset = offset + currentLength
+                    currentLength = linePortion
+                extraLines -= 1
+# from javax.microedition.lcdui.Font import Font
+# from javax.microedition.lcdui.Graphics import Graphics
+# from org.allbinary.AndroidUtil import AndroidUtil
+# from org.allbinary.J2MEUtil import J2MEUtil
+# from org.allbinary.graphics.Anchor import Anchor
+# from org.allbinary.graphics.opengles.OpenGLFeatureUtil import OpenGLFeatureUtil
+# from org.allbinary.logic.NullUtil import NullUtil
+# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+
+
+def _DrawVerticalStringUtil_instance() -> object:
+    return DrawVerticalStringUtil()
+
+lazy_static(DrawVerticalStringUtil, "instance", _DrawVerticalStringUtil_instance)
+

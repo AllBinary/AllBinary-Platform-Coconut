@@ -1,0 +1,75 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation
+
+from __future__ import annotations
+
+
+
+class AbstractInputRobot:
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+        if "helpSet" not in vars(self): self.helpSet: \HelpSet = None
+
+
+    def __init__(self, helpSet: \HelpSet) -> None:
+        \__class__._init_fields(self)
+        self.setHelpSet(helpSet)
+
+
+    def getHelpSet(self) -> \HelpSet:
+        return self.helpSet
+
+
+    def mouseMove_j1(self, point: \Point) -> None:
+        self.mouseMove(point.x, point.y)
+        self.logUtil.putF("Moved Mouse To: x: " + str(point.x) + " y: " + str(point.y), self, "moveMouse")
+
+
+    # throws Exception
+    def mouseMoveToTarget_j3(self, rectangle: \Rectangle, x: int, y: int) -> None:
+        from org.allbinary.input.automation.PointHelper import PointHelper
+        point: \Point = PointHelper.getCenterPoint(rectangle)
+        self.mouseMove(point.x + x, point.y + y)
+        self.logUtil.putF("Moved Mouse To: x: " + str(point.x) + " y: " + str(point.y) + " in the middle of: " + str(rectangle), self, "moveMouseToTarget")
+
+
+    # throws Exception
+    def mouseMoveToTarget_j1(self, rectangle: \Rectangle) -> None:
+        self.mouseMoveToTarget(rectangle, 0, 0)
+
+    def mouseMoveToTarget(self, *args):
+        implementation = \__class__.__dict__.get("mouseMoveToTarget_j" + str(len(args)))
+        if implementation is not None: return implementation.__get__(self, \__class__)(*args)
+        return super().mouseMoveToTarget(*args)
+
+
+    def mouseMove_j2(self, x: int, y: int) -> None:
+        raise RuntimeError()
+
+    def mouseMove(self, *args):
+        implementation = \__class__.__dict__.get("mouseMove_j" + str(len(args)))
+        if implementation is not None: return implementation.__get__(self, \__class__)(*args)
+        return super().mouseMove(*args)
+
+
+    def setHelpSet(self, helpSet: \HelpSet) -> None:
+        self.helpSet = helpSet
+# from java.awt.Point import Point
+# from java.awt.Rectangle import Rectangle
+# from javax.help.HelpSet import HelpSet
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+

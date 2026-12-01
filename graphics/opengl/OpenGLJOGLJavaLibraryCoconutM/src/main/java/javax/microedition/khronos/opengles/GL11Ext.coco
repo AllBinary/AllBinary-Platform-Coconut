@@ -1,0 +1,159 @@
+# Generated Code Do Not Modify
+# package javax.microedition.khronos.opengles
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from javax.microedition.khronos.opengles.GL import GL
+
+
+# Java interface
+@java_inherited_overloads
+class GL11Ext(GL):
+    GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES: \int = 35742
+    GL_MATRIX_INDEX_ARRAY_OES: \int = 34884
+    GL_MATRIX_INDEX_ARRAY_POINTER_OES: \int = 34889
+    GL_MATRIX_INDEX_ARRAY_SIZE_OES: \int = 34886
+    GL_MATRIX_INDEX_ARRAY_STRIDE_OES: \int = 34888
+    GL_MATRIX_INDEX_ARRAY_TYPE_OES: \int = 34887
+    GL_MATRIX_PALETTE_OES: \int = 34880
+    GL_MAX_PALETTE_MATRICES_OES: \int = 34882
+    GL_MAX_VERTEX_UNITS_OES: \int = 34468
+    GL_TEXTURE_CROP_RECT_OES: \int = 35741
+    GL_WEIGHT_ARRAY_BUFFER_BINDING_OES: \int = 34974
+    GL_WEIGHT_ARRAY_OES: \int = 34477
+    GL_WEIGHT_ARRAY_POINTER_OES: \int = 34476
+    GL_WEIGHT_ARRAY_SIZE_OES: \int = 34475
+    GL_WEIGHT_ARRAY_STRIDE_OES: \int = 34474
+    GL_WEIGHT_ARRAY_TYPE_OES: \int = 34473
+
+
+    def glTexParameterfv(self, target: \int, pname: \int, param: list[float], offset: \int) -> None:
+        raise NotImplementedError()
+
+
+    def glCurrentPaletteMatrixOES(self, matrixpaletteindex: \int) -> None:
+        raise NotImplementedError()
+
+
+    def glDrawTexfOES(self, x: float, y: float, z: float, width: float, height: float) -> None:
+        raise NotImplementedError()
+
+
+    def glDrawTexfvOES_j2(self, coords: list[float], offset: \int) -> None:
+        raise NotImplementedError()
+
+
+    def glDrawTexfvOES_j1(self, coords: \FloatBuffer) -> None:
+        raise NotImplementedError()
+
+    def glDrawTexfvOES(self, *args):
+        implementation = \__class__.__dict__.get("glDrawTexfvOES_j" + str(len(args)))
+        if implementation is not None: return implementation.__get__(self, \__class__)(*args)
+        return super().glDrawTexfvOES(*args)
+
+
+    def glDrawTexiOES(self, x: \int, y: \int, z: \int, width: \int, height: \int) -> None:
+        raise NotImplementedError()
+
+
+    def glDrawTexivOES_j2(self, coords: list[\int], offset: \int) -> None:
+        raise NotImplementedError()
+
+
+    def glDrawTexivOES_j1(self, coords: \IntBuffer) -> None:
+        raise NotImplementedError()
+
+    def glDrawTexivOES(self, *args):
+        implementation = \__class__.__dict__.get("glDrawTexivOES_j" + str(len(args)))
+        if implementation is not None: return implementation.__get__(self, \__class__)(*args)
+        return super().glDrawTexivOES(*args)
+
+
+    def glDrawTexsOES(self, x: \int, y: \int, z: \int, width: \int, height: \int) -> None:
+        raise NotImplementedError()
+
+
+    def glDrawTexsvOES_j2(self, coords: list[\int], offset: \int) -> None:
+        raise NotImplementedError()
+
+
+    def glDrawTexsvOES_j1(self, coords: \ShortBuffer) -> None:
+        raise NotImplementedError()
+
+    def glDrawTexsvOES(self, *args):
+        implementation = \__class__.__dict__.get("glDrawTexsvOES_j" + str(len(args)))
+        if implementation is not None: return implementation.__get__(self, \__class__)(*args)
+        return super().glDrawTexsvOES(*args)
+
+
+    def glDrawTexxOES(self, x: \int, y: \int, z: \int, width: \int, height: \int) -> None:
+        raise NotImplementedError()
+
+
+    def glDrawTexxvOES_j2(self, coords: list[\int], offset: \int) -> None:
+        raise NotImplementedError()
+
+
+    def glDrawTexxvOES_j1(self, coords: \IntBuffer) -> None:
+        raise NotImplementedError()
+
+    def glDrawTexxvOES(self, *args):
+        implementation = \__class__.__dict__.get("glDrawTexxvOES_j" + str(len(args)))
+        if implementation is not None: return implementation.__get__(self, \__class__)(*args)
+        return super().glDrawTexxvOES(*args)
+
+
+    def glEnable(self, cap: \int) -> None:
+        raise NotImplementedError()
+
+
+    def glEnableClientState(self, array: \int) -> None:
+        raise NotImplementedError()
+
+
+    def glLoadPaletteFromModelViewMatrixOES(self) -> None:
+        raise NotImplementedError()
+
+
+    # Java overloaded method with the same parameter count: Python keeps the last definition
+    def glMatrixIndexPointerOES_j4_1(self, size: \int, type_: \int, stride: \int, pointer: \Buffer) -> None:
+        raise NotImplementedError()
+
+
+    # Java overloaded method with the same parameter count: Python keeps the last definition
+    def glMatrixIndexPointerOES_j4_2(self, size: \int, type_: \int, stride: \int, offset: \int) -> None:
+        raise NotImplementedError()
+
+    def glMatrixIndexPointerOES(self, *args):
+        if len(args) == 4 and True and isinstance(args[0], \int) and not isinstance(args[0], bool) and isinstance(args[1], \int) and not isinstance(args[1], bool) and isinstance(args[2], \int) and not isinstance(args[2], bool) and (args[3] is None or any(base.__name__ == "Buffer" for base in \type(args[3]).__mro__)):
+            return \__class__.__dict__["glMatrixIndexPointerOES_j4_1"].__get__(self, \__class__)(*args)
+        if len(args) == 4:
+            return \__class__.__dict__["glMatrixIndexPointerOES_j4_2"].__get__(self, \__class__)(*args)
+        implementation = \__class__.__dict__.get("glMatrixIndexPointerOES_j" + str(len(args)))
+        if implementation is not None: return implementation.__get__(self, \__class__)(*args)
+        return super().glMatrixIndexPointerOES(*args)
+
+
+    # Java overloaded method with the same parameter count: Python keeps the last definition
+    def glWeightPointerOES_j4_1(self, size: \int, type_: \int, stride: \int, pointer: \Buffer) -> None:
+        raise NotImplementedError()
+
+
+    # Java overloaded method with the same parameter count: Python keeps the last definition
+    def glWeightPointerOES_j4_2(self, size: \int, type_: \int, stride: \int, offset: \int) -> None:
+        raise NotImplementedError()
+
+    def glWeightPointerOES(self, *args):
+        if len(args) == 4 and True and isinstance(args[0], \int) and not isinstance(args[0], bool) and isinstance(args[1], \int) and not isinstance(args[1], bool) and isinstance(args[2], \int) and not isinstance(args[2], bool) and (args[3] is None or any(base.__name__ == "Buffer" for base in \type(args[3]).__mro__)):
+            return \__class__.__dict__["glWeightPointerOES_j4_1"].__get__(self, \__class__)(*args)
+        if len(args) == 4:
+            return \__class__.__dict__["glWeightPointerOES_j4_2"].__get__(self, \__class__)(*args)
+        implementation = \__class__.__dict__.get("glWeightPointerOES_j" + str(len(args)))
+        if implementation is not None: return implementation.__get__(self, \__class__)(*args)
+        return super().glWeightPointerOES(*args)
+# from java.nio.Buffer import Buffer
+# from java.nio.FloatBuffer import FloatBuffer
+# from java.nio.IntBuffer import IntBuffer
+# from java.nio.ShortBuffer import ShortBuffer
+

@@ -1,0 +1,45 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import lazy_static
+from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory import RaceTrackGeographicMapCellTypeFactory
+
+
+@java_inherited_overloads
+class NormalRaceTrackGeographicMapCellTypeFactory(RaceTrackGeographicMapCellTypeFactory):
+    instanceC: \NormalRaceTrackGeographicMapCellTypeFactory = None
+
+
+    @staticmethod
+    def getInstance() -> \NormalRaceTrackGeographicMapCellTypeFactory:
+        return NormalRaceTrackGeographicMapCellTypeFactory.instanceC
+
+
+    def __init__(self) -> None:
+        from org.allbinary.media.graphics.geography.map.racetrack.EmptyRaceRaceTrackGeographicMapCellTypeFactory import EmptyRaceRaceTrackGeographicMapCellTypeFactory
+        super().__init__()
+        self.EMPTY_CELL_TYPE = EmptyRaceRaceTrackGeographicMapCellTypeFactory.getInstance().EMPTY_CELL_TYPE
+        self.EASY_CELL_TYPE = self.EMPTY_CELL_TYPE
+        self.FINISH_LINE_ROAD_CELL_TYPE = self.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
+
+
+def _NormalRaceTrackGeographicMapCellTypeFactory_instanceC() -> object:
+    return NormalRaceTrackGeographicMapCellTypeFactory()
+
+lazy_static(NormalRaceTrackGeographicMapCellTypeFactory, "instanceC", _NormalRaceTrackGeographicMapCellTypeFactory_instanceC)
+

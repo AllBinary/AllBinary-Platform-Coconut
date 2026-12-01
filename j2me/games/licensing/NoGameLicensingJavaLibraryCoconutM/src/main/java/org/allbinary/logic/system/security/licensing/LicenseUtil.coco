@@ -1,0 +1,63 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_predicate
+import threading
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class LicenseUtil:
+    instance: \LicenseUtil = None
+    _lock = threading.RLock()
+
+
+    @staticmethod
+    def getInstance() -> \LicenseUtil:
+        return LicenseUtil.instance
+
+
+    def init(self) -> None:
+        pass
+
+
+    def isRunning(self) -> bool:
+        with self._lock:
+            return \__class__.__dict__["_isRunning_unlocked"].__get__(self, \__class__)()
+
+    def _isRunning_unlocked(self) -> bool:
+        return False
+
+
+    def setRunning(self, running: bool) -> None:
+        with self._lock:
+            return \__class__.__dict__["_setRunning_unlocked"].__get__(self, \__class__)(running)
+
+    def _setRunning_unlocked(self, running: bool) -> None:
+        pass
+
+
+    def shouldWait(self, commandListener: \CommandListener) -> bool:
+        from javax.microedition.lcdui.CommandListener import CommandListener
+        return java_predicate(self, "isRunning")
+# from javax.microedition.lcdui.CommandListener import CommandListener
+
+
+def _LicenseUtil_instance() -> object:
+    return LicenseUtil()
+
+lazy_static(LicenseUtil, "instance", _LicenseUtil_instance)
+

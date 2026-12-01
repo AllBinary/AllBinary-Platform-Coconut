@@ -1,0 +1,62 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.order
+
+from __future__ import annotations
+
+
+
+class OrderHistoryData:
+    MAXIDLEN: \int = 19
+    DATEDELTA: \str = "DATE_DELTA"
+    DATETYPE: \str = "DATE_TYPE"
+    TYPELONG: \str = "TYPE_LONG"
+    TYPECAESAR: \str = "TYPE_CAESAR"
+    TODATE: \str = "TO_DATE"
+    FROMHOUR: \str = "FROM_HOUR"
+    FROMDAY: \str = "FROM_DAY"
+    FROMMONTH: \str = "FROM_MONTH"
+    FROMYEAR: \str = "FROM_YEAR"
+    TOHOUR: \str = "TO_HOUR"
+    TODAY: \str = "TO_DAY"
+    TOMONTH: \str = "TO_MONTH"
+    TOYEAR: \str = "TO_YEAR"
+    ORDERHISTORY: \str = "ORDERHISTORY"
+    SHIPPEDDATE: \str = "ORDERHISTORY_SHIPPED_DATE"
+    ORDERDATE: \str = "ORDERHISTORY_ORDER_DATE"
+    TRANSDATE: \str = "ORDERHISTORY_TRANS_DATE"
+    CANCELDATE: \str = "ORDERHISTORY_CANCEL_DATE"
+    SHIPPEDDATEFORMATTED: \str = "ORDERHISTORY_SHIPPED_DATE_FORMATTED"
+    ORDERDATEFORMATTED: \str = "ORDERHISTORY_ORDER_DATE_FORMATTED"
+    TRANSDATEFORMATTED: \str = "ORDERHISTORY_TRANS_DATE_FORMATTED"
+    CANCELDATEFORMATTED: \str = "ORDERHISTORY_CANCEL_DATE_FORMATTED"
+    SUBTOTAL: \str = "ORDERHISTORY_SUB_TOTAL"
+    SHIPPINGCOST: \str = "ORDERHISTORY_SHIPPING_COST"
+    TAX: \str = "ORDERHISTORY_TAX"
+    TOTAL: \str = "ORDERHISTORY_TOTAL"
+    CANCELINFO: \str = "ORDERHISTORY_CANCEL_INFO"
+    CANCELTYPE: \str = "ORDERHISTORY_CANCEL_TYPE"
+    STATUS: \str = "ORDERHISTORY_STATUS"
+    PREPROCESSINGNAME: \str = "PREPROCESSING"
+    PROCESSINGNAME: \str = "PROCESSING"
+    CANCELLEDNAME: \str = "CANCELLED"
+    PARTIALLYSHIPPEDNAME: \str = "PARTIALLYSHIPPED"
+    SHIPPEDNAME: \str = "SHIPPED"
+    PREPROCESSING: \str = "Order Preprocessing"
+    PROCESSING: \str = "Order Processing"
+    CANCELLED: \str = "Order Cancelled"
+    PARTIALLYSHIPPED: \str = "Order Partially Shipped"
+    SHIPPED: \str = "Order Shipped"
+    SETSTATUS: \str = "Set Status"
+

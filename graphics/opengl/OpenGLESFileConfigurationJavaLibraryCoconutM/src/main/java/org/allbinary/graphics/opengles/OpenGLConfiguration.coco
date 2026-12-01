@@ -1,0 +1,316 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class OpenGLConfiguration:
+    instance: \object = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.TsUtil import TsUtil
+        from org.allbinary.string.CommonStrings import CommonStrings
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+        self.FILE: \str = "OpenGLConfiguration.dat"
+        self.commonStrings: \CommonStrings = \CommonStrings.getInstance()
+        self.tsUtil: \TsUtil = \TsUtil.getInstance()
+        self.opengl: \bool = False
+        self.type_: \OpenGLFeature = \OpenGLFeatureFactory.getInstance().OPENGL_AS_GAME_THREAD
+        self.imageColor: \OpenGLFeature = \OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444
+        self.color: \OpenGLFeature = \OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444
+        self.versionSelector: \OpenGLFeature = \OpenGLFeatureFactory.getInstance().OPENGL_AUTO_SELECT
+
+
+    @staticmethod
+    def getInstance() -> \OpenGLConfiguration:
+        from org.allbinary.logic.NullUtil import NullUtil
+        if OpenGLConfiguration.instance == NullUtil.getInstance().NULL_OBJECT:
+            OpenGLConfiguration.instance = OpenGLConfiguration()
+        return OpenGLConfiguration.instance
+
+
+    def __init__(self) -> None:
+        from org.allbinary.logic.io.file.FileFactory import FileFactory
+        \__class__._init_fields(self)
+        try:
+            if FileFactory.getInstance().isFile(self.FILE):
+                self.read()
+            else:
+                self.write()
+        except Exception as e:
+            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
+
+
+    # throws Exception
+    def read(self) -> None:
+        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
+        from java.io.DataInputStream import DataInputStream
+        from java.io.InputStream import InputStream
+        from org.allbinary.logic.io.FileStreamFactory import FileStreamFactory
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
+        openGLFeatureFactory: \OpenGLFeatureFactory = \OpenGLFeatureFactory.getInstance()
+        fileInputStreamFactory: \FileStreamFactory = \FileStreamFactory.getInstance()
+        fileInputStream: \InputStream = fileInputStreamFactory.getFileInputStreamInstance(\StringUtil.getInstance().EMPTY_STRING, self.FILE)
+        dataInputStream: \DataInputStream = \DataInputStream(fileInputStream)
+        openGLValue: \int = dataInputStream.readInt()
+        if openGLValue == 0:
+            self.setOpenGL(False)
+        elif openGLValue == 1:
+            self.setOpenGL(True)
+        else:
+            raise Exception("Invalid OpenGL Setting")
+        version: \str = dataInputStream.readUTF()
+        if ((version > openGLFeatureFactory.OPENGL_AUTO_SELECT.getName()) - (version < openGLFeatureFactory.OPENGL_AUTO_SELECT.getName())) == 0:
+            self.setVersionSelector(openGLFeatureFactory.OPENGL_AUTO_SELECT)
+        elif ((version > openGLFeatureFactory.OPENGL_MINIMUM.getName()) - (version < openGLFeatureFactory.OPENGL_MINIMUM.getName())) == 0:
+            self.setVersionSelector(openGLFeatureFactory.OPENGL_MINIMUM)
+        else:
+            raise Exception("OpenGLConfiguration: Error reading version selector: " + version)
+        type_: \str = dataInputStream.readUTF()
+        if ((type_ > openGLFeatureFactory.OPENGL_AS_GAME_THREAD.getName()) - (type_ < openGLFeatureFactory.OPENGL_AS_GAME_THREAD.getName())) == 0:
+            self.setType(openGLFeatureFactory.OPENGL_AS_GAME_THREAD)
+        elif ((type_ > openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS.getName()) - (type_ < openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS.getName())) == 0:
+            self.setType(openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)
+        else:
+            raise Exception("OpenGLConfiguration: Error reading image color")
+        imageColor: \str = dataInputStream.readUTF()
+        if ((imageColor > openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName()) - (imageColor < openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName())) == 0:
+            self.setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
+        elif ((imageColor > openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName()) - (imageColor < openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName())) == 0:
+            self.setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
+        elif ((imageColor > openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName()) - (imageColor < openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName())) == 0:
+            self.setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
+        else:
+            raise Exception("OpenGLConfiguration: Error reading image color: " + \str(imageColor))
+        color: \str = dataInputStream.readUTF()
+        if ((color > openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444.getName()) - (color < openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444.getName())) == 0:
+            self.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)
+        elif ((color > openGLFeatureFactory.OPENGL_COLOR_DEPTH_565.getName()) - (color < openGLFeatureFactory.OPENGL_COLOR_DEPTH_565.getName())) == 0:
+            self.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)
+        elif ((color > openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888.getName()) - (color < openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888.getName())) == 0:
+            self.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
+        else:
+            raise Exception("OpenGLConfiguration: Error reading color: " + \str(color))
+        PreLogUtil.put("Read Configuration: " + \str(self), self, "read")
+
+
+    # throws Exception
+    def write(self) -> None:
+        from java.io.Closeable import Closeable
+        from java.io.OutputStream import OutputStream
+        from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
+        from org.allbinary.logic.io.FileStreamFactory import \FileStreamFactory
+        from org.allbinary.logic.io.StreamUtil import StreamUtil
+        from org.allbinary.logic.string.StringUtil import \StringUtil
+        from org.allbinary.logic.communication.log.PreLogUtil import \PreLogUtil
+        from org.allbinary.logic.io.NullCloseable import NullCloseable
+        closeable: \Closeable = NullCloseable.NULL_CLOSEABLE
+        try:
+            PreLogUtil.put("Write Configuration: " + \str(self), self, "write")
+            fileInputStreamFactory: \FileStreamFactory = \FileStreamFactory.getInstance()
+            fileOutputStream: \OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(\StringUtil.getInstance().EMPTY_STRING, self.FILE)
+            dataOutputStream: \AbDataOutputStream = \AbDataOutputStream(fileOutputStream)
+            closeable = dataOutputStream
+            if java_predicate(self, "isOpenGL"):
+                dataOutputStream.writeInt(1)
+            else:
+                dataOutputStream.writeInt(0)
+            dataOutputStream.writeUTF(self.getVersionSelector().getName())
+            dataOutputStream.writeUTF(self.getType().getName())
+            dataOutputStream.writeUTF(self.getImageColor().getName())
+            dataOutputStream.writeUTF(self.getColor().getName())
+            dataOutputStream.flush()
+        except Exception as e:
+            raise e
+        finally:
+            StreamUtil.getInstance().close(closeable)
+
+
+    # throws Exception
+    def init(self) -> None:
+        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import \OpenGLFeatureFactory
+        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import \OpenGLFeatureFactory
+        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import \OpenGLFeatureFactory
+        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import \OpenGLFeatureFactory
+        from org.allbinary.logic.communication.log.PreLogUtil import \PreLogUtil
+        from org.allbinary.game.configuration.event.ChangedGameFeatureListener import ChangedGameFeatureListener
+        from org.allbinary.game.configuration.feature.Features import Features
+        from org.allbinary.game.configuration.feature.MainFeatureFactory import MainFeatureFactory
+        features: \Features = \Features.getInstance()
+        if ChangedGameFeatureListener.getInstance().isChangedFeature(MainFeatureFactory.getInstance().STATIC):
+            openGLFeatureFactory: \OpenGLFeatureFactory = \OpenGLFeatureFactory.getInstance()
+            if java_predicate(self, "isOpenGL"):
+                if features.isFeature(openGLFeatureFactory.OPENGL_2D) or features.isFeature(openGLFeatureFactory.OPENGL_3D) or features.isFeature(openGLFeatureFactory.OPENGL_2D_AND_3D):
+                    if not (features.isDefault(\OpenGLFeatureFactory.getInstance().OPENGL)):
+                        self.logUtil.putF("Turning on OpenGL as Default", self, self.commonStrings.INIT)
+                        features.addDefault(\OpenGLFeatureFactory.getInstance().OPENGL)
+                        self.logUtil.putF("Using OpenGL Type Feature: " + \str(self.getType()), self, self.commonStrings.INIT)
+                        features.addDefault(self.getType())
+                        self.logUtil.putF("Using OpenGL ImageColor Feature: " + \str(self.getImageColor()), self, self.commonStrings.INIT)
+                        features.addDefault(self.getImageColor())
+                        self.logUtil.putF("Using OpenGL Color Feature: " + \str(self.getColor()), self, self.commonStrings.INIT)
+                        features.addDefault(self.getColor())
+                        self.logUtil.putF("Using OpenGL Version Selector Feature: " + \str(self.getVersionSelector()), self, self.commonStrings.INIT)
+                        features.addDefault(self.getVersionSelector())
+                else:
+                    self.logUtil.putF("OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)", self, self.commonStrings.INIT)
+            else:
+                self.logUtil.putF("OpenGL is Off", self, self.commonStrings.INIT)
+        else:
+            if java_predicate(self, "isOpenGL") and not (features.isDefault(\OpenGLFeatureFactory.getInstance().OPENGL)):
+                PreLogUtil.put("OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)", self, self.commonStrings.INIT)
+        PreLogUtil.put(\str(self), self, self.commonStrings.INIT)
+
+
+    # throws Exception
+    def update(self, gameFeature: \Feature, colorLocked: \bool) -> None:
+        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import \OpenGLFeatureFactory
+        from org.allbinary.game.configuration.feature.Feature import Feature
+        from org.allbinary.game.configuration.feature.Features import \Features
+        features: \Features = \Features.getInstance()
+        openGLFeatureFactory: \OpenGLFeatureFactory = \OpenGLFeatureFactory.getInstance()
+        modified: \bool = False
+        if gameFeature == openGLFeatureFactory.OPENGL:
+            if features.isFeature(gameFeature):
+                if not (java_predicate(self, "isOpenGL")):
+                    self.setOpenGL(True)
+                    modified = True
+            else:
+                if java_predicate(self, "isOpenGL"):
+                    self.setOpenGL(False)
+                    modified = True
+        if gameFeature == openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS or gameFeature == openGLFeatureFactory.OPENGL_AS_GAME_THREAD:
+            if features.isFeature(gameFeature):
+                if gameFeature != self.getType():
+                    self.setType(gameFeature)
+                    modified = True
+        if gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444 or gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_565 or gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888:
+            if features.isFeature(gameFeature):
+                if self.getImageColor() != gameFeature:
+                    self.setImageColor(gameFeature)
+                    if colorLocked:
+                        if gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444:
+                            self.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)
+                        elif gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_565:
+                            self.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)
+                        elif gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888:
+                            self.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
+                    modified = True
+        if gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444 or gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_565 or gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888:
+            if features.isFeature(gameFeature):
+                if self.getColor() != gameFeature:
+                    self.setColor(gameFeature)
+                    modified = True
+        if gameFeature == openGLFeatureFactory.OPENGL_AUTO_SELECT or gameFeature == openGLFeatureFactory.OPENGL_MINIMUM:
+            if features.isFeature(gameFeature):
+                self.setVersionSelector(gameFeature)
+            modified = True
+        if modified:
+            self.write()
+
+
+    def setOpenGL(self, opengl: \bool) -> None:
+        self.opengl = opengl
+
+
+    def isOpenGL(self) -> \bool:
+        return self.opengl
+
+
+    def setImageColor(self, imageColor: \OpenGLFeature) -> None:
+        self.imageColor = imageColor
+
+
+    def getImageColor(self) -> \OpenGLFeature:
+        return self.imageColor
+
+
+    def setColor(self, color: \OpenGLFeature) -> None:
+        self.color = color
+
+
+    def getColor(self) -> \OpenGLFeature:
+        return self.color
+
+
+    def setVersionSelector(self, versionSelector: \OpenGLFeature) -> None:
+        self.versionSelector = versionSelector
+
+
+    def getVersionSelector(self) -> \OpenGLFeature:
+        return self.versionSelector
+
+
+    def setType(self, type_: \OpenGLFeature) -> None:
+        self.type_ = type_
+
+
+    def getType(self) -> \OpenGLFeature:
+        return self.type_
+
+
+    def toString(self) -> \str:
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        from org.allbinary.logic.string.StringUtil import \StringUtil
+        stringBuffer: \StringMaker = \StringMaker()
+        stringUtil: \StringUtil = \StringUtil.getInstance()
+        stringBuffer.append(" isOpenGL: ")
+        stringBuffer.appendboolean(java_predicate(self, "isOpenGL"))
+        stringBuffer.append(" VersionSelector: ")
+        stringBuffer.append(stringUtil.toString(self.getVersionSelector()))
+        stringBuffer.append(" Type: ")
+        stringBuffer.append(stringUtil.toString(self.getType()))
+        stringBuffer.append(" Image Color: ")
+        stringBuffer.append(stringUtil.toString(self.getImageColor()))
+        stringBuffer.append(" Color: ")
+        stringBuffer.append(stringUtil.toString(self.getColor()))
+        return \str(stringBuffer)
+
+    def __str__(self) -> \str:
+        return self.toString()
+# from java.io.Closeable import Closeable
+# from java.io.DataInputStream import DataInputStream
+# from java.io.InputStream import InputStream
+# from java.io.OutputStream import OutputStream
+# from org.allbinary.TsUtil import TsUtil
+# from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
+# from org.allbinary.logic.io.FileStreamFactory import FileStreamFactory
+# from org.allbinary.logic.io.StreamUtil import StreamUtil
+# from org.allbinary.logic.io.file.FileFactory import FileFactory
+# from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
+# from org.allbinary.game.configuration.event.ChangedGameFeatureListener import ChangedGameFeatureListener
+# from org.allbinary.game.configuration.feature.Feature import Feature
+# from org.allbinary.game.configuration.feature.Features import Features
+# from org.allbinary.game.configuration.feature.MainFeatureFactory import MainFeatureFactory
+# from org.allbinary.logic.NullUtil import NullUtil
+# from org.allbinary.logic.io.NullCloseable import NullCloseable
+from org.allbinary.graphics.opengles.OpenGLFeatureFactory import \OpenGLFeatureFactory
+
+
+def _OpenGLConfiguration_instance() -> \object:
+    from org.allbinary.logic.NullUtil import \NullUtil
+    return NullUtil.getInstance().NULL_OBJECT
+
+lazy_static(OpenGLConfiguration, "instance", _OpenGLConfiguration_instance)
+

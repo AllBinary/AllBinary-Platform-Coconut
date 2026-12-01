@@ -1,0 +1,82 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2006 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_bases
+from org.allbinary.media.graphics.geography.pathfinding.PathFindingNode import PathFindingNode
+
+
+@java_inherited_overloads
+class PathFindingNodeCost(*java_bases(\PathFindingNode, object)):
+    NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY: list[list[\PathFindingNodeCost]] = [[None] * (0) for _ in range(0)]
+    def _java_defaults(self):
+        vars(self).setdefault("commonSeps", None)
+        vars(self).setdefault("pathFindingNodeCostInfoP", None)
+
+    def _init_fields(self) -> None:
+        from org.allbinary.string.CommonSeps import CommonSeps
+        self.commonSeps: \CommonSeps = \CommonSeps.getInstance()
+        if "pathFindingNodeCostInfoP" not in vars(self): self.pathFindingNodeCostInfoP: \PathFindingNodeCostInfo = None
+
+
+    def __init__(self, parent: object, geographicMapCellPosition: \GeographicMapCellPosition, pathFindingNodeCostInfo: \PathFindingNodeCostInfo) -> None:
+        \__class__._java_defaults(self)
+        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+        super().__init__(parent, geographicMapCellPosition)
+        \__class__._init_fields(self)
+        self.pathFindingNodeCostInfoP = pathFindingNodeCostInfo
+        if self.geographicMapCellPosition is None:
+            raise Exception("No GeographicMapCellPosition")
+        if self.getPathFindingNodeCostInfo() is None:
+            raise Exception("No PathFindingNodeCostInfo")
+
+
+    def getPathFindingNodeCostInfo(self) -> \PathFindingNodeCostInfo:
+        return self.pathFindingNodeCostInfoP
+
+
+    def setPathFindingNodeCostInfo(self, pathFindingNodeCostInfo: \PathFindingNodeCostInfo) -> None:
+        self.pathFindingNodeCostInfoP = pathFindingNodeCostInfo
+
+
+    def compareTo(self, pathFindingNodeCost: \PathFindingNodeCost) -> int:
+        return self.pathFindingNodeCostInfoP.compareTo(pathFindingNodeCost.pathFindingNodeCostInfoP)
+
+
+    def toString(self) -> str:
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        from org.allbinary.string.CommonLabels import CommonLabels
+        stringBuffer: \StringMaker = \StringMaker()
+        stringBuffer.append(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(\type(self)))
+        stringBuffer.append(CommonLabels.getInstance().COLON_SEP)
+        stringBuffer.append(str(self.getPathFindingNodeCostInfo()))
+        stringBuffer.append(" Path: ")
+        stringBuffer.append(str(self.geographicMapCellPosition))
+        pathFindingNode: \PathFindingNode = self.parent
+        while pathFindingNode is not None:
+            stringBuffer.append(str(pathFindingNode.geographicMapCellPosition))
+            stringBuffer.append(self.commonSeps.SPACE)
+            pathFindingNode = pathFindingNode.parent
+        return str(stringBuffer)
+
+    def __str__(self) -> str:
+        return self.toString()
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.string.CommonSeps import CommonSeps
+# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+# from org.allbinary.string.CommonLabels import CommonLabels
+

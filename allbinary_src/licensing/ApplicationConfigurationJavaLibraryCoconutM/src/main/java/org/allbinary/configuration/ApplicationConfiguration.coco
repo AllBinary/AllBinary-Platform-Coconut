@@ -1,0 +1,190 @@
+# Generated Code Do Not Modify
+# package org.allbinary.configuration
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class ApplicationConfiguration:
+    instance: \object = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+        self.fullscreen: \bool = True
+        self.showTitleBar: \bool = False
+        self.progressBarView: \bool = False
+        self.FILE: \str = "ReloadConfiguration.dat"
+
+
+    @staticmethod
+    def getInstance() -> \ApplicationConfiguration:
+        from org.allbinary.logic.NullUtil import NullUtil
+        if ApplicationConfiguration.instance == NullUtil.getInstance().NULL_OBJECT:
+            ApplicationConfiguration.instance = ApplicationConfiguration()
+        return ApplicationConfiguration.instance
+
+
+    def __init__(self) -> None:
+        from org.allbinary.logic.io.file.FileFactory import FileFactory
+        from org.allbinary.string.CommonStrings import CommonStrings
+        \__class__._init_fields(self)
+        try:
+            if FileFactory.getInstance().isFile(self.FILE):
+                self.read()
+            else:
+                self.write()
+        except Exception as e:
+            commonStrings: \CommonStrings = \CommonStrings.getInstance()
+            self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)
+
+
+    # throws Exception
+    def read(self) -> None:
+        from java.io.InputStream import InputStream
+        from org.allbinary.logic.io.AbDataInputStream import AbDataInputStream
+        from org.allbinary.logic.io.FileStreamFactory import FileStreamFactory
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        fileInputStreamFactory: \FileStreamFactory = \FileStreamFactory.getInstance()
+        fileInputStream: \InputStream = fileInputStreamFactory.getFileInputStreamInstance(StringUtil.getInstance().EMPTY_STRING, self.FILE)
+        dataInputStream: \AbDataInputStream = \AbDataInputStream(fileInputStream)
+        fullScreen: \int = dataInputStream.readInt()
+        if fullScreen == 0:
+            self.setFullscreen(False)
+        elif fullScreen == 1:
+            self.setFullscreen(True)
+        else:
+            raise Exception("Invalid FullScreen ActivityConfiguration")
+        progressBarView: \int = dataInputStream.readInt()
+        if progressBarView == 0:
+            self.setProgressBarView(False)
+        elif progressBarView == 1:
+            self.setProgressBarView(True)
+        else:
+            raise Exception("Invalid ProgressBarView ActivityConfiguration")
+        showTitleBar: \int = dataInputStream.readInt()
+        if showTitleBar == 0:
+            self.setShowTitleBar(False)
+        elif showTitleBar == 1:
+            self.setShowTitleBar(True)
+        else:
+            raise Exception("Invalid ShowTitleBar ActivityConfiguration")
+        self.logUtil.putF("Read Configuration: " + \str(self), self, "read")
+
+
+    # throws Exception
+    def write(self) -> None:
+        from java.io.Closeable import Closeable
+        from java.io.OutputStream import OutputStream
+        from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
+        from org.allbinary.logic.io.FileStreamFactory import \FileStreamFactory
+        from org.allbinary.logic.io.NullCloseable import NullCloseable
+        from org.allbinary.logic.io.StreamUtil import StreamUtil
+        from org.allbinary.logic.string.StringUtil import \StringUtil
+        closeable: \Closeable = NullCloseable.NULL_CLOSEABLE
+        try:
+            self.logUtil.putF("Write Configuration: " + \str(self), self, "write")
+            fileInputStreamFactory: \FileStreamFactory = \FileStreamFactory.getInstance()
+            fileOutputStream: \OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, self.FILE)
+            dataOutputStream: \AbDataOutputStream = \AbDataOutputStream(fileOutputStream)
+            closeable = dataOutputStream
+            if java_predicate(self, "isFullscreen"):
+                dataOutputStream.writeInt(1)
+            else:
+                dataOutputStream.writeInt(0)
+            if java_predicate(self, "isProgressBarView"):
+                dataOutputStream.writeInt(1)
+            else:
+                dataOutputStream.writeInt(0)
+            if java_predicate(self, "isShowTitleBar"):
+                dataOutputStream.writeInt(1)
+            else:
+                dataOutputStream.writeInt(0)
+            dataOutputStream.flush()
+        except Exception as e:
+            raise e
+        finally:
+            StreamUtil.getInstance().close(closeable)
+
+
+    # throws Exception
+    def update(self, gameFeature: \Feature) -> None:
+        from org.allbinary.game.configuration.feature.Feature import Feature
+        from org.allbinary.game.configuration.feature.Features import Features
+        from org.allbinary.game.configuration.feature.MainFeatureFactory import MainFeatureFactory
+        if gameFeature == MainFeatureFactory.getInstance().FULL_SCREEN:
+            features: \Features = \Features.getInstance()
+            if features.isFeature(gameFeature):
+                if not (java_predicate(self, "isFullscreen")):
+                    self.setFullscreen(True)
+                    self.write()
+            else:
+                if java_predicate(self, "isFullscreen"):
+                    self.setFullscreen(False)
+                    self.write()
+
+
+    def setFullscreen(self, fullscreen: \bool) -> None:
+        self.fullscreen = fullscreen
+
+
+    def isFullscreen(self) -> \bool:
+        return self.fullscreen
+
+
+    def setShowTitleBar(self, showTitleBar: \bool) -> None:
+        self.showTitleBar = showTitleBar
+
+
+    def isShowTitleBar(self) -> \bool:
+        return self.showTitleBar
+
+
+    def setProgressBarView(self, progressBarView: \bool) -> None:
+        self.progressBarView = progressBarView
+
+
+    def isProgressBarView(self) -> \bool:
+        return self.progressBarView
+
+
+    def toString(self) -> \str:
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        stringBuffer: \StringMaker = \StringMaker()
+        stringBuffer.append("isFullscreen: ")
+        stringBuffer.appendboolean(java_predicate(self, "isFullscreen"))
+        stringBuffer.append(" isProgressBarView: ")
+        stringBuffer.appendboolean(java_predicate(self, "isProgressBarView"))
+        stringBuffer.append(" isShowTitleBar: ")
+        stringBuffer.appendboolean(java_predicate(self, "isShowTitleBar"))
+        return \str(stringBuffer)
+
+    def __str__(self) -> \str:
+        return self.toString()
+# from java.io.Closeable import Closeable
+# from java.io.InputStream import InputStream
+# from java.io.OutputStream import OutputStream
+# from org.allbinary.game.configuration.feature.Feature import Feature
+# from org.allbinary.game.configuration.feature.Features import Features
+# from org.allbinary.game.configuration.feature.MainFeatureFactory import MainFeatureFactory
+# from org.allbinary.logic.NullUtil import NullUtil
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.io.AbDataInputStream import AbDataInputStream
+# from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
+# from org.allbinary.logic.io.FileStreamFactory import FileStreamFactory
+# from org.allbinary.logic.io.NullCloseable import NullCloseable
+# from org.allbinary.logic.io.StreamUtil import StreamUtil
+# from org.allbinary.logic.io.file.FileFactory import FileFactory
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.string.CommonStrings import CommonStrings
+
+
+def _ApplicationConfiguration_instance() -> \object:
+    from org.allbinary.logic.NullUtil import \NullUtil
+    return NullUtil.getInstance().NULL_OBJECT
+
+lazy_static(ApplicationConfiguration, "instance", _ApplicationConfiguration_instance)
+

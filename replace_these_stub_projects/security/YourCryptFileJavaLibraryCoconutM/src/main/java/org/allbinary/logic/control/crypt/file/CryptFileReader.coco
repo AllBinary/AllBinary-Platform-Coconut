@@ -1,0 +1,28 @@
+# Generated Code Do Not Modify
+# package org.allbinary.logic.control.crypt.file
+
+from __future__ import annotations
+
+
+
+class CryptFileReader:
+
+
+    def __init__(self, decryptedExtension: str, encryptedExtension: str) -> None:
+        pass
+
+
+    # throws Exception
+    def get(self, fileAbPath: \AbPath) -> str:
+        from org.allbinary.logic.io.path.AbPath import AbPath
+        return None
+
+
+    # throws Exception
+    def getInputStream(self, fileAbPath: \AbPath) -> \InputStream:
+        from java.io.InputStream import InputStream
+        from org.allbinary.logic.io.path.AbPath import \AbPath
+        return None
+# from java.io.InputStream import InputStream
+# from org.allbinary.logic.io.path.AbPath import AbPath
+

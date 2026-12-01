@@ -1,0 +1,47 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.canvas
+
+from __future__ import annotations
+
+
+
+class IntegerDimension:
+
+    def _init_fields(self) -> None:
+        if "width" not in vars(self): self.width: int = 0
+        if "height" not in vars(self): self.height: int = 0
+
+
+    def __init__(self, width: int, height: int) -> None:
+        \__class__._init_fields(self)
+        self.setWidth(width)
+        self.setHeight(height)
+
+
+    def getWidth(self) -> int:
+        return self.width
+
+
+    def setWidth(self, width: int) -> None:
+        self.width = width
+
+
+    def getHeight(self) -> int:
+        return self.height
+
+
+    def setHeight(self, height: int) -> None:
+        self.height = height
+

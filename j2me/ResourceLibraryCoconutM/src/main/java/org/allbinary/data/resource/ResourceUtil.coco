@@ -1,0 +1,105 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.data.resource
+
+from __future__ import annotations
+
+import threading
+from java.lang.ClassLoader import ClassLoader
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+#J2SE - J2ME
+class ResourceUtil:
+    classLoader: \object = None
+    instance: \ResourceUtil = None
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+
+
+    @staticmethod
+    def getInstance() -> \ResourceUtil:
+        return ResourceUtil.instance
+
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    def setLoadingPaths(self, path: \str, ext: \str) -> None:
+        from org.allbinary.string.CommonStrings import CommonStrings
+        self.logUtil.putF(CommonStrings.getInstance().NOT_IMPLEMENTED, self, "setLoadingPaths")
+
+
+    def setClassLoader(self, classLoader: \ClassLoader) -> None:
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        self.logUtil.putF(\str(StringMaker().append("Resource Loader: ").append(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(\type(classLoader)))), self, "setClassLoader")
+        ResourceUtil.classLoader = classLoader
+
+
+    # throws Exception
+    def getResourceAsStream(self, resource: \str) -> \InputStream:
+        from java.io.InputStream import InputStream
+        from org.allbinary.logic.string.StringMaker import \StringMaker
+        inputStream: \InputStream = self.getResourceAsStreamAtStart(resource, 2)
+        if inputStream is None:
+            inputStream = self.getResourceAsStreamAtStart(resource, 1)
+            if inputStream is None:
+                raise Exception(\str(StringMaker().append("Unable to obtain: ").append(resource)))
+        return inputStream
+
+
+    # throws Exception
+    def getResourceAsStreamAtStart(self, resource: \str, startIndex: \int) -> \InputStream:
+        from java.io.InputStream import \InputStream
+        from org.allbinary.string.CommonSeps import CommonSeps
+        commonSeps: \CommonSeps = \CommonSeps.getInstance()
+        index: \int = resource.find(commonSeps.COLON)
+        resourcePath: \str = resource[index + startIndex:]
+        inputStream: \InputStream = __import__("java.lang.ClassLoader", fromlist=["ClassLoader"]).ClassLoader.classResource(\type(resource), resourcePath, True)
+        if inputStream is not None:
+            return inputStream
+        classLoader: \ClassLoader = ResourceUtil.classLoader
+        inputStream = classLoader.getResourceAsStream(resourcePath)
+        if inputStream is not None:
+            return inputStream
+        inputStream = threading.current_thread().getContextClassLoader().getResourceAsStream(resourcePath)
+        if inputStream is not None:
+            return inputStream
+        return inputStream
+
+
+    def addResource(self, resource: \str, value: \int) -> None:
+        pass
+# from java.io.InputStream import InputStream
+# from org.allbinary.logic.NullUtil import NullUtil
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.string.CommonSeps import CommonSeps
+# from org.allbinary.string.CommonStrings import CommonStrings
+
+
+def _ResourceUtil_classLoader() -> \object:
+    from org.allbinary.logic.NullUtil import NullUtil
+    return NullUtil.getInstance().NULL_OBJECT
+
+lazy_static(ResourceUtil, "classLoader", _ResourceUtil_classLoader)
+
+def _ResourceUtil_instance() -> \object:
+    return ResourceUtil()
+
+lazy_static(ResourceUtil, "instance", _ResourceUtil_instance)
+

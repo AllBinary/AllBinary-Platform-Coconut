@@ -1,0 +1,17 @@
+# Generated Code Do Not Modify
+# package org.eclipse.swt.graphics
+
+from __future__ import annotations
+
+
+
+class Resource:
+
+
+    def dispose(self) -> None:
+        pass
+
+
+    def isDisposed(self) -> bool:
+        return False
+

@@ -1,0 +1,118 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log.config
+
+from __future__ import annotations
+
+
+
+class LogConfig:
+
+    def _init_fields(self) -> None:
+        if "isEnabled_field" not in vars(self): self.isEnabled_field: bool = False
+        if "name" not in vars(self): self.name: \str = None
+        if "description" not in vars(self): self.description: \str = None
+        if "path" not in vars(self): self.path: \str = None
+        if "fileName" not in vars(self): self.fileName: \str = None
+
+    def __init__(self, *args) -> None:
+        if len(args) == 4:
+            \__class__._constructor4(self, *args)
+        elif len(args) == 1:
+            \__class__._constructor1(self, *args)
+
+
+    def _constructor4(self, aName: \str, aDescription: \str, aPath: \str, aFileName: \str) -> None:
+        \__class__._init_fields(self)
+        self.isEnabled_field = False
+        self.name = aName
+        self.description = aDescription
+        self.path = aPath
+        self.fileName = aFileName
+
+
+    def _constructor1(self, node: \Node) -> None:
+        from org.allbinary.logic.communication.log.config.LogConfigData import LogConfigData
+        from org.allbinary.business.entry.EntryData import EntryData
+        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
+        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
+        from org.allbinary.logic.java.bool.BooleanUtil import BooleanUtil
+        from org.w3c.dom.Node import Node
+        \__class__._init_fields(self)
+        enabledValueNode: \Node = DomSearchHelper.getNode(EntryData.getInstance().ENABLE, node.getChildNodes())
+        isEnabledString: \str = DomNodeHelper.getTextNodeValue(enabledValueNode)
+        self.isEnabled_field = BooleanUtil.getInstance().getFromString(isEnabledString)
+        logConfigData: \LogConfigData = \LogConfigData.getInstance()
+        nameValueNode: \Node = DomSearchHelper.getNode(logConfigData.NAME, node.getChildNodes())
+        self.name = DomNodeHelper.getTextNodeValue(nameValueNode)
+        descriptionValueNode: \Node = DomSearchHelper.getNode(logConfigData.DESCRIPTION, node.getChildNodes())
+        self.description = DomNodeHelper.getTextNodeValue(descriptionValueNode)
+        fileValueNode: \Node = DomSearchHelper.getNode(logConfigData.FILE, node.getChildNodes())
+        self.fileName = DomNodeHelper.getTextNodeValue(fileValueNode)
+
+
+    def getName(self) -> \str:
+        return self.name
+
+
+    def isEnabled(self) -> bool:
+        return self.isEnabled_field
+
+
+    def enable(self) -> None:
+        self.isEnabled_field = True
+
+
+    def disable(self) -> None:
+        self.isEnabled_field = False
+
+
+    def getDescription(self) -> \str:
+        return self.description
+
+
+    def getFileName(self) -> \str:
+        return self.fileName
+
+
+    def setName(self, value: \str) -> None:
+        self.name = value
+
+
+    def setDescription(self, value: \str) -> None:
+        self.description = value
+
+
+    def setPath(self, value: \str) -> None:
+        self.path = value
+
+
+    def setFileName(self, value: \str) -> None:
+        self.fileName = value
+
+
+    # throws Exception
+    def getTypeVector(self) -> \BasicArrayList:
+        from org.allbinary.util.BasicArrayList import BasicArrayList
+        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        logKeyVector: \BasicArrayList = BasicArrayListD()
+        return logKeyVector
+# from org.allbinary.business.entry.EntryData import EntryData
+# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
+# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
+# from org.allbinary.logic.java.bool.BooleanUtil import BooleanUtil
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+# from org.w3c.dom.Node import Node
+

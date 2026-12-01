@@ -1,0 +1,36 @@
+# Generated Code Do Not Modify
+# package org.allbinary.business.context.configuration
+
+from __future__ import annotations
+
+
+
+class ContextConfigurationPathUtil:
+
+
+    # throws Exception
+    @staticmethod
+    def getAbFile(contextName: str) -> \AbFile:
+        from org.allbinary.logic.io.file.AbFile import AbFile
+        return None
+
+
+    # throws Exception
+    @staticmethod
+    def getAbPath(contextName: str) -> \AbPath:
+        from org.allbinary.logic.io.path.AbPath import AbPath
+        return None
+
+
+    # throws Exception
+    @staticmethod
+    def getPath() -> str:
+        return None
+
+
+    @staticmethod
+    def getFileName(contextName: str) -> str:
+        return None
+# from org.allbinary.logic.io.file.AbFile import AbFile
+# from org.allbinary.logic.io.path.AbPath import AbPath
+

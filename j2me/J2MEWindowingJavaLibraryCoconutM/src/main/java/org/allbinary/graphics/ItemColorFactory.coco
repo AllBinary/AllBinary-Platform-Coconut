@@ -1,0 +1,42 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics
+
+from __future__ import annotations
+
+from java.lang.JavaRuntimeStatic import lazy_static
+
+
+class ItemColorFactory:
+    instance: \ItemColorFactory = None
+
+    def _init_fields(self) -> None:
+        self.INVERT_PAINT: \int = 0xFF000000
+        self.PAINT: \int = 0xFFe07718
+        self.TEXT_FIELD_NO_FOCUS: \int = 0x7F7F7F
+
+    def __init__(self) -> None:
+        \__class__._init_fields(self)
+
+
+    @staticmethod
+    def getInstance() -> \ItemColorFactory:
+        return ItemColorFactory.instance
+
+
+def _ItemColorFactory_instance() -> object:
+    return ItemColorFactory()
+
+lazy_static(ItemColorFactory, "instance", _ItemColorFactory_instance)
+

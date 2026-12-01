@@ -1,0 +1,142 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.motion
+
+from __future__ import annotations
+
+import time
+import threading
+from org.allbinary.media.image.comparison.motion.MotionRectanglesResultsListener import MotionRectanglesResultsListener
+
+
+class TestInputForMotionRectanglesResultsWorker(MotionRectanglesResultsListener):
+    _lock = threading.RLock()
+
+    def _init_fields(self) -> None:
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from org.allbinary.string.CommonStrings import CommonStrings
+        self.logUtil: \LogUtil = \LogUtil.getInstance()
+        self.commonStrings: \CommonStrings = \CommonStrings.getInstance()
+        if "index" not in vars(self): self.index: \int = 0
+        if "running" not in vars(self): self.running: bool = False
+        if "motionRectanglesVector" not in vars(self): self.motionRectanglesVector: \BasicArrayList = None
+
+
+    def __init__(self) -> None:
+        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        \__class__._init_fields(self)
+        self.motionRectanglesVector = BasicArrayListD()
+
+
+    def getMotionRectanglesVector(self) -> \BasicArrayList:
+        from org.allbinary.util.BasicArrayList import BasicArrayList
+        return self.motionRectanglesVector
+
+
+    def onMotionRectanglesImageComparisonResultsEvent(self, motionRectanglesImageComparisonResultsEvent: \MotionRectanglesResultsEvent) -> None:
+        self.getMotionRectanglesVector().add(motionRectanglesImageComparisonResultsEvent.getMotionRectangles())
+        self.run()
+
+
+    def onEvent(self, allBinaryEventObject: \AllBinaryEventObject) -> None:
+        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+        self.onMotionRectanglesImageComparisonResultsEvent(allBinaryEventObject)
+
+
+    def isRunning(self) -> bool:
+        with self._lock:
+            return \__class__.__dict__["_isRunning_unlocked"].__get__(self, \__class__)()
+
+    def _isRunning_unlocked(self) -> bool:
+        return self.running
+
+
+    def setRunning(self, running: bool) -> None:
+        with self._lock:
+            return \__class__.__dict__["_setRunning_unlocked"].__get__(self, \__class__)(running)
+
+    def _setRunning_unlocked(self, running: bool) -> None:
+        self.running = running
+
+
+    def run(self) -> None:
+        from org.allbinary.util.BasicArrayList import \BasicArrayList
+        from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
+        from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
+        from org.allbinary.input.automation.robot.TempInputRobotNames import TempInputRobotNames
+        from org.allbinary.string.CommonLabels import CommonLabels
+        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+        from org.allbinary.util.ABHashtable import ABHashtable
+        try:
+            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.RUN)
+            self.setRunning(True)
+            timeHelper: \TimeDelayHelper = \TimeDelayHelper(1000)
+            timeHelper.setStartTimeTNT()
+            motionRectangles: \MotionRectangles = self.getMotionRectanglesVector().get(0)
+            motionRectangleVector: \BasicArrayList = motionRectangles.getVector()
+            if motionRectangleVector.size() > 0:
+                rectangle: \Rectangle = motionRectangleVector.get(0)
+                robotHashtable: \ABHashtable[object, object] = InputRobotFactory.getInstance().get()
+                inputTypeNameArray: list[object] = robotHashtable.keySet().toArray()
+                size: \int = len(inputTypeNameArray)
+                for index in range(0, size):
+                    inputTypeNameString: \str = inputTypeNameArray[index]
+                    inputRobotInterface: \InputRobotInterface = robotHashtable.get(inputTypeNameString)
+                    inputRobotInterface.mouseMoveToTarget(rectangle)
+                    if inputRobotInterface.getName().compareTo(TempInputRobotNames.DX_NAME) == 0:
+                        inputRobotInterface.mousePress(InputEvent.BUTTON1_MASK)
+                        time.sleep((300) / 1000)
+                        inputRobotInterface.mouseRelease(InputEvent.BUTTON1_MASK)
+                        inputRobotInterface.mousePress(InputEvent.BUTTON2_MASK)
+                        time.sleep((300) / 1000)
+                        inputRobotInterface.mouseRelease(InputEvent.BUTTON2_MASK)
+                        inputRobotInterface.mousePress(InputEvent.BUTTON3_MASK)
+                        time.sleep((300) / 1000)
+                        inputRobotInterface.mouseRelease(InputEvent.BUTTON3_MASK)
+                        inputRobotInterface.keyPress(49)
+                        time.sleep((300) / 1000)
+                        inputRobotInterface.keyRelease(49)
+                        inputRobotInterface.keyPress(50)
+                        time.sleep((300) / 1000)
+                        inputRobotInterface.keyRelease(50)
+                        inputRobotInterface.keyPress(51)
+                        time.sleep((300) / 1000)
+                        inputRobotInterface.keyRelease(51)
+                        inputRobotInterface.keyPress(52)
+                        time.sleep((300) / 1000)
+                        inputRobotInterface.keyRelease(52)
+                        inputRobotInterface.keyPress(112)
+                        time.sleep((300) / 1000)
+                        inputRobotInterface.keyRelease(112)
+            self.index += 1
+            self.getMotionRectanglesVector().remove(motionRectangles)
+            self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
+            self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
+        except Exception as e:
+            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
+# from java.awt.Rectangle import Rectangle
+# from java.awt.event.InputEvent import InputEvent
+# from java.awt.event.KeyEvent import KeyEvent
+# from org.allbinary.util.BasicArrayList import BasicArrayList
+# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+# from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
+# from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
+# from org.allbinary.input.automation.robot.TempInputRobotNames import TempInputRobotNames
+# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+# from org.allbinary.string.CommonLabels import CommonLabels
+# from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+# from org.allbinary.util.ABHashtable import ABHashtable
+
