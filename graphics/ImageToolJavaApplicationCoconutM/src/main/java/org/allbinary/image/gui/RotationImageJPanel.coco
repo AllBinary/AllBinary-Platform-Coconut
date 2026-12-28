@@ -127,7 +127,7 @@ class RotationImageJPanel(*java_bases(JPanel, ImageProcessedVisitor)):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "generateJButtonActionPerformed") else _java_listener_owner).generateJButtonActionPerformed(evt)
+                (self if hasattr(self, "generateJButtonActionPerformed") else \_java_listener_owner).generateJButtonActionPerformed(evt)
         self.generateJButton.addActionListener(_JavaListenerN67679()
             )
         self.totalAngleJComboBox.setModel(DefaultComboBoxModel([self.commonStrings.UP, self.commonStrings.DOWN, "-90", "90"]))
@@ -137,7 +137,7 @@ class RotationImageJPanel(*java_bases(JPanel, ImageProcessedVisitor)):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "totalAngleJComboBoxActionPerformed") else _java_listener_owner).totalAngleJComboBoxActionPerformed(evt)
+                (self if hasattr(self, "totalAngleJComboBoxActionPerformed") else \_java_listener_owner).totalAngleJComboBoxActionPerformed(evt)
         self.totalAngleJComboBox.addActionListener(_JavaListenerN67900()
             )
         self.jLabel3.setText("Total Angle:")

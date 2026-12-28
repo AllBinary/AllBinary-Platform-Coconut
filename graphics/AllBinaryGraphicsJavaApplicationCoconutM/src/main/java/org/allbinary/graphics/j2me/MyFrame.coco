@@ -227,7 +227,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def windowClosing(self, evt: \WindowEvent) -> None:
-                (self if hasattr(self, "exitForm") else _java_listener_owner).exitForm(evt)
+                (self if hasattr(self, "exitForm") else \_java_listener_owner).exitForm(evt)
         self.addWindowListener(_JavaListenerN69289()
             )
         self.jButton2.setText("New")
@@ -237,7 +237,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "jButton2ActionPerformed") else _java_listener_owner).jButton2ActionPerformed(evt)
+                (self if hasattr(self, "jButton2ActionPerformed") else \_java_listener_owner).jButton2ActionPerformed(evt)
         self.jButton2.addActionListener(_JavaListenerN69428()
             )
         self.jToolBar1.add(self.jButton2)
@@ -248,7 +248,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "saveJButtonActionPerformed") else _java_listener_owner).saveJButtonActionPerformed(evt)
+                (self if hasattr(self, "saveJButtonActionPerformed") else \_java_listener_owner).saveJButtonActionPerformed(evt)
         self.saveJButton.addActionListener(_JavaListenerN69604()
             )
         self.jToolBar1.add(self.saveJButton)
@@ -259,7 +259,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "jButton1ActionPerformed") else _java_listener_owner).jButton1ActionPerformed(evt)
+                (self if hasattr(self, "jButton1ActionPerformed") else \_java_listener_owner).jButton1ActionPerformed(evt)
         self.jButton1.addActionListener(_JavaListenerN69780()
             )
         self.jToolBar1.add(self.jButton1)
@@ -270,7 +270,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "openJButtonActionPerformed") else _java_listener_owner).openJButtonActionPerformed(evt)
+                (self if hasattr(self, "openJButtonActionPerformed") else \_java_listener_owner).openJButtonActionPerformed(evt)
         self.openJButton.addActionListener(_JavaListenerN69956()
             )
         self.jToolBar1.add(self.openJButton)
@@ -291,7 +291,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "playJButtonMousePressed") else _java_listener_owner).playJButtonMousePressed(evt)
+                (self if hasattr(self, "playJButtonMousePressed") else \_java_listener_owner).playJButtonMousePressed(evt)
         self.playJButton.addMouseListener(_JavaListenerN70467()
             )
         self.jToolBar1.add(self.playJButton)
@@ -302,7 +302,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "stopJjButtonMousePressed") else _java_listener_owner).stopJjButtonMousePressed(evt)
+                (self if hasattr(self, "stopJjButtonMousePressed") else \_java_listener_owner).stopJjButtonMousePressed(evt)
         self.stopJjButton.addMouseListener(_JavaListenerN70643()
             )
         self.jToolBar1.add(self.stopJjButton)
@@ -316,7 +316,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def stateChanged(self, evt: \ChangeEvent) -> None:
-                (self if hasattr(self, "jTabbedPaneStateChanged") else _java_listener_owner).jTabbedPaneStateChanged(evt)
+                (self if hasattr(self, "jTabbedPaneStateChanged") else \_java_listener_owner).jTabbedPaneStateChanged(evt)
         self.jTabbedPane.addChangeListener(_JavaListenerN70986()
             )
         self.mainJPanel.add(self.jTabbedPane)
@@ -333,7 +333,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "fileJMenuActionPerformed") else _java_listener_owner).fileJMenuActionPerformed(evt)
+                (self if hasattr(self, "fileJMenuActionPerformed") else \_java_listener_owner).fileJMenuActionPerformed(evt)
         self.fileJMenu.addActionListener(_JavaListenerN71425()
             )
         self.newJMenuItem.setText("New")
@@ -343,7 +343,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "newJMenuItemActionPerformed") else _java_listener_owner).newJMenuItemActionPerformed(evt)
+                (self if hasattr(self, "newJMenuItemActionPerformed") else \_java_listener_owner).newJMenuItemActionPerformed(evt)
         self.newJMenuItem.addActionListener(_JavaListenerN71564()
             )
         self.fileJMenu.add(self.newJMenuItem)
@@ -354,7 +354,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "openJMenuItemActionPerformed") else _java_listener_owner).openJMenuItemActionPerformed(evt)
+                (self if hasattr(self, "openJMenuItemActionPerformed") else \_java_listener_owner).openJMenuItemActionPerformed(evt)
         self.openJMenuItem.addActionListener(_JavaListenerN71740()
             )
         self.fileJMenu.add(self.openJMenuItem)
@@ -365,7 +365,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "saveJMenuItemMousePressed") else _java_listener_owner).saveJMenuItemMousePressed(evt)
+                (self if hasattr(self, "saveJMenuItemMousePressed") else \_java_listener_owner).saveJMenuItemMousePressed(evt)
         self.saveJMenuItem.addMouseListener(_JavaListenerN71916()
             )
         self.fileJMenu.add(self.saveJMenuItem)
@@ -378,7 +378,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "exportJMenuItem1ActionPerformed") else _java_listener_owner).exportJMenuItem1ActionPerformed(evt)
+                (self if hasattr(self, "exportJMenuItem1ActionPerformed") else \_java_listener_owner).exportJMenuItem1ActionPerformed(evt)
         self.exportJMenuItem1.addActionListener(_JavaListenerN72159()
             )
         self.fileJMenu.add(self.exportJMenuItem1)
@@ -389,7 +389,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "exitJMenuItemActionPerformed") else _java_listener_owner).exitJMenuItemActionPerformed(evt)
+                (self if hasattr(self, "exitJMenuItemActionPerformed") else \_java_listener_owner).exitJMenuItemActionPerformed(evt)
         self.exitJMenuItem.addActionListener(_JavaListenerN72335()
             )
         self.fileJMenu.add(self.exitJMenuItem)
@@ -402,7 +402,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "zoomInJMenuItemMousePressed") else _java_listener_owner).zoomInJMenuItemMousePressed(evt)
+                (self if hasattr(self, "zoomInJMenuItemMousePressed") else \_java_listener_owner).zoomInJMenuItemMousePressed(evt)
         self.zoomInJMenuItem.addMouseListener(_JavaListenerN72578()
             )
         self.viewJMenu.add(self.zoomInJMenuItem)
@@ -413,7 +413,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "zoomOutJMenuItemMousePressed") else _java_listener_owner).zoomOutJMenuItemMousePressed(evt)
+                (self if hasattr(self, "zoomOutJMenuItemMousePressed") else \_java_listener_owner).zoomOutJMenuItemMousePressed(evt)
         self.zoomOutJMenuItem.addMouseListener(_JavaListenerN72754()
             )
         self.viewJMenu.add(self.zoomOutJMenuItem)
@@ -426,7 +426,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "explodeAllJMenuItemMousePressed") else _java_listener_owner).explodeAllJMenuItemMousePressed(evt)
+                (self if hasattr(self, "explodeAllJMenuItemMousePressed") else \_java_listener_owner).explodeAllJMenuItemMousePressed(evt)
         self.explodeAllJMenuItem.addMouseListener(_JavaListenerN72997()
             )
         self.objectJMenu.add(self.explodeAllJMenuItem)
@@ -438,7 +438,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "frameJMenuActionPerformed") else _java_listener_owner).frameJMenuActionPerformed(evt)
+                (self if hasattr(self, "frameJMenuActionPerformed") else \_java_listener_owner).frameJMenuActionPerformed(evt)
         self.frameJMenu.addActionListener(_JavaListenerN73210()
             )
         self.previousFrameJMenuItem.setText("Previous")
@@ -462,7 +462,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "centerJMenuItemActionPerformed") else _java_listener_owner).centerJMenuItemActionPerformed(evt)
+                (self if hasattr(self, "centerJMenuItemActionPerformed") else \_java_listener_owner).centerJMenuItemActionPerformed(evt)
         self.centerJMenuItem.addActionListener(_JavaListenerN73838()
             )
         self.generateJMenu.add(self.centerJMenuItem)
@@ -475,7 +475,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "autoExplodeJMenuItemMousePressed") else _java_listener_owner).autoExplodeJMenuItemMousePressed(evt)
+                (self if hasattr(self, "autoExplodeJMenuItemMousePressed") else \_java_listener_owner).autoExplodeJMenuItemMousePressed(evt)
         self.autoExplodeJMenuItem.addMouseListener(_JavaListenerN74081()
             )
         self.generateJMenu.add(self.autoExplodeJMenuItem)
@@ -488,7 +488,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "jMenuItem1ActionPerformed") else _java_listener_owner).jMenuItem1ActionPerformed(evt)
+                (self if hasattr(self, "jMenuItem1ActionPerformed") else \_java_listener_owner).jMenuItem1ActionPerformed(evt)
         self.jMenuItem1.addActionListener(_JavaListenerN74324()
             )
         self.generateJMenu.add(self.jMenuItem1)
@@ -499,7 +499,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "autoRotateGenerationJMenuItemMousePressed") else _java_listener_owner).autoRotateGenerationJMenuItemMousePressed(evt)
+                (self if hasattr(self, "autoRotateGenerationJMenuItemMousePressed") else \_java_listener_owner).autoRotateGenerationJMenuItemMousePressed(evt)
         self.autoRotateGenerationJMenuItem.addMouseListener(_JavaListenerN74500()
             )
         self.generateJMenu.add(self.autoRotateGenerationJMenuItem)

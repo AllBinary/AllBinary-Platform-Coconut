@@ -70,7 +70,7 @@ class FileJDialog(JDialog):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "jFileChooser1ActionPerformed") else _java_listener_owner).jFileChooser1ActionPerformed(evt)
+                (self if hasattr(self, "jFileChooser1ActionPerformed") else \_java_listener_owner).jFileChooser1ActionPerformed(evt)
         self.jFileChooser1.addActionListener(_JavaListenerN66319()
             )
         \layout: \GroupLayout = \GroupLayout(self.getContentPane())

@@ -88,7 +88,7 @@ class GenericProfileActionsJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "okNewProfileActionJButtonActionPerformed") else _java_listener_owner).okNewProfileActionJButtonActionPerformed(evt)
+                (self if hasattr(self, "okNewProfileActionJButtonActionPerformed") else \_java_listener_owner).okNewProfileActionJButtonActionPerformed(evt)
         self.okNewProfileActionJButton.addActionListener(_JavaListenerN66752()
             )
         newProfileActionJDialogLayout: \GroupLayout = GroupLayout(self.newProfileActionJDialog.getContentPane())
@@ -102,7 +102,7 @@ class GenericProfileActionsJPanel(JPanel):
 
 
             def valueChanged(self, evt: \ListSelectionEvent) -> None:
-                (self if hasattr(self, "genericProfileActionsJListValueChanged") else _java_listener_owner).genericProfileActionsJListValueChanged(evt)
+                (self if hasattr(self, "genericProfileActionsJListValueChanged") else \_java_listener_owner).genericProfileActionsJListValueChanged(evt)
         self.genericProfileActionsJList.addListSelectionListener(_JavaListenerN67750()
             )
         self.genericProfileActionsJScrollPane.setViewportView(self.genericProfileActionsJList)
@@ -113,7 +113,7 @@ class GenericProfileActionsJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "newActionJButtonActionPerformed") else _java_listener_owner).newActionJButtonActionPerformed(evt)
+                (self if hasattr(self, "newActionJButtonActionPerformed") else \_java_listener_owner).newActionJButtonActionPerformed(evt)
         self.newActionJButton.addActionListener(_JavaListenerN67926()
             )
         self.deleteActionJButton.setText("Delete")
@@ -123,7 +123,7 @@ class GenericProfileActionsJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "deleteActionJButtonActionPerformed") else _java_listener_owner).deleteActionJButtonActionPerformed(evt)
+                (self if hasattr(self, "deleteActionJButtonActionPerformed") else \_java_listener_owner).deleteActionJButtonActionPerformed(evt)
         self.deleteActionJButton.addActionListener(_JavaListenerN68065()
             )
         self.saveJButton.setText("Save")
@@ -133,7 +133,7 @@ class GenericProfileActionsJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "saveJButtonActionPerformed") else _java_listener_owner).saveJButtonActionPerformed(evt)
+                (self if hasattr(self, "saveJButtonActionPerformed") else \_java_listener_owner).saveJButtonActionPerformed(evt)
         self.saveJButton.addActionListener(_JavaListenerN68204()
             )
         self.blankGenericProfileActionJPanel.setMinimumSize(Dimension(500, 300))

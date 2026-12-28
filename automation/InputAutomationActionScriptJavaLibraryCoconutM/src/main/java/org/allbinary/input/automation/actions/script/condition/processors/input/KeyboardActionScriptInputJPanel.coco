@@ -198,7 +198,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "keyNameJComboBoxActionPerformed") else _java_listener_owner).keyNameJComboBoxActionPerformed(evt)
+                (self if hasattr(self, "keyNameJComboBoxActionPerformed") else \_java_listener_owner).keyNameJComboBoxActionPerformed(evt)
         self.keyNameJComboBox.addActionListener(_JavaListenerN69196()
             )
         self.timeJTextField.setText(CommonPhoneStrings.getInstance().ZERO)
@@ -217,7 +217,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "pressJRadioButtonActionPerformed") else _java_listener_owner).pressJRadioButtonActionPerformed(evt)
+                (self if hasattr(self, "pressJRadioButtonActionPerformed") else \_java_listener_owner).pressJRadioButtonActionPerformed(evt)
         self.pressJRadioButton.addActionListener(_JavaListenerN69723()
             )
         self.releaseJRadioButton.setText("Release")
@@ -229,7 +229,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "releaseJRadioButtonActionPerformed") else _java_listener_owner).releaseJRadioButtonActionPerformed(evt)
+                (self if hasattr(self, "releaseJRadioButtonActionPerformed") else \_java_listener_owner).releaseJRadioButtonActionPerformed(evt)
         self.releaseJRadioButton.addActionListener(_JavaListenerN69980()
             )
         self.normalJRadioButton.setSelected(True)
@@ -242,7 +242,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "normalJRadioButtonActionPerformed") else _java_listener_owner).normalJRadioButtonActionPerformed(evt)
+                (self if hasattr(self, "normalJRadioButtonActionPerformed") else \_java_listener_owner).normalJRadioButtonActionPerformed(evt)
         self.normalJRadioButton.addActionListener(_JavaListenerN70267()
             )
         self.simultaneousJRadioButton.setSelected(True)
@@ -255,7 +255,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "simultaneousJRadioButtonActionPerformed") else _java_listener_owner).simultaneousJRadioButtonActionPerformed(evt)
+                (self if hasattr(self, "simultaneousJRadioButtonActionPerformed") else \_java_listener_owner).simultaneousJRadioButtonActionPerformed(evt)
         self.simultaneousJRadioButton.addActionListener(_JavaListenerN70554()
             )
         self.sequenceJRadioButton.setText("Sequence")
@@ -267,7 +267,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "sequenceJRadioButtonActionPerformed") else _java_listener_owner).sequenceJRadioButtonActionPerformed(evt)
+                (self if hasattr(self, "sequenceJRadioButtonActionPerformed") else \_java_listener_owner).sequenceJRadioButtonActionPerformed(evt)
         self.sequenceJRadioButton.addActionListener(_JavaListenerN70811()
             )
         self.okJButton.setText("OK")
@@ -278,7 +278,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "okJButtonActionPerformed") else _java_listener_owner).okJButtonActionPerformed(evt)
+                (self if hasattr(self, "okJButtonActionPerformed") else \_java_listener_owner).okJButtonActionPerformed(evt)
         self.okJButton.addActionListener(_JavaListenerN70992()
             )
         self.jPanel1.add(self.okJButton)
@@ -288,7 +288,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "keyIntegerJComboBoxActionPerformed") else _java_listener_owner).keyIntegerJComboBoxActionPerformed(evt)
+                (self if hasattr(self, "keyIntegerJComboBoxActionPerformed") else \_java_listener_owner).keyIntegerJComboBoxActionPerformed(evt)
         self.keyIntegerJComboBox.addActionListener(_JavaListenerN71138()
             )
         keyActionJDialogLayout: \GroupLayout = GroupLayout(self.keyActionJDialog.getContentPane())
@@ -303,7 +303,7 @@ class KeyboardActionScriptInputJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "keyActionJButtonActionPerformed") else _java_listener_owner).keyActionJButtonActionPerformed(evt)
+                (self if hasattr(self, "keyActionJButtonActionPerformed") else \_java_listener_owner).keyActionJButtonActionPerformed(evt)
         self.keyActionJButton.addActionListener(_JavaListenerN74410()
             )
         self.jLabel1.setText("Key:")

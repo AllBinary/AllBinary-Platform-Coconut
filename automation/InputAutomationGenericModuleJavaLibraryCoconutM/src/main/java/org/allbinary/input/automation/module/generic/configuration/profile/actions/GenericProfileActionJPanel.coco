@@ -110,7 +110,7 @@ class GenericProfileActionJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "newColorAtJButtonActionPerformed") else _java_listener_owner).newColorAtJButtonActionPerformed(evt)
+                (self if hasattr(self, "newColorAtJButtonActionPerformed") else \_java_listener_owner).newColorAtJButtonActionPerformed(evt)
         self.newColorAtJButton.addActionListener(_JavaListenerN67962()
             )
         self.newTimeIntervalJButton.setText("Time Interval")
@@ -120,7 +120,7 @@ class GenericProfileActionJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "newTimeIntervalJButtonActionPerformed") else _java_listener_owner).newTimeIntervalJButtonActionPerformed(evt)
+                (self if hasattr(self, "newTimeIntervalJButtonActionPerformed") else \_java_listener_owner).newTimeIntervalJButtonActionPerformed(evt)
         self.newTimeIntervalJButton.addActionListener(_JavaListenerN68101()
             )
         self.newAlwaysJButton.setText("Always On/Off")
@@ -130,7 +130,7 @@ class GenericProfileActionJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "newAlwaysJButtonActionPerformed") else _java_listener_owner).newAlwaysJButtonActionPerformed(evt)
+                (self if hasattr(self, "newAlwaysJButtonActionPerformed") else \_java_listener_owner).newAlwaysJButtonActionPerformed(evt)
         self.newAlwaysJButton.addActionListener(_JavaListenerN68240()
             )
         layout: \GroupLayout = GroupLayout(self)

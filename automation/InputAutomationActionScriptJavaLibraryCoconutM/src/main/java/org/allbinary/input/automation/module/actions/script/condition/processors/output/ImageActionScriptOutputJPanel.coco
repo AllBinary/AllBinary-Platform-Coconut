@@ -139,7 +139,7 @@ class ImageActionScriptOutputJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "okJButtonActionPerformed") else _java_listener_owner).okJButtonActionPerformed(evt)
+                (self if hasattr(self, "okJButtonActionPerformed") else \_java_listener_owner).okJButtonActionPerformed(evt)
         self.okJButton.addActionListener(_JavaListenerN68305()
             )
         self.saveJCheckBox.setText("Save To File")
@@ -154,7 +154,7 @@ class ImageActionScriptOutputJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "displayJCheckBoxActionPerformed") else _java_listener_owner).displayJCheckBoxActionPerformed(evt)
+                (self if hasattr(self, "displayJCheckBoxActionPerformed") else \_java_listener_owner).displayJCheckBoxActionPerformed(evt)
         self.displayJCheckBox.addActionListener(_JavaListenerN68710()
             )
         _java_listener_owner = self
@@ -186,7 +186,7 @@ class ImageActionScriptOutputJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "capturedImageActionJButtonActionPerformed") else _java_listener_owner).capturedImageActionJButtonActionPerformed(evt)
+                (self if hasattr(self, "capturedImageActionJButtonActionPerformed") else \_java_listener_owner).capturedImageActionJButtonActionPerformed(evt)
         self.capturedImageActionJButton.addActionListener(_JavaListenerN70175()
             )
         self.jLabel1.setText("Capture Image:")

@@ -75,7 +75,7 @@ class WorkAreaJTreeJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "workAreaJTreeMousePressed") else _java_listener_owner).workAreaJTreeMousePressed(evt)
+                (self if hasattr(self, "workAreaJTreeMousePressed") else \_java_listener_owner).workAreaJTreeMousePressed(evt)
         self.workAreaJTree.addMouseListener(_JavaListenerN66826()
             )
         self.workAreaPropertiesJPanel.removeAll()
@@ -246,11 +246,11 @@ class WorkAreaJTreeJPanel(JPanel):
 
 
             def popupMenuWillBecomeInvisible(self, evt: \PopupMenuEvent) -> None:
-                (self if hasattr(self, "itemJPopupMenuPopupMenuWillBecomeInvisible") else _java_listener_owner).itemJPopupMenuPopupMenuWillBecomeInvisible(evt)
+                (self if hasattr(self, "itemJPopupMenuPopupMenuWillBecomeInvisible") else \_java_listener_owner).itemJPopupMenuPopupMenuWillBecomeInvisible(evt)
 
 
             def popupMenuWillBecomeVisible(self, evt: \PopupMenuEvent) -> None:
-                (self if hasattr(self, "itemJPopupMenuPopupMenuWillBecomeVisible") else _java_listener_owner).itemJPopupMenuPopupMenuWillBecomeVisible(evt)
+                (self if hasattr(self, "itemJPopupMenuPopupMenuWillBecomeVisible") else \_java_listener_owner).itemJPopupMenuPopupMenuWillBecomeVisible(evt)
         self.itemJPopupMenu.addPopupMenuListener(_JavaListenerN69996()
             )
         self.deleteJMenuItem.setText("Delete")
@@ -260,7 +260,7 @@ class WorkAreaJTreeJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "deleteJMenuItemMousePressed") else _java_listener_owner).deleteJMenuItemMousePressed(evt)
+                (self if hasattr(self, "deleteJMenuItemMousePressed") else \_java_listener_owner).deleteJMenuItemMousePressed(evt)
         self.deleteJMenuItem.addMouseListener(_JavaListenerN70244()
             )
         self.itemJPopupMenu.add(self.deleteJMenuItem)
@@ -271,7 +271,7 @@ class WorkAreaJTreeJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "copyJMenuItemMousePressed") else _java_listener_owner).copyJMenuItemMousePressed(evt)
+                (self if hasattr(self, "copyJMenuItemMousePressed") else \_java_listener_owner).copyJMenuItemMousePressed(evt)
         self.copyJMenuItem.addMouseListener(_JavaListenerN70420()
             )
         self.itemJPopupMenu.add(self.copyJMenuItem)
@@ -282,7 +282,7 @@ class WorkAreaJTreeJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "rotateJMenuItemMousePressed") else _java_listener_owner).rotateJMenuItemMousePressed(evt)
+                (self if hasattr(self, "rotateJMenuItemMousePressed") else \_java_listener_owner).rotateJMenuItemMousePressed(evt)
         self.rotateJMenuItem.addMouseListener(_JavaListenerN70596()
             )
         self.itemJPopupMenu.add(self.rotateJMenuItem)
@@ -293,7 +293,7 @@ class WorkAreaJTreeJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "workAreaPropertiesJPanelMousePressed") else _java_listener_owner).workAreaPropertiesJPanelMousePressed(evt)
+                (self if hasattr(self, "workAreaPropertiesJPanelMousePressed") else \_java_listener_owner).workAreaPropertiesJPanelMousePressed(evt)
         self.workAreaPropertiesJPanel.addMouseListener(_JavaListenerN70780()
             )
         self.workAreaPropertiesJPanel.setLayout(GridLayout(1, 0))

@@ -57,7 +57,7 @@ class RemoveActionScriptItemJPanel(Panel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "removeJButtonActionPerformed") else _java_listener_owner).removeJButtonActionPerformed(evt)
+                (self if hasattr(self, "removeJButtonActionPerformed") else \_java_listener_owner).removeJButtonActionPerformed(evt)
         self.removeJButton.addActionListener(_JavaListenerN66292()
             )
         self.add(self.removeJButton)

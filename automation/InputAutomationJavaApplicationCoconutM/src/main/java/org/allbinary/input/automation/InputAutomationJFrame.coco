@@ -175,11 +175,11 @@ class InputAutomationJFrame(*java_bases(JFrame, InputAutomationConfigurationModu
 
 
             def windowGainedFocus(self, evt: \WindowEvent) -> None:
-                (self if hasattr(self, "formWindowGainedFocus") else _java_listener_owner).formWindowGainedFocus(evt)
+                (self if hasattr(self, "formWindowGainedFocus") else \_java_listener_owner).formWindowGainedFocus(evt)
 
 
             def windowLostFocus(self, evt: \WindowEvent) -> None:
-                (self if hasattr(self, "formWindowLostFocus") else _java_listener_owner).formWindowLostFocus(evt)
+                (self if hasattr(self, "formWindowLostFocus") else \_java_listener_owner).formWindowLostFocus(evt)
         self.addWindowFocusListener(_JavaListenerN69680()
             )
         _java_listener_owner = self
@@ -188,11 +188,11 @@ class InputAutomationJFrame(*java_bases(JFrame, InputAutomationConfigurationModu
 
 
             def focusGained(self, evt: \FocusEvent) -> None:
-                (self if hasattr(self, "formFocusGained") else _java_listener_owner).formFocusGained(evt)
+                (self if hasattr(self, "formFocusGained") else \_java_listener_owner).formFocusGained(evt)
 
 
             def focusLost(self, evt: \FocusEvent) -> None:
-                (self if hasattr(self, "formFocusLost") else _java_listener_owner).formFocusLost(evt)
+                (self if hasattr(self, "formFocusLost") else \_java_listener_owner).formFocusLost(evt)
         self.addFocusListener(_JavaListenerN69846()
             )
         self.gameRobotJTabbedPane.setMinimumSize(Dimension(320, 200))
@@ -203,7 +203,7 @@ class InputAutomationJFrame(*java_bases(JFrame, InputAutomationConfigurationModu
 
 
             def valueChanged(self, evt: \ListSelectionEvent) -> None:
-                (self if hasattr(self, "inputAutomationModuleJListValueChanged") else _java_listener_owner).inputAutomationModuleJListValueChanged(evt)
+                (self if hasattr(self, "inputAutomationModuleJListValueChanged") else \_java_listener_owner).inputAutomationModuleJListValueChanged(evt)
         self.inputAutomationModuleJList.addListSelectionListener(_JavaListenerN70121()
             )
         self.jScrollPane1.setViewportView(self.inputAutomationModuleJList)
@@ -226,7 +226,7 @@ class InputAutomationJFrame(*java_bases(JFrame, InputAutomationConfigurationModu
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "startJMenuItemActionPerformed") else _java_listener_owner).startJMenuItemActionPerformed(evt)
+                (self if hasattr(self, "startJMenuItemActionPerformed") else \_java_listener_owner).startJMenuItemActionPerformed(evt)
         self.startJMenuItem.addActionListener(_JavaListenerN71194()
             )
         self.processingJMenu.add(self.startJMenuItem)
@@ -237,7 +237,7 @@ class InputAutomationJFrame(*java_bases(JFrame, InputAutomationConfigurationModu
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "stopJMenuItemActionPerformed") else _java_listener_owner).stopJMenuItemActionPerformed(evt)
+                (self if hasattr(self, "stopJMenuItemActionPerformed") else \_java_listener_owner).stopJMenuItemActionPerformed(evt)
         self.stopJMenuItem.addActionListener(_JavaListenerN71370()
             )
         self.processingJMenu.add(self.stopJMenuItem)
@@ -249,7 +249,7 @@ class InputAutomationJFrame(*java_bases(JFrame, InputAutomationConfigurationModu
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "optionsJMenuActionPerformed") else _java_listener_owner).optionsJMenuActionPerformed(evt)
+                (self if hasattr(self, "optionsJMenuActionPerformed") else \_java_listener_owner).optionsJMenuActionPerformed(evt)
         self.optionsJMenu.addActionListener(_JavaListenerN71583()
             )
         self.stopOnFocusJCheckBoxMenuItem.setSelected(True)
@@ -261,7 +261,7 @@ class InputAutomationJFrame(*java_bases(JFrame, InputAutomationConfigurationModu
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "stopOnFocusJCheckBoxMenuItemActionPerformed") else _java_listener_owner).stopOnFocusJCheckBoxMenuItemActionPerformed(evt)
+                (self if hasattr(self, "stopOnFocusJCheckBoxMenuItemActionPerformed") else \_java_listener_owner).stopOnFocusJCheckBoxMenuItemActionPerformed(evt)
         self.stopOnFocusJCheckBoxMenuItem.addActionListener(_JavaListenerN71782()
             )
         self.optionsJMenu.add(self.stopOnFocusJCheckBoxMenuItem)
@@ -274,7 +274,7 @@ class InputAutomationJFrame(*java_bases(JFrame, InputAutomationConfigurationModu
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "helpJMenuItemActionPerformed") else _java_listener_owner).helpJMenuItemActionPerformed(evt)
+                (self if hasattr(self, "helpJMenuItemActionPerformed") else \_java_listener_owner).helpJMenuItemActionPerformed(evt)
         self.helpJMenuItem.addActionListener(_JavaListenerN72025()
             )
         self.toolsJMenu.add(self.helpJMenuItem)
@@ -285,7 +285,7 @@ class InputAutomationJFrame(*java_bases(JFrame, InputAutomationConfigurationModu
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "updatesJMenuItemActionPerformed") else _java_listener_owner).updatesJMenuItemActionPerformed(evt)
+                (self if hasattr(self, "updatesJMenuItemActionPerformed") else \_java_listener_owner).updatesJMenuItemActionPerformed(evt)
         self.updatesJMenuItem.addActionListener(_JavaListenerN72201()
             )
         self.toolsJMenu.add(self.updatesJMenuItem)
@@ -296,7 +296,7 @@ class InputAutomationJFrame(*java_bases(JFrame, InputAutomationConfigurationModu
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "subscriptionJMenuItemActionPerformed") else _java_listener_owner).subscriptionJMenuItemActionPerformed(evt)
+                (self if hasattr(self, "subscriptionJMenuItemActionPerformed") else \_java_listener_owner).subscriptionJMenuItemActionPerformed(evt)
         self.subscriptionJMenuItem.addActionListener(_JavaListenerN72377()
             )
         self.toolsJMenu.add(self.subscriptionJMenuItem)
@@ -307,7 +307,7 @@ class InputAutomationJFrame(*java_bases(JFrame, InputAutomationConfigurationModu
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "modulesJMenuItemActionPerformed") else _java_listener_owner).modulesJMenuItemActionPerformed(evt)
+                (self if hasattr(self, "modulesJMenuItemActionPerformed") else \_java_listener_owner).modulesJMenuItemActionPerformed(evt)
         self.modulesJMenuItem.addActionListener(_JavaListenerN72553()
             )
         self.toolsJMenu.add(self.modulesJMenuItem)
@@ -318,7 +318,7 @@ class InputAutomationJFrame(*java_bases(JFrame, InputAutomationConfigurationModu
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "aboutJMenuItemActionPerformed") else _java_listener_owner).aboutJMenuItemActionPerformed(evt)
+                (self if hasattr(self, "aboutJMenuItemActionPerformed") else \_java_listener_owner).aboutJMenuItemActionPerformed(evt)
         self.aboutJMenuItem.addActionListener(_JavaListenerN72729()
             )
         self.toolsJMenu.add(self.aboutJMenuItem)

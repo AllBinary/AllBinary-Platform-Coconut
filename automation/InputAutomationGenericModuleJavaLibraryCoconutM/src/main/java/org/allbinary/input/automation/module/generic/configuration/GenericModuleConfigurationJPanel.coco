@@ -124,7 +124,7 @@ class GenericModuleConfigurationJPanel(*java_bases(JPanel, GenericModuleConfigur
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "okNewProfileJButtonActionPerformed") else _java_listener_owner).okNewProfileJButtonActionPerformed(evt)
+                (self if hasattr(self, "okNewProfileJButtonActionPerformed") else \_java_listener_owner).okNewProfileJButtonActionPerformed(evt)
         self.okNewProfileJButton.addActionListener(_JavaListenerN67566()
             )
         self.newProfileNameJLabel.setText("New Profile Name")
@@ -145,7 +145,7 @@ class GenericModuleConfigurationJPanel(*java_bases(JPanel, GenericModuleConfigur
 
 
             def valueChanged(self, evt: \ListSelectionEvent) -> None:
-                (self if hasattr(self, "genericProfilesJListValueChanged") else _java_listener_owner).genericProfilesJListValueChanged(evt)
+                (self if hasattr(self, "genericProfilesJListValueChanged") else \_java_listener_owner).genericProfilesJListValueChanged(evt)
         self.genericProfilesJList.addListSelectionListener(_JavaListenerN68802()
             )
         self.genericProfilesJScrollPane.setViewportView(self.genericProfilesJList)
@@ -157,7 +157,7 @@ class GenericModuleConfigurationJPanel(*java_bases(JPanel, GenericModuleConfigur
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "newProfileJButtonActionPerformed") else _java_listener_owner).newProfileJButtonActionPerformed(evt)
+                (self if hasattr(self, "newProfileJButtonActionPerformed") else \_java_listener_owner).newProfileJButtonActionPerformed(evt)
         self.newProfileJButton.addActionListener(_JavaListenerN69008()
             )
         self.deleteProfileJButton.setText("Delete")
@@ -168,7 +168,7 @@ class GenericModuleConfigurationJPanel(*java_bases(JPanel, GenericModuleConfigur
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "deleteProfileJButtonActionPerformed") else _java_listener_owner).deleteProfileJButtonActionPerformed(evt)
+                (self if hasattr(self, "deleteProfileJButtonActionPerformed") else \_java_listener_owner).deleteProfileJButtonActionPerformed(evt)
         self.deleteProfileJButton.addActionListener(_JavaListenerN69177()
             )
         self.jPanel1.setPreferredSize(Dimension(1000, 100))
@@ -182,7 +182,7 @@ class GenericModuleConfigurationJPanel(*java_bases(JPanel, GenericModuleConfigur
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "screenCaptureJRadioButtonActionPerformed") else _java_listener_owner).screenCaptureJRadioButtonActionPerformed(evt)
+                (self if hasattr(self, "screenCaptureJRadioButtonActionPerformed") else \_java_listener_owner).screenCaptureJRadioButtonActionPerformed(evt)
         self.screenCaptureJRadioButton.addActionListener(_JavaListenerN69513()
             )
         self.jLabel1.setText("Profile Options")
@@ -197,7 +197,7 @@ class GenericModuleConfigurationJPanel(*java_bases(JPanel, GenericModuleConfigur
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "savedCaptureJRadioButtonActionPerformed") else _java_listener_owner).savedCaptureJRadioButtonActionPerformed(evt)
+                (self if hasattr(self, "savedCaptureJRadioButtonActionPerformed") else \_java_listener_owner).savedCaptureJRadioButtonActionPerformed(evt)
         self.savedCaptureJRadioButton.addActionListener(_JavaListenerN69860()
             )
         self.captureMotionAnalysisJCheckBox.setText("Motion Analysis")
@@ -210,7 +210,7 @@ class GenericModuleConfigurationJPanel(*java_bases(JPanel, GenericModuleConfigur
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "captureMotionAnalysisJCheckBoxActionPerformed") else _java_listener_owner).captureMotionAnalysisJCheckBoxActionPerformed(evt)
+                (self if hasattr(self, "captureMotionAnalysisJCheckBoxActionPerformed") else \_java_listener_owner).captureMotionAnalysisJCheckBoxActionPerformed(evt)
         self.captureMotionAnalysisJCheckBox.addActionListener(_JavaListenerN70147()
             )
         self.captureComparisonJCheckBox.setText("Comparison")
@@ -223,7 +223,7 @@ class GenericModuleConfigurationJPanel(*java_bases(JPanel, GenericModuleConfigur
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "captureComparisonJCheckBoxActionPerformed") else _java_listener_owner).captureComparisonJCheckBoxActionPerformed(evt)
+                (self if hasattr(self, "captureComparisonJCheckBoxActionPerformed") else \_java_listener_owner).captureComparisonJCheckBoxActionPerformed(evt)
         self.captureComparisonJCheckBox.addActionListener(_JavaListenerN70434()
             )
         self.jLabel3.setText("Image Processing:")

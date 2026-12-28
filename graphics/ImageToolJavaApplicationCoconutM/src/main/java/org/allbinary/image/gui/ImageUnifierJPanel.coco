@@ -239,7 +239,7 @@ class ImageUnifierJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfa
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "jButton1ActionPerformed") else _java_listener_owner).jButton1ActionPerformed(evt)
+                (self if hasattr(self, "jButton1ActionPerformed") else \_java_listener_owner).jButton1ActionPerformed(evt)
         self.jButton1.addActionListener(_JavaListenerN71869()
             )
         self.upJButton.setText("Up")
@@ -249,7 +249,7 @@ class ImageUnifierJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfa
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "upJButtonActionPerformed") else _java_listener_owner).upJButtonActionPerformed(evt)
+                (self if hasattr(self, "upJButtonActionPerformed") else \_java_listener_owner).upJButtonActionPerformed(evt)
         self.upJButton.addActionListener(_JavaListenerN72008()
             )
         self.downJButton.setText("Down")
@@ -259,7 +259,7 @@ class ImageUnifierJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfa
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "downJButtonActionPerformed") else _java_listener_owner).downJButtonActionPerformed(evt)
+                (self if hasattr(self, "downJButtonActionPerformed") else \_java_listener_owner).downJButtonActionPerformed(evt)
         self.downJButton.addActionListener(_JavaListenerN72147()
             )
         self.fudgeItJButton.setText("Fudge It!")
@@ -269,7 +269,7 @@ class ImageUnifierJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfa
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "fudgeItJButtonActionPerformed") else _java_listener_owner).fudgeItJButtonActionPerformed(evt)
+                (self if hasattr(self, "fudgeItJButtonActionPerformed") else \_java_listener_owner).fudgeItJButtonActionPerformed(evt)
         self.fudgeItJButton.addActionListener(_JavaListenerN72286()
             )
         self.jLabel2.setText("Columns:")
@@ -280,7 +280,7 @@ class ImageUnifierJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfa
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "columnsJTextFieldActionPerformed") else _java_listener_owner).columnsJTextFieldActionPerformed(evt)
+                (self if hasattr(self, "columnsJTextFieldActionPerformed") else \_java_listener_owner).columnsJTextFieldActionPerformed(evt)
         self.columnsJTextField.addActionListener(_JavaListenerN72467()
             )
         _java_listener_owner = self
@@ -289,7 +289,7 @@ class ImageUnifierJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfa
 
 
             def propertyChange(self, evt: \PropertyChangeEvent) -> None:
-                (self if hasattr(self, "columnsJTextFieldPropertyChange") else _java_listener_owner).columnsJTextFieldPropertyChange(evt)
+                (self if hasattr(self, "columnsJTextFieldPropertyChange") else \_java_listener_owner).columnsJTextFieldPropertyChange(evt)
         self.columnsJTextField.addPropertyChangeListener(_JavaListenerN72576()
             )
         _java_listener_owner = self
@@ -298,11 +298,11 @@ class ImageUnifierJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfa
 
 
             def keyPressed(self, evt: \KeyEvent) -> None:
-                (self if hasattr(self, "columnsJTextFieldKeyPressed") else _java_listener_owner).columnsJTextFieldKeyPressed(evt)
+                (self if hasattr(self, "columnsJTextFieldKeyPressed") else \_java_listener_owner).columnsJTextFieldKeyPressed(evt)
 
 
             def keyTyped(self, evt: \KeyEvent) -> None:
-                (self if hasattr(self, "columnsJTextFieldKeyTyped") else _java_listener_owner).columnsJTextFieldKeyTyped(evt)
+                (self if hasattr(self, "columnsJTextFieldKeyTyped") else \_java_listener_owner).columnsJTextFieldKeyTyped(evt)
         self.columnsJTextField.addKeyListener(_JavaListenerN72685()
             )
         self.jLabel1.setText("Rows:")
@@ -313,7 +313,7 @@ class ImageUnifierJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfa
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "rowsJTextFieldActionPerformed") else _java_listener_owner).rowsJTextFieldActionPerformed(evt)
+                (self if hasattr(self, "rowsJTextFieldActionPerformed") else \_java_listener_owner).rowsJTextFieldActionPerformed(evt)
         self.rowsJTextField.addActionListener(_JavaListenerN72934()
             )
         self.jLabel3.setText("Cell Width:")
@@ -324,7 +324,7 @@ class ImageUnifierJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfa
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "cellWidthJTextFieldActionPerformed") else _java_listener_owner).cellWidthJTextFieldActionPerformed(evt)
+                (self if hasattr(self, "cellWidthJTextFieldActionPerformed") else \_java_listener_owner).cellWidthJTextFieldActionPerformed(evt)
         self.cellWidthJTextField.addActionListener(_JavaListenerN73103()
             )
         self.jLabel4.setText("Cell Height:")
@@ -335,7 +335,7 @@ class ImageUnifierJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfa
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "cellHeightJTextFieldActionPerformed") else _java_listener_owner).cellHeightJTextFieldActionPerformed(evt)
+                (self if hasattr(self, "cellHeightJTextFieldActionPerformed") else \_java_listener_owner).cellHeightJTextFieldActionPerformed(evt)
         self.cellHeightJTextField.addActionListener(_JavaListenerN73272()
             )
         self.jLabel5.setText("Cell Ratio:")
@@ -349,7 +349,7 @@ class ImageUnifierJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfa
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "jButton2ActionPerformed") else _java_listener_owner).jButton2ActionPerformed(evt)
+                (self if hasattr(self, "jButton2ActionPerformed") else \_java_listener_owner).jButton2ActionPerformed(evt)
         self.jButton2.addActionListener(_JavaListenerN73546()
             )
         self.jButtonOrder.setText("Order")
@@ -359,7 +359,7 @@ class ImageUnifierJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfa
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "jButtonOrderActionPerformed") else _java_listener_owner).jButtonOrderActionPerformed(evt)
+                (self if hasattr(self, "jButtonOrderActionPerformed") else \_java_listener_owner).jButtonOrderActionPerformed(evt)
         self.jButtonOrder.addActionListener(_JavaListenerN73685()
             )
         jPanel1Layout: \GroupLayout = GroupLayout(self.jPanel1)

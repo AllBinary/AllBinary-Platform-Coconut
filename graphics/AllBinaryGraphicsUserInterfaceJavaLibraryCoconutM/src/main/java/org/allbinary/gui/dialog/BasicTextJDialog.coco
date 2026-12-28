@@ -74,7 +74,7 @@ class BasicTextJDialog(JDialog):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "jButton1ActionPerformed") else _java_listener_owner).jButton1ActionPerformed(evt)
+                (self if hasattr(self, "jButton1ActionPerformed") else \_java_listener_owner).jButton1ActionPerformed(evt)
         self.jButton1.addActionListener(_JavaListenerN66400()
             )
         self.textJLabel.setText("No Text Set")

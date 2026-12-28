@@ -153,7 +153,7 @@ class MirrorSpriteImageJPanel(*java_bases(JPanel, ImageProcessorInputCompositeIn
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "imageHeightIsFrameSizeJCheckBoxActionPerformed") else _java_listener_owner).imageHeightIsFrameSizeJCheckBoxActionPerformed(evt)
+                (self if hasattr(self, "imageHeightIsFrameSizeJCheckBoxActionPerformed") else \_java_listener_owner).imageHeightIsFrameSizeJCheckBoxActionPerformed(evt)
         self.imageHeightIsFrameSizeJCheckBox.addActionListener(_JavaListenerN68589()
             )
         self.horizontalJCheckBox.setSelected(True)
@@ -169,7 +169,7 @@ class MirrorSpriteImageJPanel(*java_bases(JPanel, ImageProcessorInputCompositeIn
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "generateJButtonActionPerformed") else _java_listener_owner).generateJButtonActionPerformed(evt)
+                (self if hasattr(self, "generateJButtonActionPerformed") else \_java_listener_owner).generateJButtonActionPerformed(evt)
         self.generateJButton.addActionListener(_JavaListenerN68912()
             )
         jPanel2Layout: \GroupLayout = \GroupLayout(self.jPanel2)

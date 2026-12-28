@@ -39,6 +39,7 @@ class TransformInfoObjectFactory:
 
     # throws Exception
     def getInstance_j2(self, abeClientInformation: \AbeClientInformationInterface, transformInfoInterface: \TransformInfoInterface) -> \TransformInterface:
+        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
         from org.allbinary.logic.string.StringMaker import StringMaker
         from org.allbinary.logic.system.loader.AbeFactory import AbeFactory
         from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface

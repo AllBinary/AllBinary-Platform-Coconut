@@ -85,11 +85,11 @@ class GenericProfileActionScriptJPanel(*java_bases(JPanel, JTreeInterface)):
 
 
             def mouseClicked(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "actionScriptJTreeMouseClicked") else _java_listener_owner).actionScriptJTreeMouseClicked(evt)
+                (self if hasattr(self, "actionScriptJTreeMouseClicked") else \_java_listener_owner).actionScriptJTreeMouseClicked(evt)
 
 
             def mouseReleased(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "actionScriptJTreeMouseReleased") else _java_listener_owner).actionScriptJTreeMouseReleased(evt)
+                (self if hasattr(self, "actionScriptJTreeMouseReleased") else \_java_listener_owner).actionScriptJTreeMouseReleased(evt)
         self.actionScriptJTree.addMouseListener(_JavaListenerN66909()
             )
         self.jScrollPane1.setViewportView(self.actionScriptJTree)

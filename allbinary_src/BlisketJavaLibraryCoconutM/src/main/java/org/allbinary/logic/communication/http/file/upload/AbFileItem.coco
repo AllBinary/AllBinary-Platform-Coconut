@@ -67,6 +67,7 @@ class AbFileItem(FileItem):
 
     # throws UnsupportedEncodingException
     def getString_j1(self, encoding: str) -> str:
+        from java.io.UnsupportedEncodingException import UnsupportedEncodingException  # NOQA
         return java_new_string(self.byteArray, encoding)
 
 

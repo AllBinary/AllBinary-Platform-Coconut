@@ -92,6 +92,7 @@ class XmlDocumentHelper:
     # throws Exception
     def formatWithTransformer(self, xmlString: \str, transformer: \Transformer) -> \str:
         from java.io.StringReader import StringReader
+        from java.io.StringWriter import StringWriter
         from java.io.Writer import Writer
         from org.w3c.dom.Document import Document
         from org.xml.sax.InputSource import InputSource

@@ -104,7 +104,7 @@ class TimeIntervalActionScriptConditionJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "okJButtonActionPerformed") else _java_listener_owner).okJButtonActionPerformed(evt)
+                (self if hasattr(self, "okJButtonActionPerformed") else \_java_listener_owner).okJButtonActionPerformed(evt)
         self.okJButton.addActionListener(_JavaListenerN67026()
             )
         self.jLabel2.setText("Time (ms):")
@@ -120,7 +120,7 @@ class TimeIntervalActionScriptConditionJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "timeIntervalActionJButtonActionPerformed") else _java_listener_owner).timeIntervalActionJButtonActionPerformed(evt)
+                (self if hasattr(self, "timeIntervalActionJButtonActionPerformed") else \_java_listener_owner).timeIntervalActionJButtonActionPerformed(evt)
         self.timeIntervalActionJButton.addActionListener(_JavaListenerN68211()
             )
         self.jLabel1.setText("Time Interval:")

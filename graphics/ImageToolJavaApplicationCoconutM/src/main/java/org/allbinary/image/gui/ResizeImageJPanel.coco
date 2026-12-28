@@ -249,7 +249,7 @@ class ResizeImageJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfac
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "aboveJButtonActionPerformed") else _java_listener_owner).aboveJButtonActionPerformed(evt)
+                (self if hasattr(self, "aboveJButtonActionPerformed") else \_java_listener_owner).aboveJButtonActionPerformed(evt)
         self.aboveJButton.addActionListener(_JavaListenerN71139()
             )
         self.jLabel2.setText("Width:")
@@ -261,7 +261,7 @@ class ResizeImageJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfac
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "updateJButtonActionPerformed") else _java_listener_owner).updateJButtonActionPerformed(evt)
+                (self if hasattr(self, "updateJButtonActionPerformed") else \_java_listener_owner).updateJButtonActionPerformed(evt)
         self.updateJButton.addActionListener(_JavaListenerN71338()
             )
         self.floatPercentJTextField.setText("-1.000000")
@@ -273,7 +273,7 @@ class ResizeImageJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfac
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "adjustFor16AboveJButtonActionPerformed") else _java_listener_owner).adjustFor16AboveJButtonActionPerformed(evt)
+                (self if hasattr(self, "adjustFor16AboveJButtonActionPerformed") else \_java_listener_owner).adjustFor16AboveJButtonActionPerformed(evt)
         self.adjustFor16AboveJButton.addActionListener(_JavaListenerN71556()
             )
         self.adjustFor16BelowJButton.setText("Adjust for 16 Below")
@@ -283,7 +283,7 @@ class ResizeImageJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfac
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "adjustFor16BelowJButtonActionPerformed") else _java_listener_owner).adjustFor16BelowJButtonActionPerformed(evt)
+                (self if hasattr(self, "adjustFor16BelowJButtonActionPerformed") else \_java_listener_owner).adjustFor16BelowJButtonActionPerformed(evt)
         self.adjustFor16BelowJButton.addActionListener(_JavaListenerN71695()
             )
         layout: \GroupLayout = GroupLayout(self)

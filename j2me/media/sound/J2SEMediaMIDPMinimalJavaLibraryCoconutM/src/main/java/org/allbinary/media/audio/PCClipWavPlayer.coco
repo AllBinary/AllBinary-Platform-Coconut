@@ -207,7 +207,7 @@ class PCClipWavPlayer(*java_bases(BasicPlayer, LineListener, RateControl)):
                     try:
                         _java_listener_owner.start2(token)
                     except Exception as e:
-                        PreLogUtil.putOE((self if hasattr(self, "commonStrings") else _java_listener_owner).commonStrings.EXCEPTION, self, (self if hasattr(self, "commonStrings") else _java_listener_owner).commonStrings.PROCESS, e)
+                        PreLogUtil.putOE((self if hasattr(self, "commonStrings") else \_java_listener_owner).commonStrings.EXCEPTION, self, (self if hasattr(self, "commonStrings") else \_java_listener_owner).commonStrings.PROCESS, e)
             MusicThreadPool.getInstance().runTask(_JavaListenerN70545()
             )
 

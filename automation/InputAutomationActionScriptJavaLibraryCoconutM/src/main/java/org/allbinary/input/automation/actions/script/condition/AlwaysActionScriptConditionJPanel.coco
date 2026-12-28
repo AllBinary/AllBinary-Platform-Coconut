@@ -101,7 +101,7 @@ class AlwaysActionScriptConditionJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "okJButtonActionPerformed") else _java_listener_owner).okJButtonActionPerformed(evt)
+                (self if hasattr(self, "okJButtonActionPerformed") else \_java_listener_owner).okJButtonActionPerformed(evt)
         self.okJButton.addActionListener(_JavaListenerN66985()
             )
         self.jLabel2.setText("On:")
@@ -118,7 +118,7 @@ class AlwaysActionScriptConditionJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "alwaysActionJButtonActionPerformed") else _java_listener_owner).alwaysActionJButtonActionPerformed(evt)
+                (self if hasattr(self, "alwaysActionJButtonActionPerformed") else \_java_listener_owner).alwaysActionJButtonActionPerformed(evt)
         self.alwaysActionJButton.addActionListener(_JavaListenerN68280()
             )
         self.jLabel1.setText("Always:")

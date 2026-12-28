@@ -107,7 +107,7 @@ class BasicHighScoresFactory(HighScoresBase):
                     LastFetchHighScoresFactory.getInstance().highScoresArray = _java_listener_owner.highScoresArray
                     highScoresResultsListener.setHighScoresArray(_java_listener_owner.highScoresArray)
                 except Exception as e:
-                    logUtil.put((self if hasattr(self, "commonStrings") else _java_listener_owner).commonStrings.EXCEPTION, self, _java_listener_owner.FETCH, e)
+                    logUtil.put((self if hasattr(self, "commonStrings") else \_java_listener_owner).commonStrings.EXCEPTION, self, _java_listener_owner.FETCH, e)
         SecondaryThreadPool.getInstance().runTask(_JavaListenerN66612()
             )
 

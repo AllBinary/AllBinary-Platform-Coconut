@@ -173,7 +173,7 @@ class SpriteSplitterImageJPanel(*java_bases(JPanel, ImageProcessedVisitor)):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "writeOverOriginalJCheckBoxActionPerformed") else _java_listener_owner).writeOverOriginalJCheckBoxActionPerformed(evt)
+                (self if hasattr(self, "writeOverOriginalJCheckBoxActionPerformed") else \_java_listener_owner).writeOverOriginalJCheckBoxActionPerformed(evt)
         self.writeOverOriginalJCheckBox.addActionListener(_JavaListenerN69064()
             )
         self.widthReductionTextField.setText(CommonPhoneStrings.getInstance().ZERO)
@@ -183,7 +183,7 @@ class SpriteSplitterImageJPanel(*java_bases(JPanel, ImageProcessedVisitor)):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "widthReductionTextFieldActionPerformed") else _java_listener_owner).widthReductionTextFieldActionPerformed(evt)
+                (self if hasattr(self, "widthReductionTextFieldActionPerformed") else \_java_listener_owner).widthReductionTextFieldActionPerformed(evt)
         self.widthReductionTextField.addActionListener(_JavaListenerN69223()
             )
         self.jLabel5.setText("Less Width:")
@@ -201,7 +201,7 @@ class SpriteSplitterImageJPanel(*java_bases(JPanel, ImageProcessedVisitor)):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "generateJButtonActionPerformed") else _java_listener_owner).generateJButtonActionPerformed(evt)
+                (self if hasattr(self, "generateJButtonActionPerformed") else \_java_listener_owner).generateJButtonActionPerformed(evt)
         self.generateJButton.addActionListener(_JavaListenerN69883()
             )
         self.jLabel1.setText("Row Total:")
@@ -212,7 +212,7 @@ class SpriteSplitterImageJPanel(*java_bases(JPanel, ImageProcessedVisitor)):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "totalFramesJComboBoxActionPerformed") else _java_listener_owner).totalFramesJComboBoxActionPerformed(evt)
+                (self if hasattr(self, "totalFramesJComboBoxActionPerformed") else \_java_listener_owner).totalFramesJComboBoxActionPerformed(evt)
         self.totalFramesJComboBox.addActionListener(_JavaListenerN70052()
             )
         self.jLabel2.setText("Column Total :")
@@ -223,7 +223,7 @@ class SpriteSplitterImageJPanel(*java_bases(JPanel, ImageProcessedVisitor)):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "totalAnimationsJComboBoxActionPerformed") else _java_listener_owner).totalAnimationsJComboBoxActionPerformed(evt)
+                (self if hasattr(self, "totalAnimationsJComboBoxActionPerformed") else \_java_listener_owner).totalAnimationsJComboBoxActionPerformed(evt)
         self.totalAnimationsJComboBox.addActionListener(_JavaListenerN70221()
             )
         self.jLabel3.setText("Type:")
@@ -233,7 +233,7 @@ class SpriteSplitterImageJPanel(*java_bases(JPanel, ImageProcessedVisitor)):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "spriteTypeJComboBoxActionPerformed") else _java_listener_owner).spriteTypeJComboBoxActionPerformed(evt)
+                (self if hasattr(self, "spriteTypeJComboBoxActionPerformed") else \_java_listener_owner).spriteTypeJComboBoxActionPerformed(evt)
         self.spriteTypeJComboBox.addActionListener(_JavaListenerN70360()
             )
         jPanel2Layout: \GroupLayout = GroupLayout(self.jPanel2)
@@ -248,7 +248,7 @@ class SpriteSplitterImageJPanel(*java_bases(JPanel, ImageProcessedVisitor)):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "increaseWidthTextFieldActionPerformed") else _java_listener_owner).increaseWidthTextFieldActionPerformed(evt)
+                (self if hasattr(self, "increaseWidthTextFieldActionPerformed") else \_java_listener_owner).increaseWidthTextFieldActionPerformed(evt)
         self.increaseWidthTextField.addActionListener(_JavaListenerN71649()
             )
         self.jLabel8.setText("More Height:")

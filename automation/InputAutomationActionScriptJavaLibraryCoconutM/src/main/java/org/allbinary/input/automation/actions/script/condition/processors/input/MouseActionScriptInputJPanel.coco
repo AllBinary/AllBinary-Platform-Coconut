@@ -184,7 +184,7 @@ class MouseActionScriptInputJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "okJButtonActionPerformed") else _java_listener_owner).okJButtonActionPerformed(evt)
+                (self if hasattr(self, "okJButtonActionPerformed") else \_java_listener_owner).okJButtonActionPerformed(evt)
         self.okJButton.addActionListener(_JavaListenerN69875()
             )
         self.jLabel2.setText("Buttons:")
@@ -201,7 +201,7 @@ class MouseActionScriptInputJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "button2JCheckBoxActionPerformed") else _java_listener_owner).button2JCheckBoxActionPerformed(evt)
+                (self if hasattr(self, "button2JCheckBoxActionPerformed") else \_java_listener_owner).button2JCheckBoxActionPerformed(evt)
         self.button2JCheckBox.addActionListener(_JavaListenerN70380()
             )
         self.jLabel4.setText("x:")
@@ -223,7 +223,7 @@ class MouseActionScriptInputJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "mouseActionJButtonActionPerformed") else _java_listener_owner).mouseActionJButtonActionPerformed(evt)
+                (self if hasattr(self, "mouseActionJButtonActionPerformed") else \_java_listener_owner).mouseActionJButtonActionPerformed(evt)
         self.mouseActionJButton.addActionListener(_JavaListenerN73409()
             )
         self.jLabel1.setText("Mouse:")

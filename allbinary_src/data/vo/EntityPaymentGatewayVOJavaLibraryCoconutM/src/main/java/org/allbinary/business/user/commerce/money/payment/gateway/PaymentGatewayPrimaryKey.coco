@@ -50,6 +50,7 @@ class PaymentGatewayPrimaryKey():
 
 
     def toString(self) -> str:
+        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGateway import PaymentGateway
         from org.allbinary.business.context.modules.storefront.StoreFront import StoreFront
         from org.allbinary.logic.string.StringMaker import StringMaker
         from org.allbinary.string.CommonSeps import CommonSeps

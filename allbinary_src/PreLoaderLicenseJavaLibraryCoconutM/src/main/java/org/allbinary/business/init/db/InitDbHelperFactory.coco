@@ -29,6 +29,7 @@ class InitDbHelperFactory:
     # throws LicensingException
     @staticmethod
     def getInstance_j2(abeClientInformation: \AbeClientInformationInterface, databaseConnectionInfoInterface: \DatabaseConnectionInfoInterface) -> \object:
+        from org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface
         from org.allbinary.logic.system.loader.AbeFactory import AbeFactory
         from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException  # NOQA

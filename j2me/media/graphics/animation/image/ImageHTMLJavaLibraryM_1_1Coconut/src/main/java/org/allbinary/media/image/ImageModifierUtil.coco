@@ -127,7 +127,7 @@ class ImageModifierUtil:
                         from org.allbinary.logic.communication.log.LogUtil import \LogUtil
                         logUtil: \LogUtil = \LogUtil.getInstance()
                         logUtil.putF((_java_listener_owner.resourceCallbackStrings.DONE if _java_listener_owner.resourceCallbackStrings.DONE is not None else "null") + (_js if (_js := image.getName()) is not None else "null"), self, _java_listener_owner.resourceCallbackStrings.HANDLE_IMAGE)
-                        (self if hasattr(self, "copy") else _java_listener_owner).copy(imageArray, index, image, image3)
+                        (self if hasattr(self, "copy") else \_java_listener_owner).copy(imageArray, index, image, image3)
 
 
                     def onFailure(self, e: BaseException) -> None:

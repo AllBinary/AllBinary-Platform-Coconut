@@ -42,6 +42,8 @@ class InputAutomationConfigurationFactory:
     def init(self, abeClientInformation: \AbeClientInformationInterface) -> None:
         from org.allbinary.input.automation.configuration.InputAutomationConfiguration import InputAutomationConfiguration
         from org.allbinary.input.automation.configuration.InputAutomationConfiguration import \InputAutomationConfiguration
+        from org.allbinary.input.automation.configuration.InputAutomationConfiguration import \InputAutomationConfiguration
+        from org.allbinary.input.automation.configuration.InputAutomationConfiguration import \InputAutomationConfiguration
         from java.io.File import File
         from java.io.FileInputStream import FileInputStream
         from java.util.List import List

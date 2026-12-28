@@ -99,7 +99,7 @@ class ToolJPanel(JPanel):
 
 
             def mouseClicked(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "lineJButtonMouseClicked") else _java_listener_owner).lineJButtonMouseClicked(evt)
+                (self if hasattr(self, "lineJButtonMouseClicked") else \_java_listener_owner).lineJButtonMouseClicked(evt)
         self.lineJButton.addMouseListener(_JavaListenerN66526()
             )
         self.add(self.lineJButton)
@@ -111,7 +111,7 @@ class ToolJPanel(JPanel):
 
 
             def mouseClicked(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "rectJButtonMouseClicked") else _java_listener_owner).rectJButtonMouseClicked(evt)
+                (self if hasattr(self, "rectJButtonMouseClicked") else \_java_listener_owner).rectJButtonMouseClicked(evt)
         self.rectJButton.addMouseListener(_JavaListenerN66744()
             )
         self.add(self.rectJButton)
@@ -123,7 +123,7 @@ class ToolJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "arcJButtonMousePressed") else _java_listener_owner).arcJButtonMousePressed(evt)
+                (self if hasattr(self, "arcJButtonMousePressed") else \_java_listener_owner).arcJButtonMousePressed(evt)
         self.arcJButton.addMouseListener(_JavaListenerN66962()
             )
         self.add(self.arcJButton)
@@ -135,7 +135,7 @@ class ToolJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "stringJButtonMousePressed") else _java_listener_owner).stringJButtonMousePressed(evt)
+                (self if hasattr(self, "stringJButtonMousePressed") else \_java_listener_owner).stringJButtonMousePressed(evt)
         self.stringJButton.addMouseListener(_JavaListenerN67180()
             )
         self.add(self.stringJButton)
@@ -147,7 +147,7 @@ class ToolJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "charJButtonMousePressed") else _java_listener_owner).charJButtonMousePressed(evt)
+                (self if hasattr(self, "charJButtonMousePressed") else \_java_listener_owner).charJButtonMousePressed(evt)
         self.charJButton.addMouseListener(_JavaListenerN67398()
             )
         self.add(self.charJButton)
@@ -159,7 +159,7 @@ class ToolJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "roundRectJButtonMousePressed") else _java_listener_owner).roundRectJButtonMousePressed(evt)
+                (self if hasattr(self, "roundRectJButtonMousePressed") else \_java_listener_owner).roundRectJButtonMousePressed(evt)
         self.roundRectJButton.addMouseListener(_JavaListenerN67616()
             )
         self.add(self.roundRectJButton)
@@ -171,7 +171,7 @@ class ToolJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "imageJButtonMousePressed") else _java_listener_owner).imageJButtonMousePressed(evt)
+                (self if hasattr(self, "imageJButtonMousePressed") else \_java_listener_owner).imageJButtonMousePressed(evt)
         self.imageJButton.addMouseListener(_JavaListenerN67834()
             )
         self.add(self.imageJButton)
@@ -183,7 +183,7 @@ class ToolJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "fillArcJButtonMousePressed") else _java_listener_owner).fillArcJButtonMousePressed(evt)
+                (self if hasattr(self, "fillArcJButtonMousePressed") else \_java_listener_owner).fillArcJButtonMousePressed(evt)
         self.fillArcJButton.addMouseListener(_JavaListenerN68052()
             )
         self.add(self.fillArcJButton)
@@ -195,7 +195,7 @@ class ToolJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "fillRectJButtonMousePressed") else _java_listener_owner).fillRectJButtonMousePressed(evt)
+                (self if hasattr(self, "fillRectJButtonMousePressed") else \_java_listener_owner).fillRectJButtonMousePressed(evt)
         self.fillRectJButton.addMouseListener(_JavaListenerN68270()
             )
         self.add(self.fillRectJButton)
@@ -207,7 +207,7 @@ class ToolJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "fillRoundRectJButtonMousePressed") else _java_listener_owner).fillRoundRectJButtonMousePressed(evt)
+                (self if hasattr(self, "fillRoundRectJButtonMousePressed") else \_java_listener_owner).fillRoundRectJButtonMousePressed(evt)
         self.fillRoundRectJButton.addMouseListener(_JavaListenerN68488()
             )
         self.add(self.fillRoundRectJButton)
@@ -219,7 +219,7 @@ class ToolJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "dottedLineJButtonMousePressed") else _java_listener_owner).dottedLineJButtonMousePressed(evt)
+                (self if hasattr(self, "dottedLineJButtonMousePressed") else \_java_listener_owner).dottedLineJButtonMousePressed(evt)
         self.dottedLineJButton.addMouseListener(_JavaListenerN68706()
             )
         self.add(self.dottedLineJButton)
@@ -231,7 +231,7 @@ class ToolJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "dottedRectButtonMousePressed") else _java_listener_owner).dottedRectButtonMousePressed(evt)
+                (self if hasattr(self, "dottedRectButtonMousePressed") else \_java_listener_owner).dottedRectButtonMousePressed(evt)
         self.dottedRectButton.addMouseListener(_JavaListenerN68924()
             )
         self.add(self.dottedRectButton)
@@ -243,7 +243,7 @@ class ToolJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "dottedArcJButtonMousePressed") else _java_listener_owner).dottedArcJButtonMousePressed(evt)
+                (self if hasattr(self, "dottedArcJButtonMousePressed") else \_java_listener_owner).dottedArcJButtonMousePressed(evt)
         self.dottedArcJButton.addMouseListener(_JavaListenerN69142()
             )
         self.add(self.dottedArcJButton)
@@ -255,7 +255,7 @@ class ToolJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "dottedFillRectJButtonMousePressed") else _java_listener_owner).dottedFillRectJButtonMousePressed(evt)
+                (self if hasattr(self, "dottedFillRectJButtonMousePressed") else \_java_listener_owner).dottedFillRectJButtonMousePressed(evt)
         self.dottedFillRectJButton.addMouseListener(_JavaListenerN69360()
             )
         self.add(self.dottedFillRectJButton)
@@ -267,7 +267,7 @@ class ToolJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "dottedFillArcJButtonMousePressed") else _java_listener_owner).dottedFillArcJButtonMousePressed(evt)
+                (self if hasattr(self, "dottedFillArcJButtonMousePressed") else \_java_listener_owner).dottedFillArcJButtonMousePressed(evt)
         self.dottedFillArcJButton.addMouseListener(_JavaListenerN69578()
             )
         self.add(self.dottedFillArcJButton)
@@ -279,7 +279,7 @@ class ToolJPanel(JPanel):
 
 
             def mousePressed(self, evt: \MouseEvent) -> None:
-                (self if hasattr(self, "dottedFillRountRectJButtonMousePressed") else _java_listener_owner).dottedFillRountRectJButtonMousePressed(evt)
+                (self if hasattr(self, "dottedFillRountRectJButtonMousePressed") else \_java_listener_owner).dottedFillRountRectJButtonMousePressed(evt)
         self.dottedFillRountRectJButton.addMouseListener(_JavaListenerN69796()
             )
         self.add(self.dottedFillRountRectJButton)

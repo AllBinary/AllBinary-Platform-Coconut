@@ -245,7 +245,7 @@ class ColorAtActionScriptConditionJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "okJButtonActionPerformed") else _java_listener_owner).okJButtonActionPerformed(evt)
+                (self if hasattr(self, "okJButtonActionPerformed") else \_java_listener_owner).okJButtonActionPerformed(evt)
         self.okJButton.addActionListener(_JavaListenerN70055()
             )
         colorAtActionJDialogLayout: \GroupLayout = GroupLayout(self.colorAtActionJDialog.getContentPane())
@@ -260,7 +260,7 @@ class ColorAtActionScriptConditionJPanel(JPanel):
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
-                (self if hasattr(self, "colorAtActionJButtonActionPerformed") else _java_listener_owner).colorAtActionJButtonActionPerformed(evt)
+                (self if hasattr(self, "colorAtActionJButtonActionPerformed") else \_java_listener_owner).colorAtActionJButtonActionPerformed(evt)
         self.colorAtActionJButton.addActionListener(_JavaListenerN73808()
             )
         self.jLabel1.setText("Color At:")

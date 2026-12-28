@@ -346,15 +346,15 @@ class WorkAreaJPanel(*java_bases(JPanel, WorkAreaJPanelInterface, MyCanvasEventL
 
 
             def keyTyped(self, evt: \KeyEvent) -> None:
-                (self if hasattr(self, "innerJPanelKeyTyped") else _java_listener_owner).innerJPanelKeyTyped(evt)
+                (self if hasattr(self, "innerJPanelKeyTyped") else \_java_listener_owner).innerJPanelKeyTyped(evt)
 
 
             def keyPressed(self, evt: \KeyEvent) -> None:
-                (self if hasattr(self, "innerJPanelKeyPressed") else _java_listener_owner).innerJPanelKeyPressed(evt)
+                (self if hasattr(self, "innerJPanelKeyPressed") else \_java_listener_owner).innerJPanelKeyPressed(evt)
 
 
             def keyReleased(self, evt: \KeyEvent) -> None:
-                (self if hasattr(self, "innerJPanelKeyReleased") else _java_listener_owner).innerJPanelKeyReleased(evt)
+                (self if hasattr(self, "innerJPanelKeyReleased") else \_java_listener_owner).innerJPanelKeyReleased(evt)
         self.innerJPanel.addKeyListener(_JavaListenerN73642()
             )
         self.add(self.innerJPanel)

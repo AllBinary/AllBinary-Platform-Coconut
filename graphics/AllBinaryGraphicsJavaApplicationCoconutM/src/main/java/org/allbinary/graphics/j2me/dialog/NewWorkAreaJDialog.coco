@@ -57,7 +57,7 @@ class NewWorkAreaJDialog(JDialog):
 
                 def actionPerformed(self, evt: \ActionEvent) -> None:
                     try:
-                        (self if hasattr(self, "disposeNewDialog") else _java_listener_owner).disposeNewDialog()
+                        (self if hasattr(self, "disposeNewDialog") else \_java_listener_owner).disposeNewDialog()
                     except Exception as e:
                         pass
             submitButton.addActionListener(_JavaListenerN66406()
@@ -104,7 +104,7 @@ class NewWorkAreaJDialog(JDialog):
 
 
             def windowClosing(self, evt: \WindowEvent) -> None:
-                (self if hasattr(self, "closeDialog") else _java_listener_owner).closeDialog(evt)
+                (self if hasattr(self, "closeDialog") else \_java_listener_owner).closeDialog(evt)
         self.addWindowListener(_JavaListenerN67645()
             )
         self.pack()
