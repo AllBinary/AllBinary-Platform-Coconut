@@ -1,0 +1,20 @@
+# java module LogPlayN2JavaLibrary
+junit
+J2MEJsInteropCompatibilityJavaLibrary
+CommonJavaLibrary
+ExceptionHTMLJavaLibrary
+playn-core
+pythagoras
+react
+playn-html
+playn-core
+playn-webgl
+playn-webgl
+gwt-user
+jsinterop-annotations
+jsinterop-annotations
+validation-api
+validation-api
+javax.servlet-api
+sac
+gwt-voices

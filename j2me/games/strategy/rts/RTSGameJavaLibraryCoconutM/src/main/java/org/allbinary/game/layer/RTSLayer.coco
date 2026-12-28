@@ -19,6 +19,7 @@ from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide  # NOQA
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer import MultiPlayerGameLayer
 from org.allbinary.game.input.GameInputInterface import GameInputInterface
@@ -317,8 +318,8 @@ class RTSLayer(*java_bases(MultiPlayerGameLayer, TickableInterface, GameInputInt
         if java_predicate(self.buildFrameTimeHelper, "isTimeTNT"):
             self.animationInterface = self.buildAnimationInterface
             self.verticleBuildAnimationInterface.nextFrame()
-            self.hackVerticleBuild += 1
-        self.percentCompleteP = \int(100 * self.hackVerticleBuild / self.BUILD_VALUE)
+            self.hackVerticleBuild = self.hackVerticleBuild + 1 if self.hackVerticleBuild != 2147483647 else -2147483648
+        self.percentCompleteP = java_idiv((_jw if (_jw := 100 * self.hackVerticleBuild) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.BUILD_VALUE)
         self.getHudPaintable().updateInfo()
 
 

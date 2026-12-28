@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 
 
 class OrderStatusEmail:
@@ -64,8 +65,8 @@ class OrderStatusEmail:
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
                 self.logUtil.putF("Order Email", self, "emailStoreAdmin")
-            adminEmailSubject: \str = "Order " + \str(self.orderHistory.getStatus()) + " Attempt"
-            adminEmailTextBody: \str = "Order attempt: " + \str(self.orderHistory.getId()) + " Preprocessing by: " + \str(self.user.getUserName())
+            adminEmailSubject: \str = "Order " + (_js if (_js := self.orderHistory.getStatus()) is not None else "null") + " Attempt"
+            adminEmailTextBody: \str = "Order attempt: " + (_js if (_js := self.orderHistory.getId()) is not None else "null") + " Preprocessing by: " + (_js if (_js := self.user.getUserName()) is not None else "null")
             adminBasicEmailInfo: \BasicEmailInfo = AdminEmailInfo(adminEmailSubject, adminEmailTextBody)
             storeAdminBasicEmailInfo: \BasicEmailInfo = StoreEmailInfo(self.storeFrontInterface, adminEmailSubject, adminEmailTextBody)
             storeAdminEmailInfo: \EmailInfo = \EmailInfo(storeAdminBasicEmailInfo)
@@ -93,8 +94,8 @@ class OrderStatusEmail:
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
                 self.logUtil.putF("Email User", self, "notifyUser()")
-            subject: \str = "Order " + \str(self.orderHistory.getStatus()) + " Attempt"
-            textBody: \str = "Order attempt: " + \str(self.orderHistory.getId()) + " Preprocessing by: " + \str(self.user.getUserName())
+            subject: \str = "Order " + (_js if (_js := self.orderHistory.getStatus()) is not None else "null") + " Attempt"
+            textBody: \str = "Order attempt: " + (_js if (_js := self.orderHistory.getId()) is not None else "null") + " Preprocessing by: " + (_js if (_js := self.user.getUserName()) is not None else "null")
             basicEmailInfo: \BasicEmailInfo = StoreEmailInfo(self.storeFrontInterface, subject, textBody)
             emailInfo: \EmailInfo = \EmailInfo(basicEmailInfo)
             userEmailEventNameData: \UserEmailEventNameData = \UserEmailEventNameData.getInstance(self.orderHistory.getStatus())

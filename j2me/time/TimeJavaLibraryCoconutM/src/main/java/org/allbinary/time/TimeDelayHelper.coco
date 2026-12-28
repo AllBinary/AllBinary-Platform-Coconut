@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 import time
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 
 
 class TimeDelayHelper:
@@ -34,7 +36,7 @@ class TimeDelayHelper:
 
     def isTimeTNT(self) -> bool:
         currentTime: \int = \int(\time.time() * 1000)
-        if currentTime - self.startTime > self.delay:
+        if (_jw if (_jw := currentTime - self.startTime) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000) > self.delay:
             self.startTime = currentTime
             return True
         return False
@@ -42,27 +44,27 @@ class TimeDelayHelper:
 
     def isTimeSinceTNT(self, delay: \int) -> bool:
         currentTime: \int = \int(\time.time() * 1000)
-        if currentTime - self.startTime > delay:
+        if (_jw if (_jw := currentTime - self.startTime) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000) > delay:
             self.startTime = currentTime
             return True
         return False
 
 
-    def isTime(self, currentTime: \int) -> bool:
-        if currentTime - self.startTime > self.delay:
+    def isTime(self, currentTime: \long) -> bool:
+        if (_jw if (_jw := currentTime - self.startTime) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000) > self.delay:
             self.startTime = currentTime
             return True
         return False
 
 
-    def isTimeWithoutReset(self, currentTime: \int) -> bool:
-        if currentTime - self.startTime > self.delay:
+    def isTimeWithoutReset(self, currentTime: \long) -> bool:
+        if (_jw if (_jw := currentTime - self.startTime) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000) > self.delay:
             return True
         return False
 
 
-    def isTimeSince(self, delay: \int, currentTime: \int) -> bool:
-        if currentTime - self.startTime > self.delay:
+    def isTimeSince(self, delay: \int, currentTime: \long) -> bool:
+        if (_jw if (_jw := currentTime - self.startTime) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000) > self.delay:
             self.startTime = currentTime
             return True
         return False
@@ -72,25 +74,25 @@ class TimeDelayHelper:
         return \int(\time.time() * 1000) - self.startTime
 
 
-    def getElapsed(self, currentTime: \int) -> \int:
-        return currentTime - self.startTime
+    def getElapsed(self, currentTime: \long) -> \int:
+        return (_jw if (_jw := currentTime - self.startTime) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
 
 
-    def isElapsed(self, currentTime: \int, \time: \int) -> bool:
+    def isElapsed(self, currentTime: \long, \time: \long) -> bool:
         if self.getElapsed(currentTime) > \time:
             return True
         else:
             return False
 
 
-    def isElapsedTNT(self, \time: \int) -> bool:
+    def isElapsedTNT(self, \time: \long) -> bool:
         if self.getElapsedTNT() > \time:
             return True
         else:
             return False
 
 
-    def setStartTime(self, startTime: \int) -> None:
+    def setStartTime(self, startTime: \long) -> None:
         self.startTime = startTime
 
 
@@ -116,7 +118,7 @@ class TimeDelayHelper:
         return False
 
 
-    def toStringAt(self, currentTime: \int) -> \str:
+    def toStringAt(self, currentTime: \long) -> \str:
         from org.allbinary.logic.string.StringMaker import StringMaker
         from org.allbinary.logic.string.StringUtil import StringUtil
         from org.allbinary.string.CommonLabels import CommonLabels

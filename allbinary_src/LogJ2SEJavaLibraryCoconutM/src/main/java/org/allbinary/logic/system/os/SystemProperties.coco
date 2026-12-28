@@ -16,16 +16,19 @@
 from __future__ import annotations
 
 from java.lang.System import System
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 import os  # NOQA
 import platform  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
-#ActualPlatform
 class SystemProperties:
     instance: \SystemProperties = None
 
     def _init_fields(self) -> None:
+        from org.allbinary.string.CommonStrings import CommonStrings
+        self.commonStrings: \CommonStrings = \CommonStrings.getInstance()
         self.OS_NAME: \str = "os.name"
         self.OS_ARCH: \str = "os.arch"
         self.OS_VERSION: \str = "os.version"
@@ -55,6 +58,77 @@ class SystemProperties:
 
     def getUserHomePath(self) -> \str:
         return System.getProperty(self.USER_HOME)
+
+
+    def getJavaHome(self) -> \str:
+        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
+        from org.allbinary.logic.string.StringUtil import StringUtil
+        try:
+            return System.getProperty("java.java.home")
+        except Exception as e:
+            PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "getJavaHome()", e)
+            return StringUtil.getInstance().NULL_STRING
+
+
+    def getTempDir(self) -> \str:
+        from org.allbinary.logic.communication.log.PreLogUtil import \PreLogUtil
+        from org.allbinary.logic.string.StringUtil import \StringUtil
+        try:
+            return System.getProperty("java.io.tmpdir")
+        except Exception as e:
+            PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "getTempDir()", e)
+            return StringUtil.getInstance().NULL_STRING
+
+
+    def getLibraryPath(self) -> \str:
+        from org.allbinary.logic.communication.log.PreLogUtil import \PreLogUtil
+        from org.allbinary.logic.string.StringUtil import \StringUtil
+        try:
+            return System.getProperty("java.library.path")
+        except Exception as e:
+            PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "getLibraryPath()", e)
+            return StringUtil.getInstance().NULL_STRING
+
+
+    def getClassPath(self) -> \str:
+        from org.allbinary.logic.communication.log.PreLogUtil import \PreLogUtil
+        from org.allbinary.logic.string.StringUtil import \StringUtil
+        try:
+            return System.getProperty("java.class.path")
+        except Exception as e:
+            PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "getClassPath()", e)
+            return StringUtil.getInstance().NULL_STRING
+
+
+    def getUserHome(self) -> \str:
+        from org.allbinary.logic.communication.log.PreLogUtil import \PreLogUtil
+        from org.allbinary.logic.string.StringUtil import \StringUtil
+        try:
+            return System.getProperty("user.home")
+        except Exception as e:
+            PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "getUserHome()", e)
+            return StringUtil.getInstance().NULL_STRING
+
+
+    def getUserDir(self) -> \str:
+        from org.allbinary.logic.communication.log.PreLogUtil import \PreLogUtil
+        from org.allbinary.logic.string.StringUtil import \StringUtil
+        try:
+            return System.getProperty("user.dir")
+        except Exception as e:
+            PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "getUserDir()", e)
+            return StringUtil.getInstance().NULL_STRING
+
+
+    def printUsage(self, anyType: object) -> None:
+        from org.allbinary.logic.string.StringMaker import StringMaker
+        from org.allbinary.string.CommonSeps import CommonSeps
+        print((_js if (_js := \str(StringMaker().append("Usage: java -cp ").append(self.getClassPath()).append(CommonSeps.getInstance().SPACE).append(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(\type(anyType))))) is not None else "null"))
+# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
+# from org.allbinary.logic.string.StringMaker import StringMaker
+# from org.allbinary.logic.string.StringUtil import StringUtil
+# from org.allbinary.string.CommonSeps import CommonSeps
+# from org.allbinary.string.CommonStrings import CommonStrings
 
 
 def _SystemProperties_instance() -> object:

@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_divide  # NOQA
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -41,11 +43,11 @@ class NoDecimalTrigTable:
         from org.allbinary.math.AngleFactory import AngleFactory
         from jsinterop.annotations.JsConstructor import JsConstructor  # NOQA
         \__class__._init_fields(self)
-        TOTAL_ANGLE: \int = \int(\AngleFactory.getInstance().TOTAL_ANGLE)
-        MAX_VALUE: \int = (\int(2147483647))
+        TOTAL_ANGLE: \int = \AngleFactory.getInstance().TOTAL_ANGLE
+        MAX_VALUE: \int = (2147483647)
         self.noDecimalSin = [0] * (TOTAL_ANGLE)
         self.noDecimalCos = [0] * (TOTAL_ANGLE)
-        self.noDecimalTan = [0] * (TOTAL_ANGLE + 1)
+        self.noDecimalTan = [0] * (((((TOTAL_ANGLE + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         self.noDecimalSin[0] = 0
         self.noDecimalSin[1] = 174
         self.noDecimalSin[2] = 348
@@ -1151,12 +1153,12 @@ class NoDecimalTrigTable:
         from org.allbinary.logic.string.StringMaker import StringMaker
         from org.allbinary.string.CommonSeps import CommonSeps
         from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
-        MAX_VALUE: \int = (\int(2147483647))
-        MIN_VALUE: \int = (\int(-2147483648))
-        ratio: \int = (MAX_VALUE - 1)
+        MAX_VALUE: \int = (2147483647)
+        MIN_VALUE: \int = (-2147483648)
+        ratio: \int = ((_jw if (_jw := MAX_VALUE - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000))
         if dy != 0:
             dxl: \int = (dx)
-            ratio = \int(self.SCALE * dxl / dy)
+            ratio = java_ldiv((_jw if (_jw := self.SCALE * dxl) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000), dy)
             if dx <= 0 and dy < 0:
                 ratio = self.mathUtil.abslong(ratio)
         if (dx >= 0 and dy < 0):
@@ -1171,7 +1173,7 @@ class NoDecimalTrigTable:
                 if ratio < self.noDecimalTan[index] and ratio >= self.noDecimalTan[index - 1]:
                     return (((\int(index) + 32768) % 65536 - 32768))
         elif (dx < 0 and dy > 0):
-            for index in range((len(self.noDecimalTan) - 1), 270, -1):
+            for index in range(((_jw if (_jw := len(self.noDecimalTan) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), 270, -1):
                 if ratio < self.noDecimalTan[index]:
                     if ratio >= self.noDecimalTan[index - 1]:
                         return (((\int(index) + 32768) % 65536 - 32768))
@@ -1207,20 +1209,20 @@ class NoDecimalTrigTable:
         TARGET_ANGLE: \str = " Targeting angle: "
         stringMaker: \StringMaker = \StringMaker()
         PreLogUtil.put(\str(stringMaker.append("screenX: ").appendint(screenX).append(" screenY: ").appendint(screenY).append(" targetX: ").appendint(targetX).append(" targetY: ").appendint(targetY)), self, METHOD_NAME)
-        targetX2: \int = -targetX
-        targetY2: \int = -targetY
-        screenX2: \int = -screenX
-        screenY2: \int = -screenY
+        targetX2: \int = (_jw if (_jw := -targetX) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        targetY2: \int = (_jw if (_jw := -targetY) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        screenX2: \int = (_jw if (_jw := -screenX) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        screenY2: \int = (_jw if (_jw := -screenY) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         dx: list[\int] = [0] * (4)
-        dx[0] = (screenX - targetX)
-        dx[1] = (screenX - targetX2)
-        dx[2] = (screenX2 - targetX)
-        dx[3] = (screenX2 - targetX2)
+        dx[0] = ((_jw if (_jw := screenX - targetX) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        dx[1] = ((_jw if (_jw := screenX - targetX2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        dx[2] = ((_jw if (_jw := screenX2 - targetX) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        dx[3] = ((_jw if (_jw := screenX2 - targetX2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         dy: list[\int] = [0] * (4)
-        dy[0] = (screenY - targetY)
-        dy[1] = (screenY - targetY2)
-        dy[2] = (screenY2 - targetY)
-        dy[3] = (screenY2 - targetY2)
+        dy[0] = ((_jw if (_jw := screenY - targetY) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        dy[1] = ((_jw if (_jw := screenY - targetY2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        dy[2] = ((_jw if (_jw := screenY2 - targetY) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        dy[3] = ((_jw if (_jw := screenY2 - targetY2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         angleOfTarget: \int = 0
         angleFactory: \AngleFactory = \AngleFactory.getInstance()
         angle: \Angle = None

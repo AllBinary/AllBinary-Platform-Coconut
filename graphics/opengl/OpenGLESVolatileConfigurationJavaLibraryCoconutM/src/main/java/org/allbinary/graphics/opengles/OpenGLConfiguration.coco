@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,7 +39,7 @@ class OpenGLConfiguration:
     @staticmethod
     def getInstance() -> \OpenGLConfiguration:
         from org.allbinary.logic.NullUtil import NullUtil
-        if OpenGLConfiguration.instance == NullUtil.getInstance().NULL_OBJECT:
+        if OpenGLConfiguration.instance is NullUtil.getInstance().NULL_OBJECT:
             OpenGLConfiguration.instance = OpenGLConfiguration()
         return OpenGLConfiguration.instance
 
@@ -65,13 +67,13 @@ class OpenGLConfiguration:
                 if not (features.isDefault(\OpenGLFeatureFactory.getInstance().OPENGL)):
                     self.logUtil.putF("Turning on OpenGL", self, self.commonStrings.INIT)
                     features.addDefault(\OpenGLFeatureFactory.getInstance().OPENGL)
-                    self.logUtil.putF("Using OpenGL Type Feature: " + str(self.getType()), self, self.commonStrings.INIT)
+                    self.logUtil.putF("Using OpenGL Type Feature: " + java_str(self.getType()), self, self.commonStrings.INIT)
                     features.addDefault(self.getType())
-                    self.logUtil.putF("Using OpenGL ImageColor Feature: " + str(self.getImageColor()), self, self.commonStrings.INIT)
+                    self.logUtil.putF("Using OpenGL ImageColor Feature: " + java_str(self.getImageColor()), self, self.commonStrings.INIT)
                     features.addDefault(self.getImageColor())
-                    self.logUtil.putF("Using OpenGL Color Feature: " + str(self.getColor()), self, self.commonStrings.INIT)
+                    self.logUtil.putF("Using OpenGL Color Feature: " + java_str(self.getColor()), self, self.commonStrings.INIT)
                     features.addDefault(self.getColor())
-                    self.logUtil.putF("Using OpenGL Version Selector Feature: " + str(self.getVersionSelector()), self, self.commonStrings.INIT)
+                    self.logUtil.putF("Using OpenGL Version Selector Feature: " + java_str(self.getVersionSelector()), self, self.commonStrings.INIT)
                     features.addDefault(self.getVersionSelector())
             else:
                 self.logUtil.putF("OpenGL is Off", self, self.commonStrings.INIT)
@@ -89,7 +91,7 @@ class OpenGLConfiguration:
         features: \Features = \Features.getInstance()
         openGLFeatureFactory: \OpenGLFeatureFactory = \OpenGLFeatureFactory.getInstance()
         modified: \bool = False
-        if gameFeature == openGLFeatureFactory.OPENGL:
+        if gameFeature is openGLFeatureFactory.OPENGL:
             if features.isFeature(gameFeature):
                 if not (java_predicate(self, "isOpenGL")):
                     self.setOpenGL(True)
@@ -98,29 +100,29 @@ class OpenGLConfiguration:
                 if java_predicate(self, "isOpenGL"):
                     self.setOpenGL(False)
                     modified = True
-        if gameFeature == openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS or gameFeature == openGLFeatureFactory.OPENGL_AS_GAME_THREAD:
+        if gameFeature is openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS or gameFeature is openGLFeatureFactory.OPENGL_AS_GAME_THREAD:
             if features.isFeature(gameFeature):
-                if gameFeature != self.getType():
+                if gameFeature is not self.getType():
                     self.setType(gameFeature)
                     modified = True
-        if gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444 or gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_565 or gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888:
+        if gameFeature is openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444 or gameFeature is openGLFeatureFactory.IMAGE_COLOR_DEPTH_565 or gameFeature is openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888:
             if features.isFeature(gameFeature):
-                if self.getImageColor() != gameFeature:
+                if self.getImageColor() is not gameFeature:
                     self.setImageColor(gameFeature)
                     if colorLocked:
-                        if gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444:
+                        if gameFeature is openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444:
                             self.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)
-                        elif gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_565:
+                        elif gameFeature is openGLFeatureFactory.IMAGE_COLOR_DEPTH_565:
                             self.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)
-                        elif gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888:
+                        elif gameFeature is openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888:
                             self.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
                     modified = True
-        if gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444 or gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_565 or gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888:
+        if gameFeature is openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444 or gameFeature is openGLFeatureFactory.OPENGL_COLOR_DEPTH_565 or gameFeature is openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888:
             if features.isFeature(gameFeature):
-                if self.getColor() != gameFeature:
+                if self.getColor() is not gameFeature:
                     self.setColor(gameFeature)
                     modified = True
-        if gameFeature == openGLFeatureFactory.OPENGL_AUTO_SELECT or gameFeature == openGLFeatureFactory.OPENGL_MINIMUM:
+        if gameFeature is openGLFeatureFactory.OPENGL_AUTO_SELECT or gameFeature is openGLFeatureFactory.OPENGL_MINIMUM:
             if features.isFeature(gameFeature):
                 self.setVersionSelector(gameFeature)
             modified = True

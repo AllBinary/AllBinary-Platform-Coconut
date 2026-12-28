@@ -15,7 +15,10 @@
 
 from __future__ import annotations
 
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -27,6 +30,7 @@ class SqlConnectionPool:
     def _init_fields(self) -> None:
         from org.allbinary.logic.StdUtil import StdUtil
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        self.lockObject: \object = \object()
         self.logUtil: \LogUtil = \LogUtil.getInstance()
         self.stdUtil: \StdUtil = \StdUtil.getInstance()
         self.connectionHashMap: \HashMap = None
@@ -53,95 +57,89 @@ class SqlConnectionPool:
 
     # throws SQLException
     def get(self, url: \str) -> \Connection:
-        with self._lock:
-            return \__class__.__dict__["_get_unlocked"].__get__(self, \__class__)(url)
-
-    def _get_unlocked(self, url: \str) -> \Connection:
         from org.allbinary.util.BasicArrayList import BasicArrayList
         from org.allbinary.util.BasicArrayListD import BasicArrayListD
         from org.allbinary.logic.string.StringMaker import StringMaker
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        if self.connectionHashMap is None:
-            self.connectionHashMap = self.stdUtil.createHashMap()
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
-                self.logUtil.putF(self.FIRST_NEW_CONNECTION_CREATED + url, self, self.METHOD_GET)
-            return DriverManager.getConnection(url)
-        else:
-            connectionVector: \BasicArrayList = self.connectionHashMap.get(url)
-            if connectionVector is None:
-                connectionVector = BasicArrayListD()
+        with java_monitor(self.lockObject):
+            if self.connectionHashMap is None:
+                self.connectionHashMap = self.stdUtil.createHashMap()
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
-                    stringBuffer: \StringMaker = \StringMaker()
-                    stringBuffer.append(self.FIRST)
-                    stringBuffer.append(self.NEW_CONNECTION_FOR)
-                    stringBuffer.append(url)
-                    stringBuffer.append(self.CREATED)
-                    self.logUtil.putF(\str(stringBuffer), self, self.METHOD_GET)
-                return DriverManager.getConnection(url)
-            elif connectionVector.size() == 0:
-                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
-                    self.logUtil.putF(\str(\StringMaker().append(self.NEW_CONNECTION_FOR).append(url).append(self.CREATED)), self, self.METHOD_GET)
+                    self.logUtil.putF((self.FIRST_NEW_CONNECTION_CREATED if self.FIRST_NEW_CONNECTION_CREATED is not None else "null") + (url if url is not None else "null"), self, self.METHOD_GET)
                 return DriverManager.getConnection(url)
             else:
+                connectionVector: \BasicArrayList = self.connectionHashMap.get(url)
+                if connectionVector is None:
+                    connectionVector = BasicArrayListD()
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
+                        stringBuffer: \StringMaker = \StringMaker()
+                        stringBuffer.append(self.FIRST)
+                        stringBuffer.append(self.NEW_CONNECTION_FOR)
+                        stringBuffer.append(url)
+                        stringBuffer.append(self.CREATED)
+                        self.logUtil.putF(\str(stringBuffer), self, self.METHOD_GET)
+                    return DriverManager.getConnection(url)
+                elif connectionVector.size() == 0:
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
+                        self.logUtil.putF(\str(\StringMaker().append(self.NEW_CONNECTION_FOR).append(url).append(self.CREATED)), self, self.METHOD_GET)
+                    return DriverManager.getConnection(url)
+                else:
+                    stringBuffer: \StringMaker = \StringMaker()
+                    size: \int = connectionVector.size()
+                    for i in range(0, size):
+                        sqlConnection: \Connection = connectionVector.get(i)
+                        if not (java_predicate(sqlConnection, "isClosed")):
+                            connectionVector.remove(sqlConnection)
+                            self.connectionHashMap.put(url, connectionVector)
+                            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
+                                stringBuffer.delete(0, stringBuffer.length())
+                                stringBuffer.append(self.NUMBER_OF_SQL_CONNECTIONS_FOR)
+                                stringBuffer.append(url)
+                                stringBuffer.append(self.IS)
+                                stringBuffer.appendint(connectionVector.size())
+                                self.logUtil.putF((self.NUMBER_OF_SQL_CONNECTION_VECTORS if self.NUMBER_OF_SQL_CONNECTION_VECTORS is not None else "null") + \str(self.connectionHashMap.size()), self, self.METHOD_GET)
+                                self.logUtil.putF(\str(stringBuffer), self, self.METHOD_GET)
+                            return sqlConnection
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
                 stringBuffer: \StringMaker = \StringMaker()
-                size: \int = connectionVector.size()
-                for i in range(0, size):
-                    sqlConnection: \Connection = connectionVector.get(i)
-                    if not (java_predicate(sqlConnection, "isClosed")):
-                        connectionVector.remove(sqlConnection)
-                        self.connectionHashMap.put(url, connectionVector)
-                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
-                            stringBuffer.delete(0, stringBuffer.length())
-                            stringBuffer.append(self.NUMBER_OF_SQL_CONNECTIONS_FOR)
-                            stringBuffer.append(url)
-                            stringBuffer.append(self.IS)
-                            stringBuffer.appendint(connectionVector.size())
-                            self.logUtil.putF(self.NUMBER_OF_SQL_CONNECTION_VECTORS + \str(self.connectionHashMap.size()), self, self.METHOD_GET)
-                            self.logUtil.putF(\str(stringBuffer), self, self.METHOD_GET)
-                        return sqlConnection
-        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
-            stringBuffer: \StringMaker = \StringMaker()
-            stringBuffer.append(self.NEW_CONNECTION_FOR)
-            stringBuffer.append(url)
-            stringBuffer.append(self.CREATED)
-            self.logUtil.putF(\str(stringBuffer), self, self.METHOD_GET)
-        return DriverManager.getConnection(url)
+                stringBuffer.append(self.NEW_CONNECTION_FOR)
+                stringBuffer.append(url)
+                stringBuffer.append(self.CREATED)
+                self.logUtil.putF(\str(stringBuffer), self, self.METHOD_GET)
+            return DriverManager.getConnection(url)
 
 
     # throws SQLException
     def add(self, url: \str, sqlConnection: \Connection) -> None:
-        with self._lock:
-            return \__class__.__dict__["_add_unlocked"].__get__(self, \__class__)(url, sqlConnection)
-
-    def _add_unlocked(self, url: \str, sqlConnection: \Connection) -> None:
         from org.allbinary.util.BasicArrayList import \BasicArrayList
         from org.allbinary.util.BasicArrayListD import \BasicArrayListD
         from org.allbinary.logic.string.StringMaker import \StringMaker
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import \LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
-        if not (java_predicate(sqlConnection, "isClosed")):
-            connectionVector: \BasicArrayList = None
-            if self.connectionHashMap is None:
-                self.connectionHashMap = self.stdUtil.createHashMap()
-                connectionVector = BasicArrayListD()
-                connectionVector.add(sqlConnection)
-            else:
-                connectionVector = self.connectionHashMap.get(url)
-                if connectionVector is None:
+        with java_monitor(self.lockObject):
+            if not (java_predicate(sqlConnection, "isClosed")):
+                connectionVector: \BasicArrayList = None
+                if self.connectionHashMap is None:
+                    self.connectionHashMap = self.stdUtil.createHashMap()
                     connectionVector = BasicArrayListD()
-                connectionVector.add(sqlConnection)
-                self.connectionHashMap.put(url, connectionVector)
+                    connectionVector.add(sqlConnection)
+                else:
+                    connectionVector = self.connectionHashMap.get(url)
+                    if connectionVector is None:
+                        connectionVector = BasicArrayListD()
+                    connectionVector.add(sqlConnection)
+                    self.connectionHashMap.put(url, connectionVector)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
+                    stringBuffer: \StringMaker = \StringMaker()
+                    stringBuffer.append(self.NUMBER_OF_SQL_CONNECTIONS_FOR)
+                    stringBuffer.append(url)
+                    stringBuffer.append(self.IS)
+                    stringBuffer.appendint(connectionVector.size())
+                    self.logUtil.putF((self.NUMBER_OF_SQL_CONNECTION_VECTORS if self.NUMBER_OF_SQL_CONNECTION_VECTORS is not None else "null") + \str(self.connectionHashMap.size()), self, self.METHOD_ADD)
+                    self.logUtil.putF(\str(stringBuffer), self, self.METHOD_ADD)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
-                stringBuffer: \StringMaker = \StringMaker()
-                stringBuffer.append(self.NUMBER_OF_SQL_CONNECTIONS_FOR)
-                stringBuffer.append(url)
-                stringBuffer.append(self.IS)
-                stringBuffer.appendint(connectionVector.size())
-                self.logUtil.putF(self.NUMBER_OF_SQL_CONNECTION_VECTORS + \str(self.connectionHashMap.size()), self, self.METHOD_ADD)
-                self.logUtil.putF(\str(stringBuffer), self, self.METHOD_ADD)
-        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
-            self.logUtil.putF(self.CONNECTION_ALLREADY_CLOSED, self, self.METHOD_ADD)
+                self.logUtil.putF(self.CONNECTION_ALLREADY_CLOSED, self, self.METHOD_ADD)
 # from java.sql.Connection import Connection
 # from java.sql.DriverManager import DriverManager
 # from java.sql.SQLException import SQLException
@@ -155,7 +153,7 @@ class SqlConnectionPool:
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
 
 
-def _SqlConnectionPool_instance() -> object:
+def _SqlConnectionPool_instance() -> \object:
     return SqlConnectionPool()
 
 lazy_static(SqlConnectionPool, "instance", _SqlConnectionPool_instance)

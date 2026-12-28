@@ -15,8 +15,11 @@
 
 from __future__ import annotations
 
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 import threading
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.data.tree.category.CategoryPrivateTree import CategoryPrivateTree
@@ -52,56 +55,50 @@ class CategoryModifierTree(*java_bases(CategoryPrivateTree, CategoryModifierTree
 
 
     def insert(self, parentCategoryInterface: \CategoryInterface, newChildCategoryInterface: \CategoryInterface) -> None:
-        with self._lock:
-            return \__class__.__dict__["_insert_unlocked"].__get__(self, \__class__)(parentCategoryInterface, newChildCategoryInterface)
-
-    def _insert_unlocked(self, parentCategoryInterface: \CategoryInterface, newChildCategoryInterface: \CategoryInterface) -> None:
         from org.allbinary.business.category.CategoryInterface import CategoryInterface
         from org.allbinary.logic.io.path.AbPath import AbPath
         from org.allbinary.logic.string.StringUtil import StringUtil
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import \LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
-        try:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
-                self.logUtil.putF("Inserting", self, "insert()")
-            if java_predicate(parentCategoryInterface, "isValid"):
-                parentCategoryInterface.addChild(newChildCategoryInterface)
-                directoryToBeCreatedAbPath: \AbPath = \AbPath(str(newChildCategoryInterface.getRootFilePath()) + str(newChildCategoryInterface.getPath()), StringUtil.getInstance().EMPTY_STRING)
-                self.directory.create(directoryToBeCreatedAbPath)
+        with java_monitor(self.lockObject):
+            try:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
-                    self.logUtil.putF("Saving", self, "insert()")
-                self.save(parentCategoryInterface)
-                self.save(newChildCategoryInterface)
-            else:
-                raise Exception("Will Not Add Null Category")
-        except Exception as e:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "insert", e)
+                    self.logUtil.putF("Inserting", self, "insert()")
+                if java_predicate(parentCategoryInterface, "isValid"):
+                    parentCategoryInterface.addChild(newChildCategoryInterface)
+                    directoryToBeCreatedAbPath: \AbPath = \AbPath((_js if (_js := str(newChildCategoryInterface.getRootFilePath())) is not None else "null") + (_js if (_js := str(newChildCategoryInterface.getPath())) is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
+                    (getattr(self.directory, "create_j1_1", self.directory.create) if \type(self.directory).__name__ == "Directory" else self.directory.create)(directoryToBeCreatedAbPath)
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+                        self.logUtil.putF("Saving", self, "insert()")
+                    self.save(parentCategoryInterface)
+                    self.save(newChildCategoryInterface)
+                else:
+                    raise Exception("Will Not Add Null Category")
+            except Exception as e:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    self.logUtil.put(self.commonStrings.FAILURE, self, "insert", e)
 
 
     def delete(self, parentCategoryInterface: \CategoryInterface, existingChildCategoryInterface: \CategoryInterface) -> None:
-        with self._lock:
-            return \__class__.__dict__["_delete_unlocked"].__get__(self, \__class__)(parentCategoryInterface, existingChildCategoryInterface)
-
-    def _delete_unlocked(self, parentCategoryInterface: \CategoryInterface, existingChildCategoryInterface: \CategoryInterface) -> None:
         from org.allbinary.business.category.CategoryInterface import \CategoryInterface
         from org.allbinary.logic.io.path.AbPath import \AbPath
         from org.allbinary.logic.string.StringUtil import \StringUtil
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import \LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
-        try:
-            if java_predicate(parentCategoryInterface, "isValid"):
-                parentCategoryInterface.addChild(existingChildCategoryInterface)
-                directoryToBeDeletedAbPath: \AbPath = \AbPath(str(existingChildCategoryInterface.getRootFilePath()) + str(existingChildCategoryInterface.getPath()), StringUtil.getInstance().EMPTY_STRING)
-                self.delete(existingChildCategoryInterface)
-                parentCategoryInterface.removeChild(existingChildCategoryInterface)
-                self.save(parentCategoryInterface)
-                self.directory.remove(directoryToBeDeletedAbPath)
-            else:
-                raise Exception("Will Not Add Null Category")
-        except Exception as e:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
+        with java_monitor(self.lockObject):
+            try:
+                if java_predicate(parentCategoryInterface, "isValid"):
+                    parentCategoryInterface.addChild(existingChildCategoryInterface)
+                    directoryToBeDeletedAbPath: \AbPath = \AbPath((_js if (_js := str(existingChildCategoryInterface.getRootFilePath())) is not None else "null") + (_js if (_js := str(existingChildCategoryInterface.getPath())) is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
+                    self.delete(existingChildCategoryInterface)
+                    parentCategoryInterface.removeChild(existingChildCategoryInterface)
+                    self.save(parentCategoryInterface)
+                    (getattr(self.directory, "remove_j1_1", self.directory.remove) if \type(self.directory).__name__ == "Directory" else self.directory.remove)(directoryToBeDeletedAbPath)
+                else:
+                    raise Exception("Will Not Add Null Category")
+            except Exception as e:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
     _declared_delete = delete
     def delete(self, *args, **kwargs):
         if len(args) + len(kwargs) == 2 and (kwargs or (True and (args[0] is None or any(base.__name__ == "CategoryInterface" for base in \type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "CategoryInterface" for base in \type(args[1]).__mro__)))): return \__class__._declared_delete(self, *args, **kwargs)

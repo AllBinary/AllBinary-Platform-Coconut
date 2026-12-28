@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from org.allbinary.game.displayable.canvas.BasicMenuInputProcessor import BasicMenuInputProcessor
 
 
@@ -92,7 +93,7 @@ class PopupMenuInputProcessor(BasicMenuInputProcessor):
     # throws Exception
     def processMotionInputs(self) -> \int:
         from org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
-        lastIndex: \int = self.motionGestureEventList.size() - 1
+        lastIndex: \int = (_jw if (_jw := self.motionGestureEventList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if lastIndex >= 0:
             motionGestureEvent: \MotionGestureEvent = self.motionGestureEventList.objectArray[lastIndex]
             self.processMotionInput(motionGestureEvent)
@@ -111,7 +112,7 @@ class PopupMenuInputProcessor(BasicMenuInputProcessor):
             return
         touchMotionGestureFactory: \TouchMotionGestureFactory = \TouchMotionGestureFactory.getInstance()
         motionGestureInput: \MotionGestureInput = motionGestureEvent.getMotionGesture()
-        if motionGestureInput == touchMotionGestureFactory.RELEASED:
+        if motionGestureInput is touchMotionGestureFactory.RELEASED:
             point: \GPoint = motionGestureEvent.getCurrentPoint()
             rectPoint: \GPoint = self.rectangle.getPoint()
             if self.rectangleCollisionUtil.isInside(rectPoint.getX(), rectPoint.getY(), self.rectangle.getMaxX() + 20, self.rectangle.getMaxY(), point.getX(), point.getY()):

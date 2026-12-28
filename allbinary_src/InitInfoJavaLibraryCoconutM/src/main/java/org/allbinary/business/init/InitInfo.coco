@@ -15,6 +15,9 @@
 
 from __future__ import annotations
 
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -24,6 +27,7 @@ class InitInfo:
     _lock = threading.RLock()
 
     def _init_fields(self) -> None:
+        self.lockObject: \object = \object()
         self.TESTING: \str = "TESTING"
         self.MAINPATH: \str = "MAINPATH"
         self.TESTHTMLPATH: \str = "TESTHTMLPATH"
@@ -44,50 +48,44 @@ class InitInfo:
 
     # throws InitException
     def set_j0(self) -> None:
-        with self._lock:
-            return \__class__.__dict__["_set_j0_unlocked"].__get__(self, \__class__)()
-
-    def _set_j0_unlocked(self) -> None:
         from org.allbinary.business.init.InitInfoEntity import InitInfoEntity
         from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        try:
-            initInfoEntity: \InitInfoEntity = \InitInfoEntity()
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
-                PreLogUtil.put("created entity", "InitInfo", "set()")
-            if not (initInfoEntity.is_()):
+        with java_monitor(self.lockObject):
+            try:
+                initInfoEntity: \InitInfoEntity = \InitInfoEntity()
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
-                    PreLogUtil.put("adding", "InitInfo", "set()")
-                initInfoEntity.add()
-            else:
-                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
-                    PreLogUtil.put("update", "InitInfo", "set()")
-                initInfoEntity.update()
-            self.hasRead = False
-        except Exception as e:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
-                PreLogUtil.putOE("error", "InitInfo", "set()", e)
+                    PreLogUtil.put("created entity", "InitInfo", "set()")
+                if not (initInfoEntity.is_()):
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
+                        PreLogUtil.put("adding", "InitInfo", "set()")
+                    initInfoEntity.add()
+                else:
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
+                        PreLogUtil.put("update", "InitInfo", "set()")
+                    initInfoEntity.update()
+                self.hasRead = False
+            except Exception as e:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
+                    PreLogUtil.putOE("error", "InitInfo", "set()", e)
 
 
     def set_j1(self, hashMap: \HashMap) -> None:
-        with self._lock:
-            return \__class__.__dict__["_set_j1_unlocked"].__get__(self, \__class__)(hashMap)
-
-    def _set_j1_unlocked(self, hashMap: \HashMap) -> None:
         from java.util.HashMap import HashMap
         from org.allbinary.logic.communication.log.PreLogUtil import \PreLogUtil
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import \LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
         from org.allbinary.logic.io.path.AbPath import AbPath
         from org.allbinary.logic.string.StringUtil import StringUtil
-        try:
-            self.testing = hashMap.get(self.TESTING)
-            self.mainPath = \AbPath(hashMap.get(self.MAINPATH), StringUtil.getInstance().EMPTY_STRING)
-            self.testHtmlPath = \AbPath(hashMap.get(self.TESTHTMLPATH), StringUtil.getInstance().EMPTY_STRING)
-        except Exception as e:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
-                PreLogUtil.putOE("error", "InitInfo", "set()", e)
+        with java_monitor(self.lockObject):
+            try:
+                self.testing = hashMap.get(self.TESTING)
+                self.mainPath = \AbPath(hashMap.get(self.MAINPATH), StringUtil.getInstance().EMPTY_STRING)
+                self.testHtmlPath = \AbPath(hashMap.get(self.TESTHTMLPATH), StringUtil.getInstance().EMPTY_STRING)
+            except Exception as e:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
+                    PreLogUtil.putOE("error", "InitInfo", "set()", e)
 
     def \set(self, *args):
         implementation = \__class__.__dict__.get("set_j" + \str(len(args)))
@@ -96,50 +94,41 @@ class InitInfo:
 
 
     def get(self) -> None:
-        with self._lock:
-            return \__class__.__dict__["_get_unlocked"].__get__(self, \__class__)()
-
-    def _get_unlocked(self) -> None:
         from org.allbinary.business.init.InitInfoEntity import \InitInfoEntity
         from org.allbinary.logic.communication.log.PreLogUtil import \PreLogUtil
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import \LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
-        try:
-            self.testing = None
-            self.mainPath = None
-            self.testHtmlPath = None
-            initInfoEntity: \InitInfoEntity = \InitInfoEntity()
-            initInfoEntity.get()
-        except Exception as e:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
-                PreLogUtil.putOE("error", "InitInfo", "set()", e)
-            return
+        with java_monitor(self.lockObject):
+            try:
+                self.testing = None
+                self.mainPath = None
+                self.testHtmlPath = None
+                initInfoEntity: \InitInfoEntity = \InitInfoEntity()
+                initInfoEntity.get()
+            except Exception as e:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
+                    PreLogUtil.putOE("error", "InitInfo", "set()", e)
+                return
 
 
     def setHasRead(self, value: \bool) -> None:
-        with self._lock:
-            return \__class__.__dict__["_setHasRead_unlocked"].__get__(self, \__class__)(value)
-
-    def _setHasRead_unlocked(self, value: \bool) -> None:
-        self.hasRead = value
+        with java_monitor(self.lockObject):
+            self.hasRead = value
 
 
     def updateIfNeeded(self) -> None:
-        with self._lock:
-            return \__class__.__dict__["_updateIfNeeded_unlocked"].__get__(self, \__class__)()
-
-    def _updateIfNeeded_unlocked(self) -> None:
         from org.allbinary.logic.communication.log.PreLogUtil import \PreLogUtil
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import \LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
-        try:
-            if not (self.hasRead):
-                self.hasRead = True
-                self.get()
-        except Exception as e:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
-                PreLogUtil.putOE("error", "InitInfo", "updateIfNeeded()", e)
-            return
+        with java_monitor(self.lockObject):
+            try:
+                if not (self.hasRead):
+                    self.hasRead = True
+                    self.get()
+            except Exception as e:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
+                    PreLogUtil.putOE("error", "InitInfo", "updateIfNeeded()", e)
+                return
 
 
     def isTesting(self) -> \bool:
@@ -225,7 +214,7 @@ class InitInfo:
 # from org.allbinary.logic.string.StringUtil import StringUtil
 
 
-def _InitInfo_instance() -> object:
+def _InitInfo_instance() -> \object:
     return InitInfo()
 
 lazy_static(InitInfo, "instance", _InitInfo_instance)

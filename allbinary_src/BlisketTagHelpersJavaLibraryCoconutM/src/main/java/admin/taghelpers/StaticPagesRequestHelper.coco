@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.business.context.AbContext import AbContext
 from admin.taghelpers.TagHelperInterface import TagHelperInterface
@@ -79,7 +80,7 @@ class StaticPagesRequestHelper(*java_bases(AbContext, TagHelperInterface)):
                 self.logUtil.putF("Generated Static Pages Notification Email", self, "email")
             storeFrontInterface: \StoreFrontInterface = StoreFrontFactory.getInstance(self.storeName)
             adminEmailSubject: \str = "Generated Static Pages Email Notification"
-            adminEmailTextBody: \str = "Generated static pages for store: " + self.storeName
+            adminEmailTextBody: \str = "Generated static pages for store: " + (self.storeName if self.storeName is not None else "null")
             adminBasicEmailInfo: \BasicEmailInfo = AdminEmailInfo(adminEmailSubject, adminEmailTextBody)
             storeAdminBasicEmailInfo: \BasicEmailInfo = StoreEmailInfo(storeFrontInterface, adminEmailSubject, adminEmailTextBody)
             storeAdminEmailInfo: \EmailInfo = \EmailInfo(storeAdminBasicEmailInfo)
@@ -126,8 +127,8 @@ class StaticPagesRequestHelper(*java_bases(AbContext, TagHelperInterface)):
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
         try:
             storeFrontInterface: \StoreFrontInterface = StoreFrontFactory.getInstance(self.storeName)
-            fromAbPath: \AbPath = \AbPath(storeFrontInterface.getTestHtmlPath() + storeFrontInterface.getStaticPath(), StringUtil.getInstance().EMPTY_STRING)
-            toAbPath: \AbPath = \AbPath(\str(URLGLOBALS.getWebappPath()) + storeFrontInterface.getName() + \str(AbPathData.getInstance().SEPARATOR) + \str(storeFrontInterface.getStaticPath()), StringUtil.getInstance().EMPTY_STRING)
+            fromAbPath: \AbPath = \AbPath((_js if (_js := storeFrontInterface.getTestHtmlPath()) is not None else "null") + (_js if (_js := storeFrontInterface.getStaticPath()) is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
+            toAbPath: \AbPath = \AbPath((_js if (_js := URLGLOBALS.getWebappPath()) is not None else "null") + (_js if (_js := storeFrontInterface.getName()) is not None else "null") + (_js if (_js := AbPathData.getInstance().SEPARATOR) is not None else "null") + (_js if (_js := storeFrontInterface.getStaticPath()) is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
             FileUtil.getInstance().copy(fromAbPath, toAbPath)
             success: \str = "Made Public"
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):

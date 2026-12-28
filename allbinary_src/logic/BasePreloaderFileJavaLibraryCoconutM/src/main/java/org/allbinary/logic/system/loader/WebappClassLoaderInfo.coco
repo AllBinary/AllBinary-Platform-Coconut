@@ -15,12 +15,15 @@
 
 from __future__ import annotations
 
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 import threading
 from java.lang.ClassLoader import ClassLoader
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
 class WebappClassLoaderInfo:
+    CLASS_LOCK_OBJECT: \SynchObject = None
     classLoader: \object = None
     _lock = threading.RLock()
 
@@ -31,24 +34,23 @@ class WebappClassLoaderInfo:
 
     @staticmethod
     def setLoader(classLoader: \ClassLoader) -> None:
-        with WebappClassLoaderInfo._lock:
-            return WebappClassLoaderInfo._setLoader_unlocked(classLoader)
-
-    @staticmethod
-    def _setLoader_unlocked(classLoader: \ClassLoader) -> None:
-        WebappClassLoaderInfo.classLoader = classLoader
+        with java_monitor(WebappClassLoaderInfo.CLASS_LOCK_OBJECT):
+            WebappClassLoaderInfo.classLoader = classLoader
 
 
     @staticmethod
     def getLoader() -> \ClassLoader:
-        with WebappClassLoaderInfo._lock:
-            return WebappClassLoaderInfo._getLoader_unlocked()
-
-    @staticmethod
-    def _getLoader_unlocked() -> \ClassLoader:
-        return WebappClassLoaderInfo.classLoader
+        with java_monitor(WebappClassLoaderInfo.CLASS_LOCK_OBJECT):
+            return WebappClassLoaderInfo.classLoader
 # from org.allbinary.logic.NullUtil import NullUtil
+# from org.allbinary.thread.SynchObject import SynchObject
 
+
+def _WebappClassLoaderInfo_CLASS_LOCK_OBJECT() -> \object:
+    from org.allbinary.thread.SynchObject import SynchObject
+    return \SynchObject()
+
+lazy_static(WebappClassLoaderInfo, "CLASS_LOCK_OBJECT", _WebappClassLoaderInfo_CLASS_LOCK_OBJECT)
 
 def _WebappClassLoaderInfo_classLoader() -> \object:
     from org.allbinary.logic.NullUtil import NullUtil

@@ -18,6 +18,7 @@ from __future__ import annotations
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface import DestroyedEventListenerInterface
 from org.allbinary.game.layer.RTSLayer import RTSLayer
@@ -92,7 +93,7 @@ class AdvancedRTSGameLayer(*java_bases(RTSLayer, DestroyedEventListenerInterface
     def initVisibility(self, rtsPlayerLayerInterface: \RTSPlayerLayerInterface) -> None:
         from org.allbinary.game.GameTypeFactory import GameTypeFactory
         advancedRTSPlayerLayerInterface: \AdvancedRTSPlayerLayerInterface = rtsPlayerLayerInterface
-        if java_predicate(advancedRTSPlayerLayerInterface, "isLocalPlayer") or advancedRTSPlayerLayerInterface.getGameType() == GameTypeFactory.getInstance().BOT:
+        if java_predicate(advancedRTSPlayerLayerInterface, "isLocalPlayer") or advancedRTSPlayerLayerInterface.getGameType() is GameTypeFactory.getInstance().BOT:
             self.setVisible(True)
         else:
             self.setVisible(False)
@@ -152,7 +153,7 @@ class AdvancedRTSGameLayer(*java_bases(RTSLayer, DestroyedEventListenerInterface
 
     def shouldAddWaypointFromBuilding(self) -> bool:
         from org.allbinary.game.layer.NullPathFindingLayer import \NullPathFindingLayer
-        if self.parentLayer != NullPathFindingLayer.NULL_PATH_FINDING_LAYER:
+        if self.parentLayer is not NullPathFindingLayer.NULL_PATH_FINDING_LAYER:
             parentAdvancedRTSGameLayer: \AdvancedRTSGameLayer = self.parentLayer
             if parentAdvancedRTSGameLayer.getType() != 1:
                 return True
@@ -181,7 +182,7 @@ class AdvancedRTSGameLayer(*java_bases(RTSLayer, DestroyedEventListenerInterface
         angleInfo: \AngleInfo = self.getRotationAnimationInterface().getAngleInfoP()
         angle: \int = FrameUtil.getInstance().adjustAngleToFrameAngle(angleInfo.getAngle() + 90)
         gameKeyEventFactory: \GameKeyEventFactory = \GameKeyEventFactory.getInstance()
-        if buildingDirection == DirectionFactory.getInstance().UP:
+        if buildingDirection is DirectionFactory.getInstance().UP:
             self.rtsLayer2LogHelper.buildingAbove(self)
             if angle > 180 and angle < 360:
                 self.rtsLayer2LogHelper.buildingChaseLeft(self, angle)
@@ -193,7 +194,7 @@ class AdvancedRTSGameLayer(*java_bases(RTSLayer, DestroyedEventListenerInterface
                 self.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(self, Canvas.RIGHT))
                 if angle >= 170:
                     return True
-        elif buildingDirection == DirectionFactory.getInstance().DOWN:
+        elif buildingDirection is DirectionFactory.getInstance().DOWN:
             self.rtsLayer2LogHelper.buildingDown(self)
             if angle > 180 and angle < 360:
                 self.rtsLayer2LogHelper.buildingChaseLeft(self, angle)
@@ -205,7 +206,7 @@ class AdvancedRTSGameLayer(*java_bases(RTSLayer, DestroyedEventListenerInterface
                 self.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(self, Canvas.LEFT))
                 if angle < 45:
                     return True
-        elif buildingDirection == DirectionFactory.getInstance().LEFT:
+        elif buildingDirection is DirectionFactory.getInstance().LEFT:
             self.rtsLayer2LogHelper.buildingLeft()
             if angle > 90 and angle < 270:
                 self.rtsLayer2LogHelper.buildingChaseDown(self, angle)
@@ -217,7 +218,7 @@ class AdvancedRTSGameLayer(*java_bases(RTSLayer, DestroyedEventListenerInterface
                 self.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(self, Canvas.RIGHT))
                 if angle > 45:
                     return True
-        elif buildingDirection == DirectionFactory.getInstance().RIGHT:
+        elif buildingDirection is DirectionFactory.getInstance().RIGHT:
             self.rtsLayer2LogHelper.buildingRight()
             if angle > 90 and angle < 270:
                 self.rtsLayer2LogHelper.buildingChaseDown(self, angle)

@@ -1,0 +1,4 @@
+# java module LogJ2MEJavaLibrary
+junit
+CommonJavaLibrary
+J2MEExceptionLibrary

@@ -1,0 +1,7 @@
+# java module GraphicsBasicImageJavaLibrary
+junit
+LoggingJ2MEAll
+Log
+CommonJavaLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary

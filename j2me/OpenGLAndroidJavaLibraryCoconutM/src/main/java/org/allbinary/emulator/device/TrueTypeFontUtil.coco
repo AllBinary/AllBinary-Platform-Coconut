@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 from org.allbinary.emulator.device.TrueTypeFontUtilBase import TrueTypeFontUtilBase
 
@@ -63,7 +64,7 @@ class TrueTypeFontUtil(TrueTypeFontUtilBase):
         try:
             commonStrings: \CommonStrings = \CommonStrings.getInstance()
             file: \File = ResourceUtil.getInstance().getContext().getFilesDir()
-            path: \str = file.getAbsolutePath() + CanvasStrings.getInstance().FONT_ATLAS
+            path: \str = java_str(file.getAbsolutePath()) + (_js if (_js := CanvasStrings.getInstance().FONT_ATLAS) is not None else "null")
             self.logUtil.putF(path, self, commonStrings.CONSTRUCTOR)
             fos: \FileOutputStream = \FileOutputStream(path)
             bitmap: \Bitmap = (self.fontImage.openGLBitmap.getImage()).getBitmap()
@@ -84,52 +85,52 @@ class TrueTypeFontUtil(TrueTypeFontUtilBase):
         from org.allbinary.graphics.color.BasicColor import BasicColor
         from org.allbinary.image.opengles.OpenGLESImage import \OpenGLESImage
         from org.microemu.android.device.AndroidImmutableImage import AndroidImmutableImage
-        if self.fontImage == \OpenGLESImage.NULL_OPENGL_IMAGE:
-            cellsPerRow2: \int = self.CELLS_PER_ROW * 2
-            cellsPerRow3: \int = self.CELLS_PER_ROW * 3
-            cellsPerRow4: \int = self.CELLS_PER_ROW * 4
-            cellsPerRow5: \int = self.CELLS_PER_ROW * 5
-            cellsPerRow6: \int = self.CELLS_PER_ROW * 6
-            cellsPerRow7: \int = self.CELLS_PER_ROW * 7
+        if self.fontImage is \OpenGLESImage.NULL_OPENGL_IMAGE:
+            cellsPerRow2: \int = (_jw if (_jw := self.CELLS_PER_ROW * 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            cellsPerRow3: \int = (_jw if (_jw := self.CELLS_PER_ROW * 3) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            cellsPerRow4: \int = (_jw if (_jw := self.CELLS_PER_ROW * 4) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            cellsPerRow5: \int = (_jw if (_jw := self.CELLS_PER_ROW * 5) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            cellsPerRow6: \int = (_jw if (_jw := self.CELLS_PER_ROW * 6) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            cellsPerRow7: \int = (_jw if (_jw := self.CELLS_PER_ROW * 7) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             typeface: \Typeface = \Typeface.DEFAULT
-            textureSize: \int = self.getAsTextureSize(self.CELLS_PER_ROW * cellSize)
+            textureSize: \int = self.getAsTextureSize((_jw if (_jw := self.CELLS_PER_ROW * cellSize) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             bitmap: \Bitmap = \Bitmap.createBitmap(textureSize, textureSize, \Bitmap.Config.ARGB_8888)
             canvas: \Canvas = \Canvas(bitmap)
             paint: \Paint = \Paint()
             paint.setTypeface(typeface)
             paint.setTextSize(float(self.realFontSize))
-            paint.setAlpha(\int(basicColor.alpha))
+            paint.setAlpha(basicColor.alpha)
             paint.setColor(\int(basicColor))
             biggestHeight: \int = 0
             bounds: \Rect = \Rect()
             x: \int = 0
             y: \int = 0
             for index in range(0, self.size):
-                self.characterArray[0] = self.pattern.charAt(index)
+                self.characterArray.__setitem__(0, self.pattern[index])
                 paint.getTextBounds(self.characterArray, 0, 1, bounds)
                 self._characterWidth[index] = bounds.right
                 if bounds.bottom - bounds.top > biggestHeight:
                     biggestHeight = bounds.bottom - bounds.top
-                x = (index % self.CELLS_PER_ROW) * cellSize
-                x += (\int(cellSize) >> (\int(1) & 31))
-                x -= (self._characterWidth[index] >> 1)
+                x = (_jw if (_jw := (java_irem(index, self.CELLS_PER_ROW)) * cellSize) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                x = (_jw if (_jw := x + (\int(cellSize) >> (\int(1) & 31))) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                x = (_jw if (_jw := x - (\int(self._characterWidth[index]) >> (\int(1) & 31))) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 y = 0
                 if index >= self.CELLS_PER_ROW:
-                    y += cellSize
+                    y = (_jw if (_jw := y + cellSize) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if index >= cellsPerRow2:
-                    y += cellSize
+                    y = (_jw if (_jw := y + cellSize) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if index >= cellsPerRow3:
-                    y += cellSize
+                    y = (_jw if (_jw := y + cellSize) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if index >= cellsPerRow4:
-                    y += cellSize
+                    y = (_jw if (_jw := y + cellSize) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if index >= cellsPerRow5:
-                    y += cellSize
+                    y = (_jw if (_jw := y + cellSize) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if index >= cellsPerRow6:
-                    y += cellSize
+                    y = (_jw if (_jw := y + cellSize) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if index >= cellsPerRow7:
-                    y += cellSize
-                y += cellSize
-                y -= (\int(cellSize) >> (\int(2) & 31))
+                    y = (_jw if (_jw := y + cellSize) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                y = (_jw if (_jw := y + cellSize) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                y = (_jw if (_jw := y - (\int(cellSize) >> (\int(2) & 31))) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 canvas.drawText(self.characterArray, 0, 1, float(x) - 3.0, float(y) - 6.0, paint)
             canvas.save()
             \image: \Image = AndroidImmutableImage.create(bitmap)
@@ -150,7 +151,7 @@ class TrueTypeFontUtil(TrueTypeFontUtilBase):
         paint.setARGB(255, 255, 255, 255)
         bounds: \Rect = \Rect()
         for index in range(0, self.size):
-            self.characterArray[0] = self.pattern.charAt(index)
+            self.characterArray.__setitem__(0, self.pattern[index])
             paint.getTextBounds(self.characterArray, 0, 1, bounds)
             if index < self.lastCapIndex:
                 if self.characterArray[0] == '1':
@@ -186,7 +187,7 @@ class TrueTypeFontUtil(TrueTypeFontUtilBase):
                     self._characterWidth[index] = bounds.right - 7
                 else:
                     self._characterWidth[index] = bounds.right
-        self._characterWidth[0] = (\int(fontSize) >> (\int(1) & 31)) - 2
+        self._characterWidth[0] = (_jw if (_jw := (\int(fontSize) >> (\int(1) & 31)) - 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         return self._characterWidth
 # from java.io.File import File
 # from java.io.FileOutputStream import FileOutputStream

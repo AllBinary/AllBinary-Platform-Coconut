@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 from org.allbinary.game.input.AndroidAPI9KeyFactory import AndroidAPI9KeyFactory
 
@@ -16,7 +17,7 @@ class AndroidAPI12KeyFactory(AndroidAPI9KeyFactory):
     @staticmethod
     def getAPI12Instance() -> \AndroidAPI12KeyFactory:
         from org.allbinary.logic.NullUtil import NullUtil
-        if AndroidAPI12KeyFactory.instance12 == NullUtil.getInstance().NULL_OBJECT:
+        if AndroidAPI12KeyFactory.instance12 is NullUtil.getInstance().NULL_OBJECT:
             AndroidAPI12KeyFactory.instance12 = AndroidAPI12KeyFactory()
         return AndroidAPI12KeyFactory.instance12
 

@@ -17,6 +17,9 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
+from java.lang.JavaRuntimeStatic import java_index_of, java_trim, \java_new_string, java_string_call, java_parse_int  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.input.automation.actions.script.condition.BasicProfileActionScriptCondition import BasicProfileActionScriptCondition
 from org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionInterface import ColorAtActionScriptConditionInterface
@@ -70,30 +73,30 @@ class ColorAtActionScriptCondition(*java_bases(BasicProfileActionScriptCondition
             nodeList: \NodeList = actionNode.getChildNodes()
             for index in range(0, nodeList.getLength()):
                 childNode: \Node = nodeList.item(index)
-                if childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.LOCATION_X) == 0:
+                if java_compare_to(childNode.getNodeName(), ColorAtActionScriptConditionData.LOCATION_X) == 0:
                     locationX: \str = DomNodeHelper.getTextNodeValue(childNode)
-                    self.point.x = \str(locationX)
-                elif childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.LOCATION_Y) == 0:
+                    setattr(self.point, "x", \int(locationX))
+                elif java_compare_to(childNode.getNodeName(), ColorAtActionScriptConditionData.LOCATION_Y) == 0:
                     locationY: \str = DomNodeHelper.getTextNodeValue(childNode)
-                    self.point.y = \str(locationY)
-                elif childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.MIN_RED) == 0:
+                    setattr(self.point, "y", \int(locationY))
+                elif java_compare_to(childNode.getNodeName(), ColorAtActionScriptConditionData.MIN_RED) == 0:
                     \string: \str = DomNodeHelper.getTextNodeValue(childNode)
-                    self.getColorRangeInterface().setMinRed(\str(\string))
-                elif childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.MAX_RED) == 0:
+                    self.getColorRangeInterface().setMinRed(\int(\string))
+                elif java_compare_to(childNode.getNodeName(), ColorAtActionScriptConditionData.MAX_RED) == 0:
                     \string: \str = DomNodeHelper.getTextNodeValue(childNode)
-                    self.getColorRangeInterface().setMaxRed(\str(\string))
-                elif childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.MIN_GREEN) == 0:
+                    self.getColorRangeInterface().setMaxRed(\int(\string))
+                elif java_compare_to(childNode.getNodeName(), ColorAtActionScriptConditionData.MIN_GREEN) == 0:
                     \string: \str = DomNodeHelper.getTextNodeValue(childNode)
-                    self.getColorRangeInterface().setMinGreen(\str(\string))
-                elif childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.MAX_GREEN) == 0:
+                    self.getColorRangeInterface().setMinGreen(\int(\string))
+                elif java_compare_to(childNode.getNodeName(), ColorAtActionScriptConditionData.MAX_GREEN) == 0:
                     \string: \str = DomNodeHelper.getTextNodeValue(childNode)
-                    self.getColorRangeInterface().setMaxGreen(\str(\string))
-                elif childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.MIN_BLUE) == 0:
+                    self.getColorRangeInterface().setMaxGreen(\int(\string))
+                elif java_compare_to(childNode.getNodeName(), ColorAtActionScriptConditionData.MIN_BLUE) == 0:
                     \string: \str = DomNodeHelper.getTextNodeValue(childNode)
-                    self.getColorRangeInterface().setMinBlue(\str(\string))
-                elif childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.MAX_BLUE) == 0:
+                    self.getColorRangeInterface().setMinBlue(\int(\string))
+                elif java_compare_to(childNode.getNodeName(), ColorAtActionScriptConditionData.MAX_BLUE) == 0:
                     \string: \str = DomNodeHelper.getTextNodeValue(childNode)
-                    self.getColorRangeInterface().setMaxBlue(\str(\string))
+                    self.getColorRangeInterface().setMaxBlue(\int(\string))
         else:
             raise Exception("Color At Action Script Condition Node Null")
         self.init()
@@ -136,15 +139,15 @@ class ColorAtActionScriptCondition(*java_bases(BasicProfileActionScriptCondition
         from java.util.HashMap import HashMap
         from org.allbinary.logic.StdUtil import StdUtil
         hashMap: \HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(ColorAtActionScriptConditionData.LOCATION_X, \str(self.getPoint().x))
-        hashMap.put(ColorAtActionScriptConditionData.LOCATION_Y, \str(self.getPoint().y))
-        hashMap.put(ColorAtActionScriptConditionData.MIN_RED, \str(self.getColorRangeInterface().getMinRed()))
-        hashMap.put(ColorAtActionScriptConditionData.MAX_RED, \str(self.getColorRangeInterface().getMaxRed()))
-        hashMap.put(ColorAtActionScriptConditionData.MIN_GREEN, \str(self.getColorRangeInterface().getMinGreen()))
-        hashMap.put(ColorAtActionScriptConditionData.MAX_GREEN, \str(self.getColorRangeInterface().getMaxGreen()))
-        hashMap.put(ColorAtActionScriptConditionData.MIN_BLUE, \str(self.getColorRangeInterface().getMinBlue()))
-        hashMap.put(ColorAtActionScriptConditionData.MAX_BLUE, \str(self.getColorRangeInterface().getMaxBlue()))
-        self.logUtil.putF("HashMap: " + \str(hashMap), self, "toHashMap()")
+        hashMap.put(ColorAtActionScriptConditionData.LOCATION_X, java_str(self.getPoint().x))
+        hashMap.put(ColorAtActionScriptConditionData.LOCATION_Y, java_str(self.getPoint().y))
+        hashMap.put(ColorAtActionScriptConditionData.MIN_RED, java_str(self.getColorRangeInterface().getMinRed()))
+        hashMap.put(ColorAtActionScriptConditionData.MAX_RED, java_str(self.getColorRangeInterface().getMaxRed()))
+        hashMap.put(ColorAtActionScriptConditionData.MIN_GREEN, java_str(self.getColorRangeInterface().getMinGreen()))
+        hashMap.put(ColorAtActionScriptConditionData.MAX_GREEN, java_str(self.getColorRangeInterface().getMaxGreen()))
+        hashMap.put(ColorAtActionScriptConditionData.MIN_BLUE, java_str(self.getColorRangeInterface().getMinBlue()))
+        hashMap.put(ColorAtActionScriptConditionData.MAX_BLUE, java_str(self.getColorRangeInterface().getMaxBlue()))
+        self.logUtil.putF("HashMap: " + (_js if (_js := \str(hashMap)) is not None else "null"), self, "toHashMap()")
         return hashMap
 
 
@@ -155,21 +158,21 @@ class ColorAtActionScriptCondition(*java_bases(BasicProfileActionScriptCondition
         from org.w3c.dom.Document import Document
         from org.w3c.dom.Node import \Node
         node: \Node = java_super_call(super(), "toXmlNode", document)
-        node.appendChild(ModDomHelper.createNodeWithValueNodes(document, ColorAtActionScriptConditionData.NAME, self.toHashMap()))
+        node.appendChild(getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, ColorAtActionScriptConditionData.NAME, self.toHashMap()))
         return node
 
 
     # throws Exception
-    def shouldProcess(self, frame: \int) -> bool:
+    def shouldProcess(self, frame: \long) -> bool:
         from org.allbinary.graphics.color.ColorCacheFactory import ColorCacheFactory
         from org.allbinary.graphics.color.ColorCacheable import ColorCacheable
         from org.allbinary.input.media.image.capture.CapturedBufferedImagesCacheSingleton import CapturedBufferedImagesCacheSingleton
         from org.allbinary.logic.util.cache.AutomaticCacheInterface import AutomaticCacheInterface
         from org.allbinary.media.image.cache.BufferedImageFrameCacheable import BufferedImageFrameCacheable
-        capturedBufferedImageCacheable: \BufferedImageFrameCacheable = (CapturedBufferedImagesCacheSingleton.getInstance()).get(\str(frame))
+        capturedBufferedImageCacheable: \BufferedImageFrameCacheable = (CapturedBufferedImagesCacheSingleton.getInstance()).get((frame))
         bufferedImage: \BufferedImage = capturedBufferedImageCacheable.getBufferedImage()
         automaticCacheInterface: \AutomaticCacheInterface = ColorCacheFactory.getInstance()
-        colorInteger: \int = \str(bufferedImage.getRGB(self.getPoint().x, self.getPoint().y))
+        colorInteger: \int = \int(bufferedImage.getRGB(self.getPoint().x, self.getPoint().y))
         colorCacheable: \ColorCacheable = automaticCacheInterface.get(colorInteger)
         \color: \Color = colorCacheable.getColor()
         if self.colorRangeInterface.isInRange(\color):

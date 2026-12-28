@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_divide  # NOQA
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -40,13 +41,13 @@ class AnimationFactoryImageScaleUtil:
         from javax.microedition.lcdui.Image import Image
         scaledImage: \Image = None
         if scaleWidth != 0 and scaleHeight != 0:
-            scaleX: \float = (\float(scaleWidth)) / (\float(width))
-            scaleY: \float = (\float(scaleHeight)) / (\float(height))
+            scaleX: \float = java_fdiv((\float(scaleWidth)), (\float(width)))
+            scaleY: \float = java_fdiv((\float(scaleHeight)), (\float(height)))
             if (scaleX == 1.0 and scaleY == 1.0) or (scaleX == 0.0 or scaleY == 0.0):
                 scaledImage = \image
             else:
-                scaledWidth: \int = \int((scaleX * \float(width)))
-                scaledHeight: \int = \int((scaleY * \float(height)))
+                scaledWidth: \int = java_d2i((scaleX * \float(width)))
+                scaledHeight: \int = java_d2i((scaleY * \float(height)))
                 scaledImage = self.imageScaleUtil.scale(\image, scaledWidth, scaledHeight)
         else:
             scaledImage = \image
@@ -61,13 +62,13 @@ class AnimationFactoryImageScaleUtil:
         scaleProperties: \ScaleProperties = baseImageAnimationFactory.getScalePropertiesP()
         if scaleProperties.scaleWidth != 0 and scaleProperties.scaleHeight != 0:
             animationFactoryInitializationVisitor: \AnimationFactoryInitializationVisitor = baseImageAnimationFactory.getAnimationFactoryInitializationVisitorP()
-            scaleX: \float = (\float(scaleProperties.scaleWidth)) / (\float(animationFactoryInitializationVisitor.width))
-            scaleY: \float = (\float(scaleProperties.scaleHeight)) / (\float(animationFactoryInitializationVisitor.height))
+            scaleX: \float = java_fdiv((\float(scaleProperties.scaleWidth)), (\float(animationFactoryInitializationVisitor.width)))
+            scaleY: \float = java_fdiv((\float(scaleProperties.scaleHeight)), (\float(animationFactoryInitializationVisitor.height)))
             if (scaleX == 1.0 and scaleY == 1.0) or (scaleX == 0.0 or scaleY == 0.0):
                 pass
             else:
-                animationFactoryInitializationVisitor.dx = \int((animationFactoryInitializationVisitor.originalDx * scaleX))
-                animationFactoryInitializationVisitor.dy = \int((animationFactoryInitializationVisitor.originalDy * scaleY))
+                animationFactoryInitializationVisitor.dx = java_d2i((\float(animationFactoryInitializationVisitor.originalDx) * scaleX))
+                animationFactoryInitializationVisitor.dy = java_d2i((\float(animationFactoryInitializationVisitor.originalDy) * scaleY))
         else:
             pass
 # from javax.microedition.lcdui.Image import Image

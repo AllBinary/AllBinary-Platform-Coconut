@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 
 
 class BasicProbabilityAIDataFactory:
@@ -26,30 +27,30 @@ class BasicProbabilityAIDataFactory:
         from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
         from org.allbinary.time.NoTimeDelayHelper import NoTimeDelayHelper
         from org.allbinary.util.ABHashtable import ABHashtable
-        likelyhoodIntegerArray: list[list[int]] = [[None] * (2) for _ in range(Canvas.KEY_NUM9 + 1)]
+        likelyhoodIntegerArray: list[list[int]] = [[None] * (2) for _ in range(((((Canvas.KEY_NUM9 + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))]
         smallIntegerSingletonFactory: \SmallIntegerSingletonFactory = \SmallIntegerSingletonFactory.getInstance()
-        likelyhoodIntegerArray[Canvas.UP][0] = smallIntegerSingletonFactory.getAt(0)
-        likelyhoodIntegerArray[Canvas.UP][1] = smallIntegerSingletonFactory.getAt(10)
-        likelyhoodIntegerArray[Canvas.DOWN][0] = smallIntegerSingletonFactory.getAt(10)
-        likelyhoodIntegerArray[Canvas.DOWN][1] = smallIntegerSingletonFactory.getAt(14)
-        likelyhoodIntegerArray[Canvas.LEFT][0] = smallIntegerSingletonFactory.getAt(14)
-        likelyhoodIntegerArray[Canvas.LEFT][1] = smallIntegerSingletonFactory.getAt(18)
-        likelyhoodIntegerArray[Canvas.RIGHT][0] = smallIntegerSingletonFactory.getAt(18)
-        likelyhoodIntegerArray[Canvas.RIGHT][1] = smallIntegerSingletonFactory.getAt(22)
-        likelyhoodIntegerArray[Canvas.KEY_NUM7][0] = smallIntegerSingletonFactory.getAt(22)
-        likelyhoodIntegerArray[Canvas.KEY_NUM7][1] = smallIntegerSingletonFactory.getAt(26)
-        likelyhoodIntegerArray[Canvas.KEY_NUM9][0] = smallIntegerSingletonFactory.getAt(26)
-        likelyhoodIntegerArray[Canvas.KEY_NUM9][1] = smallIntegerSingletonFactory.getAt(30)
-        likelyhoodIntegerArray[Canvas.KEY_NUM1][0] = smallIntegerSingletonFactory.getAt(30)
-        likelyhoodIntegerArray[Canvas.KEY_NUM1][1] = smallIntegerSingletonFactory.getAt(40)
-        repeatLikelyhoodIntegerArray: list[int] = [None] * (Canvas.KEY_NUM9 + 1)
-        repeatLikelyhoodIntegerArray[Canvas.UP] = smallIntegerSingletonFactory.getAt(0)
-        repeatLikelyhoodIntegerArray[Canvas.DOWN] = smallIntegerSingletonFactory.getAt(0)
-        repeatLikelyhoodIntegerArray[Canvas.LEFT] = smallIntegerSingletonFactory.getAt(0)
-        repeatLikelyhoodIntegerArray[Canvas.RIGHT] = smallIntegerSingletonFactory.getAt(0)
-        repeatLikelyhoodIntegerArray[Canvas.KEY_NUM7] = smallIntegerSingletonFactory.getAt(0)
-        repeatLikelyhoodIntegerArray[Canvas.KEY_NUM9] = smallIntegerSingletonFactory.getAt(0)
-        repeatLikelyhoodIntegerArray[Canvas.KEY_NUM1] = smallIntegerSingletonFactory.getAt(10)
+        likelyhoodIntegerArray[Canvas.UP].__setitem__(0, smallIntegerSingletonFactory.getAt(0))
+        likelyhoodIntegerArray[Canvas.UP].__setitem__(1, smallIntegerSingletonFactory.getAt(10))
+        likelyhoodIntegerArray[Canvas.DOWN].__setitem__(0, smallIntegerSingletonFactory.getAt(10))
+        likelyhoodIntegerArray[Canvas.DOWN].__setitem__(1, smallIntegerSingletonFactory.getAt(14))
+        likelyhoodIntegerArray[Canvas.LEFT].__setitem__(0, smallIntegerSingletonFactory.getAt(14))
+        likelyhoodIntegerArray[Canvas.LEFT].__setitem__(1, smallIntegerSingletonFactory.getAt(18))
+        likelyhoodIntegerArray[Canvas.RIGHT].__setitem__(0, smallIntegerSingletonFactory.getAt(18))
+        likelyhoodIntegerArray[Canvas.RIGHT].__setitem__(1, smallIntegerSingletonFactory.getAt(22))
+        likelyhoodIntegerArray[Canvas.KEY_NUM7].__setitem__(0, smallIntegerSingletonFactory.getAt(22))
+        likelyhoodIntegerArray[Canvas.KEY_NUM7].__setitem__(1, smallIntegerSingletonFactory.getAt(26))
+        likelyhoodIntegerArray[Canvas.KEY_NUM9].__setitem__(0, smallIntegerSingletonFactory.getAt(26))
+        likelyhoodIntegerArray[Canvas.KEY_NUM9].__setitem__(1, smallIntegerSingletonFactory.getAt(30))
+        likelyhoodIntegerArray[Canvas.KEY_NUM1].__setitem__(0, smallIntegerSingletonFactory.getAt(30))
+        likelyhoodIntegerArray[Canvas.KEY_NUM1].__setitem__(1, smallIntegerSingletonFactory.getAt(40))
+        repeatLikelyhoodIntegerArray: list[int] = [None] * (((((Canvas.KEY_NUM9 + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        repeatLikelyhoodIntegerArray.__setitem__(Canvas.UP, smallIntegerSingletonFactory.getAt(0))
+        repeatLikelyhoodIntegerArray.__setitem__(Canvas.DOWN, smallIntegerSingletonFactory.getAt(0))
+        repeatLikelyhoodIntegerArray.__setitem__(Canvas.LEFT, smallIntegerSingletonFactory.getAt(0))
+        repeatLikelyhoodIntegerArray.__setitem__(Canvas.RIGHT, smallIntegerSingletonFactory.getAt(0))
+        repeatLikelyhoodIntegerArray.__setitem__(Canvas.KEY_NUM7, smallIntegerSingletonFactory.getAt(0))
+        repeatLikelyhoodIntegerArray.__setitem__(Canvas.KEY_NUM9, smallIntegerSingletonFactory.getAt(0))
+        repeatLikelyhoodIntegerArray.__setitem__(Canvas.KEY_NUM1, smallIntegerSingletonFactory.getAt(10))
         inputProbability: \InputProbability = \InputProbability(likelyhoodIntegerArray, repeatLikelyhoodIntegerArray, 42, NoTimeDelayHelper.SINGLETON)
         return inputProbability.toHashtable()
 # from javax.microedition.lcdui.Canvas import Canvas

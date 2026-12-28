@@ -16,6 +16,9 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
+from java.lang.JavaRuntimeStatic import java_index_of, java_trim, \java_new_string, java_string_call, java_parse_int  # NOQA
 from org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient import XmlRpcAbeClient
 
 
@@ -57,28 +60,28 @@ class XmlRpcAbeLicenseRetrievalClient(XmlRpcAbeClient):
             stringBuffer.appendint(int(self.getServer()))
             stringBuffer.append(self.SEP)
             stringBuffer.append(server)
-            self.logUtil.putF(\str(CommonLabels.getInstance().START_LABEL) + \str(stringBuffer), self, self.commonStrings.GET)
+            self.logUtil.putF((_js if (_js := CommonLabels.getInstance().START_LABEL) is not None else "null") + (_js if (_js := \str(stringBuffer)) is not None else "null"), self, self.commonStrings.GET)
             param: \BasicArrayList = BasicArrayListD()
             xmlRpcClient: \XmlRpcClient = \XmlRpcClient(server)
             self.setClient(xmlRpcClient)
             xmlRpcClient.setBasicAuthentication(StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING)
             hashtable: \ABHashtable[\object, \object] = self.getClientInfo().toHashtable()
-            self.logUtil.putF(\str(self.CLIENT_INFO) + \str(hashtable), self, self.commonStrings.GET)
+            self.logUtil.putF((self.CLIENT_INFO if self.CLIENT_INFO is not None else "null") + (_js if (_js := \str(hashtable)) is not None else "null"), self, self.commonStrings.GET)
             param.add(hashtable)
             result: \object = xmlRpcClient.executeWithCrypt(self.getRemoteMethod(), param, cryptInterface)
-            self.logUtil.putF(\str(self.RESULT) + \str(result), self, self.commonStrings.GET)
+            self.logUtil.putF((self.RESULT if self.RESULT is not None else "null") + (_js if (_js := \str(result)) is not None else "null"), self, self.commonStrings.GET)
             resultHashtable: \ABHashtable[\object, \object] = result
             if not (AbeClientLicense.hasRequiredKeys(resultHashtable)):
                 self.logUtil.putF(self.INVALID, self, self.commonStrings.GET)
                 return self.tryAnother(anyType)
             abeLicenseInterface: \AbeLicenseInterface = AbeClientLicense(resultHashtable)
-            self.logUtil.putF(\str(self.commonStrings.END) + \str(stringBuffer), self, self.commonStrings.GET)
+            self.logUtil.putF((self.commonStrings.END if self.commonStrings.END is not None else "null") + (_js if (_js := \str(stringBuffer)) is not None else "null"), self, self.commonStrings.GET)
             self.isOnline = True
             return abeLicenseInterface
         except OSError as e:
             self.logUtil.put(self.EXCEPTION_IN_CLIENT, self, self.commonStrings.GET, e)
-            self.logUtil.putF(self.TRYING_OTHER_SERVERS + ExceptionUtil.getInstance().getStackTrace(e), self, self.commonStrings.GET)
-            if not (\str(e).startsWith(self.HOST_NOT_RESOLVED)):
+            self.logUtil.putF((self.TRYING_OTHER_SERVERS if self.TRYING_OTHER_SERVERS is not None else "null") + (_js if (_js := ExceptionUtil.getInstance().getStackTrace(e)) is not None else "null"), self, self.commonStrings.GET)
+            if not (\str(e).startswith(self.HOST_NOT_RESOLVED)):
                 return self.tryAnother(anyType)
             else:
                 self.isOnline = False

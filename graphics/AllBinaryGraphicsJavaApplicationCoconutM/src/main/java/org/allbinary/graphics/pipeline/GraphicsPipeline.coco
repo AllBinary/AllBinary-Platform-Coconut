@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import math
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from org.allbinary.graphics.pipeline.BasicGraphicsPipeline import BasicGraphicsPipeline
 
 
@@ -41,7 +42,7 @@ class GraphicsPipeline(BasicGraphicsPipeline):
             secondPoint: \GPoint = self.pointBasicArrayList.get(index)
             secondX: \float = (secondPoint.getX() * math.cos(aTheta)) - (secondPoint.getY() * math.sin(aTheta))
             secondY: \float = (secondPoint.getX() * math.sin(aTheta)) + (secondPoint.getY() * math.cos(aTheta))
-            point: \GPoint = PointFactory.getInstance().createXY((\int(secondX)), (\int(secondY)))
+            point: \GPoint = PointFactory.getInstance().createXY((java_d2i(secondX)), (java_d2i(secondY)))
             newVector.add(point)
         self.pointBasicArrayList = newVector
 # from org.allbinary.graphics.GPoint import GPoint

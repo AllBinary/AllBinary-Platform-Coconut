@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorBase import CustomMapGeneratorBase
 
 
@@ -51,10 +52,10 @@ class CustomMapGenerator(CustomMapGeneratorBase):
     # throws Exception
     def copyMapIntoCustomMap(self) -> None:
         mapArray: list[list[\int]] = self.raceTrackGeographicMap.getRaceTrackData().getMapArray()
-        startIndex2: \int = len(mapArray[0]) - 1
-        for index in range(len(mapArray) - 1, 0 - 1, -1):
+        startIndex2: \int = (_jw if (_jw := len(mapArray[0]) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        for index in range((_jw if (_jw := len(mapArray) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             for index2 in range(startIndex2, 0 - 1, -1):
-                self.customMapArray[index][index2] = self.getCustomType(index2, index, mapArray[index][index2])
+                self.customMapArray[index].__setitem__(index2, self.getCustomType(index2, index, mapArray[index][index2]))
 
 
     # throws Exception
@@ -69,7 +70,7 @@ class CustomMapGenerator(CustomMapGeneratorBase):
         cellPosition: \CellPosition = geographicMapCellPositionFactory.getAt(column, row)
         if self.dropCellPositionHistory.isCellPositionWithDrop(cellPosition):
             \layer: \AllBinaryLayer = self.dropCellPositionHistory.getLayerInterface(cellPosition)
-            if \layer == \AllBinaryLayer.NULL_ALLBINARY_LAYER:
+            if \layer is \AllBinaryLayer.NULL_ALLBINARY_LAYER:
                 return emptyType
             rtsLayer: \AdvancedRTSGameLayer = \layer
             if not (rtsLayer.getType() == WaypointLayer.getStaticType()):

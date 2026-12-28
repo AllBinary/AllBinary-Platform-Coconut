@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -38,27 +40,27 @@ class SubDirectory:
     def search_j2_1(self, fileFilter: \FileFilter, \file: \AbFile) -> \BasicArrayList:
         from org.allbinary.logic.io.file.AbFile import AbFile
         from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.directory.search(fileFilter, \file, True)
+        return (getattr(self.directory, "search_j3_1", self.directory.search) if \type(self.directory).__name__ == "Directory" else self.directory.search)(fileFilter, \file, True)
 
 
     def search_j1(self, \file: \AbFile) -> \BasicArrayList:
         from org.allbinary.logic.io.file.AbFile import \AbFile
         from org.allbinary.util.BasicArrayList import \BasicArrayList
-        return self.directory.search(\file, True)
+        return (getattr(self.directory, "search_j2_2", self.directory.search) if \type(self.directory).__name__ == "Directory" else self.directory.search)(\file, True)
 
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     def search_j2_2(self, searchValue: \str, \file: \AbFile) -> \BasicArrayList:
         from org.allbinary.logic.io.file.AbFile import \AbFile
         from org.allbinary.util.BasicArrayList import \BasicArrayList
-        return self.directory.search(searchValue, \file, True)
+        return (getattr(self.directory, "search_j3_2", self.directory.search) if \type(self.directory).__name__ == "Directory" else self.directory.search)(searchValue, \file, True)
 
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     def search_j2_3(self, level: \int, \file: \AbFile) -> \BasicArrayList:
         from org.allbinary.logic.io.file.AbFile import \AbFile
         from org.allbinary.util.BasicArrayList import \BasicArrayList
-        return self.directory.search(level, \file, True)
+        return (getattr(self.directory, "search_j3_3", self.directory.search) if \type(self.directory).__name__ == "Directory" else self.directory.search)(level, \file, True)
 
     def search(self, *args):
         if len(args) == 2 and True and (args[0] is None or any(base.__name__ == "FileFilter" for base in \type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "AbFile" for base in \type(args[1]).__mro__)):

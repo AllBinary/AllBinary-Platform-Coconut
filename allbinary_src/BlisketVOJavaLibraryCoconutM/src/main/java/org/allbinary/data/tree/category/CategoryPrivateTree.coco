@@ -15,7 +15,9 @@
 
 from __future__ import annotations
 
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 import threading
 
 
@@ -24,6 +26,8 @@ class CategoryPrivateTree:
 
     def _init_fields(self) -> None:
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        from org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject: \SynchObject = \SynchObject()
         self.logUtil: \LogUtil = \LogUtil.getInstance()
         if "categoryFactoryInterface" not in vars(self): self.categoryFactoryInterface: \CategoryFactoryInterface = None
 
@@ -42,10 +46,6 @@ class CategoryPrivateTree:
 
     # throws Exception
     def save(self, categoryInterface: \CategoryInterface) -> None:
-        with self._lock:
-            return \__class__.__dict__["_save_unlocked"].__get__(self, \__class__)(categoryInterface)
-
-    def _save_unlocked(self, categoryInterface: \CategoryInterface) -> None:
         from org.allbinary.business.category.CategoryComponent import CategoryComponent
         from org.allbinary.business.category.CategoryData import CategoryData
         from org.allbinary.business.category.CategoryInterface import CategoryInterface
@@ -53,33 +53,31 @@ class CategoryPrivateTree:
         from org.w3c.dom.Document import Document
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import \LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
-        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-            self.logUtil.putF("Saving Category File: " + str(categoryInterface.getFilePath()), self, "save()")
-        document: \Document = CategoryComponent(categoryInterface).toXmlDoc()
-        cryptFileWriter: \CryptFileWriter = \CryptFileWriter(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION)
-        cryptFileWriter.write(categoryInterface.getFilePath(), document)
-        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-            self.logUtil.putF("end", self, "save()")
+        with java_monitor(self.lockObject):
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                self.logUtil.putF("Saving Category File: " + java_str(categoryInterface.getFilePath()), self, "save()")
+            document: \Document = CategoryComponent(categoryInterface).toXmlDoc()
+            cryptFileWriter: \CryptFileWriter = \CryptFileWriter(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION)
+            cryptFileWriter.write(categoryInterface.getFilePath(), document)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                self.logUtil.putF("end", self, "save()")
 
 
     # throws Exception
     def delete(self, categoryInterface: \CategoryInterface) -> None:
-        with self._lock:
-            return \__class__.__dict__["_delete_unlocked"].__get__(self, \__class__)(categoryInterface)
-
-    def _delete_unlocked(self, categoryInterface: \CategoryInterface) -> None:
         from org.allbinary.business.category.CategoryInterface import \CategoryInterface
         from org.allbinary.logic.io.file.AbFile import AbFile
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import \LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
-        if java_predicate(categoryInterface, "isLeaf"):
-            categoryFile: \AbFile = \AbFile.createAbFileFromAbPath(categoryInterface.getFilePath())
-            if categoryFile.delete():
+        with java_monitor(self.lockObject):
+            if java_predicate(categoryInterface, "isLeaf"):
+                categoryFile: \AbFile = \AbFile.createAbFileFromAbPath(categoryInterface.getFilePath())
+                if categoryFile.delete():
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                        self.logUtil.putF("Removed: " + java_str(categoryInterface.getFilePath()), self, "delete(CategoryInterface)")
+            else:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF("Removed: " + str(categoryInterface.getFilePath()), self, "delete(CategoryInterface)")
-        else:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF("Not a leaf unable to remove", self, "delete(CategoryInterface)")
+                    self.logUtil.putF("Not a leaf unable to remove", self, "delete(CategoryInterface)")
 # from org.allbinary.business.category.CategoryComponent import CategoryComponent
 # from org.allbinary.business.category.CategoryData import CategoryData
 # from org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
@@ -91,4 +89,5 @@ class CategoryPrivateTree:
 # from org.w3c.dom.Document import Document
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+# from org.allbinary.thread.SynchObject import SynchObject
 

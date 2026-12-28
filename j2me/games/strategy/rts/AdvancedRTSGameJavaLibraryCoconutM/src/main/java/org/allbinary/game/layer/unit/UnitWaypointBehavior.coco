@@ -18,6 +18,8 @@ from __future__ import annotations
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide  # NOQA
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
 from org.allbinary.game.layer.waypoint.event.WaypointEventListenerInterface import WaypointEventListenerInterface
@@ -93,7 +95,7 @@ class UnitWaypointBehavior(*java_bases(WaypointBehaviorBase, WaypointEventListen
 
 
     def initRange(self, weaponRange: \int) -> None:
-        self.longWeaponRange = \int(weaponRange / 2)
+        self.longWeaponRange = java_idiv(weaponRange, 2)
 
 
     def onEvent(self, eventObject: \AllBinaryEventObject) -> None:
@@ -125,11 +127,11 @@ class UnitWaypointBehavior(*java_bases(WaypointBehaviorBase, WaypointEventListen
     def addWaypointFromBuilding(self, advancedRTSGameLayer: \AdvancedRTSGameLayer) -> None:
         from org.allbinary.game.input.form.PrimaryWaypointHelper import PrimaryWaypointHelper
         from org.allbinary.game.layer.AdvancedRTSGameLayer import \AdvancedRTSGameLayer
-        if advancedRTSGameLayer == PrimaryWaypointHelper.getInstance().getWaypointLayer() or advancedRTSGameLayer.getParentLayer() == self.associatedAdvancedRTSGameLayer.getParentLayer():
+        if advancedRTSGameLayer is PrimaryWaypointHelper.getInstance().getWaypointLayer() or advancedRTSGameLayer.getParentLayer() is self.associatedAdvancedRTSGameLayer.getParentLayer():
             if not (self.targetList.contains(advancedRTSGameLayer)):
                 self.associatedAdvancedRTSGameLayer.waypointLogHelperP.addWaypointFromBuilding(self.associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
                 if java_predicate(advancedRTSGameLayer, "isDestroyed"):
-                    raise Exception("Trying to add a dead: " + \str(advancedRTSGameLayer))
+                    raise Exception("Trying to add a dead: " + java_str(advancedRTSGameLayer))
                 self.targetList.add(advancedRTSGameLayer)
                 self.associatedAdvancedRTSGameLayer.waypointLogHelperP.addWaypointFromBuildingList(self.associatedAdvancedRTSGameLayer, advancedRTSGameLayer, self.targetList)
 
@@ -144,7 +146,7 @@ class UnitWaypointBehavior(*java_bases(WaypointBehaviorBase, WaypointEventListen
         if self.canInsertWaypoint(index, rtsLayer):
             self.associatedAdvancedRTSGameLayer.waypointLogHelperP.insertWaypoint(self.associatedAdvancedRTSGameLayer, index, rtsLayer, self.getName())
             if java_predicate(rtsLayer, "isDestroyed"):
-                raise Exception("Trying to add a dead: " + \str(rtsLayer))
+                raise Exception("Trying to add a dead: " + java_str(rtsLayer))
             self.targetList.addAt(index, rtsLayer)
             self.associatedAdvancedRTSGameLayer.waypointLogHelperP.insertWaypointList(self.associatedAdvancedRTSGameLayer, index, rtsLayer, self.getName(), self.targetList)
             return True
@@ -223,11 +225,11 @@ class UnitWaypointBehavior(*java_bases(WaypointBehaviorBase, WaypointEventListen
         from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import \CollidableDestroyableDamageableLayer
         from org.allbinary.logic.communication.log.ForcedLogUtil import \ForcedLogUtil
         self.associatedAdvancedRTSGameLayer.waypointLogHelperP.needToMove(self.associatedAdvancedRTSGameLayer, self)
-        if java_predicate(self, "isTrackingWaypoint") or self.sensorAction == SensorActionFactory.getInstance().EVADE or (self.currentTargetLayerInterfaceP != \CollidableDestroyableDamageableLayer.getNullInstance() and self.getCurrentTargetDistance() >= self.longWeaponRange + self.currentTargetLayerInterfaceP.getHalfHeight()):
+        if java_predicate(self, "isTrackingWaypoint") or self.sensorAction is SensorActionFactory.getInstance().EVADE or (self.currentTargetLayerInterfaceP is not \CollidableDestroyableDamageableLayer.getNullInstance() and self.getCurrentTargetDistance() >= self.longWeaponRange + self.currentTargetLayerInterfaceP.getHalfHeight()):
             self.repeatedToLong.setStartTimeTNT()
             return True
         if java_predicate(self.repeatedToLong, "isTimeTNT"):
-            message: \str = "Repeating too long: " + \str(self.getMovementLogicAsString())
+            message: \str = "Repeating too long: " + (_js if (_js := self.getMovementLogicAsString()) is not None else "null")
             ForcedLogUtil.log(message, self.associatedAdvancedRTSGameLayer)
         return False
 
@@ -243,7 +245,7 @@ class UnitWaypointBehavior(*java_bases(WaypointBehaviorBase, WaypointEventListen
         stringBuffer.append(self.sensorAction.name)
         stringBuffer.append(" getCurrentTargetLayerInterface: ")
         stringBuffer.append(StringUtil.getInstance().toString(self.currentTargetLayerInterfaceP))
-        if self.currentTargetLayerInterfaceP != \CollidableDestroyableDamageableLayer.getNullInstance():
+        if self.currentTargetLayerInterfaceP is not \CollidableDestroyableDamageableLayer.getNullInstance():
             stringBuffer.append(" Target Range: ")
             stringBuffer.appendint(self.getCurrentTargetDistance())
             stringBuffer.append(" >= ")

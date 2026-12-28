@@ -15,7 +15,9 @@
 
 from __future__ import annotations
 
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
 from java.lang.System import System  # NOQA
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -26,6 +28,7 @@ class GuiLog:
 
     def _init_fields(self) -> None:
         from org.allbinary.string.CommonStrings import CommonStrings
+        self.lockObject: \object = \object()
         self.logFormatUtil: \LogFormatUtil = \LogFormatUtil.getInstance()
         self.commonStrings: \CommonStrings = \CommonStrings.getInstance()
 
@@ -40,87 +43,72 @@ class GuiLog:
 
 
     def showDialog(self, msg: \str) -> None:
-        with self._lock:
-            return \__class__.__dict__["_showDialog_unlocked"].__get__(self, \__class__)(msg)
-
-    def _showDialog_unlocked(self, msg: \str) -> None:
-        error: \JDialog = JDialog()
-        size: \int = len(msg) * 9
-        x: \int = size
-        if x > 550:
-            x = 550
-        error.getContentPane().setLayout(GridLayout(1, 1))
-        if size > 255:
-            y: \int = 550
-            error.setSize(x, y)
-            error.getContentPane().add(JScrollPane(JTextArea(msg)))
-        elif size > 0:
-            y: \int = 50
-            error.setSize(x, y)
-            error.getContentPane().add(JScrollPane(JLabel(msg)))
-        error.show()
+        with java_monitor(self.lockObject):
+            error: \JDialog = JDialog()
+            size: \int = (_jw if (_jw := len(msg) * 9) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            x: \int = size
+            if x > 550:
+                x = 550
+            error.getContentPane().setLayout(GridLayout(1, 1))
+            if size > 255:
+                y: \int = 550
+                error.setSize(x, y)
+                error.getContentPane().add(JScrollPane(JTextArea(msg)))
+            elif size > 0:
+                y: \int = 50
+                error.setSize(x, y)
+                error.getContentPane().add(JScrollPane(JLabel(msg)))
+            error.show()
 
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
-    def put_j3_1(self, specialMessage: \str, anyType: object, functionName: \str) -> \str:
-        with self._lock:
-            return \__class__.__dict__["_put_j3_1_unlocked"].__get__(self, \__class__)(specialMessage, anyType, functionName)
-
-    def _put_j3_1_unlocked(self, specialMessage: \str, anyType: object, functionName: \str) -> \str:
-        return self.put(specialMessage, anyType, functionName, None)
+    def put_j3_1(self, specialMessage: \str, anyType: \object, functionName: \str) -> \str:
+        with java_monitor(self.lockObject):
+            return (getattr(self, "put_j4_1", self.put) if \type(self).__name__ == "GuiLog" else self.put)(specialMessage, anyType, functionName, None)
 
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
-    def put_j4_1(self, specialMessage: \str, anyType: object, functionName: \str, exception: Exception) -> \str:
-        with self._lock:
-            return \__class__.__dict__["_put_j4_1_unlocked"].__get__(self, \__class__)(specialMessage, anyType, functionName, exception)
-
-    def _put_j4_1_unlocked(self, specialMessage: \str, anyType: object, functionName: \str, exception: Exception) -> \str:
+    def put_j4_1(self, specialMessage: \str, anyType: \object, functionName: \str, exception: Exception) -> \str:
         from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        try:
-            \data: \str = self.logFormatUtil.get(specialMessage, __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(\type(anyType)), functionName, exception)
-            self.showDialog(\data)
-            print(\data)
-            return \data
-        except Exception as e:
-            PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "put", e)
-            return "Logging Error"
+        with java_monitor(self.lockObject):
+            try:
+                \data: \str = self.logFormatUtil.get(specialMessage, __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(\type(anyType)), functionName, exception)
+                self.showDialog(\data)
+                print((\data if \data is not None else "null"))
+                return \data
+            except Exception as e:
+                PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "put", e)
+                return "Logging Error"
 
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     def put_j3_2(self, specialMessage: \str, className: \str, functionName: \str) -> \str:
-        with self._lock:
-            return \__class__.__dict__["_put_j3_2_unlocked"].__get__(self, \__class__)(specialMessage, className, functionName)
-
-    def _put_j3_2_unlocked(self, specialMessage: \str, className: \str, functionName: \str) -> \str:
-        return self.put(specialMessage, className, functionName, None)
+        with java_monitor(self.lockObject):
+            return (getattr(self, "put_j4_2", self.put) if \type(self).__name__ == "GuiLog" else self.put)(specialMessage, className, functionName, None)
 
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     def put_j4_2(self, specialMessage: \str, className: \str, functionName: \str, exception: Exception) -> \str:
-        with self._lock:
-            return \__class__.__dict__["_put_j4_2_unlocked"].__get__(self, \__class__)(specialMessage, className, functionName, exception)
-
-    def _put_j4_2_unlocked(self, specialMessage: \str, className: \str, functionName: \str, exception: Exception) -> \str:
         from org.allbinary.logic.communication.log.PreLogUtil import \PreLogUtil
-        try:
-            \data: \str = self.logFormatUtil.get(specialMessage, className, functionName, exception)
-            self.showDialog(\data)
-            print(\data)
-            return \data
-        except Exception as e:
-            PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "put", e)
-            return "Logging Error"
+        with java_monitor(self.lockObject):
+            try:
+                \data: \str = self.logFormatUtil.get(specialMessage, className, functionName, exception)
+                self.showDialog(\data)
+                print((\data if \data is not None else "null"))
+                return \data
+            except Exception as e:
+                PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "put", e)
+                return "Logging Error"
 
     def put(self, *args):
-        if len(args) == 3 and True and (args[0] is None or isinstance(args[0], \str)) and (args[2] is None or isinstance(args[2], \str)):
-            return \__class__.__dict__["put_j3_1"].__get__(self, \__class__)(*args)
-        if len(args) == 4 and True and (args[0] is None or isinstance(args[0], \str)) and (args[2] is None or isinstance(args[2], \str)) and not isinstance(args[3], (\str, list, \int, float)):
-            return \__class__.__dict__["put_j4_1"].__get__(self, \__class__)(*args)
-        if len(args) == 3:
+        if len(args) == 3 and True and (args[0] is None or isinstance(args[0], \str)) and (args[1] is None or isinstance(args[1], \str)) and (args[2] is None or isinstance(args[2], \str)):
             return \__class__.__dict__["put_j3_2"].__get__(self, \__class__)(*args)
-        if len(args) == 4:
+        if len(args) == 3:
+            return \__class__.__dict__["put_j3_1"].__get__(self, \__class__)(*args)
+        if len(args) == 4 and True and (args[0] is None or isinstance(args[0], \str)) and (args[1] is None or isinstance(args[1], \str)) and (args[2] is None or isinstance(args[2], \str)) and not isinstance(args[3], (\str, list, \int, float)):
             return \__class__.__dict__["put_j4_2"].__get__(self, \__class__)(*args)
+        if len(args) == 4:
+            return \__class__.__dict__["put_j4_1"].__get__(self, \__class__)(*args)
         implementation = \__class__.__dict__.get("put_j" + \str(len(args)))
         if implementation is not None: return implementation.__get__(self, \__class__)(*args)
         return super().put(*args)
@@ -133,7 +121,7 @@ class GuiLog:
 from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
 
 
-def _GuiLog_instance() -> object:
+def _GuiLog_instance() -> \object:
     return GuiLog()
 
 lazy_static(GuiLog, "instance", _GuiLog_instance)

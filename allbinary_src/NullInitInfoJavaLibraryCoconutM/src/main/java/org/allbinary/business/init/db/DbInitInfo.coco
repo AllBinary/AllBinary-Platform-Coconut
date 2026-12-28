@@ -15,8 +15,10 @@
 
 from __future__ import annotations
 
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 import threading
 from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
 
@@ -25,42 +27,40 @@ from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
 @java_inherited_overloads
 class DbInitInfo(DbConnectionInfo):
     _lock = threading.RLock()
+    def _java_defaults(self):
+        vars(self).setdefault("lockObject", None)
+
+    def _init_fields(self) -> None:
+        self.lockObject: \object = \object()
 
 
     def __init__(self, initFileName: \str, read: bool) -> None:
+        \__class__._java_defaults(self)
         super().__init__()
+        \__class__._init_fields(self)
 
 
     def getUrl(self) -> \str:
         from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         url: \str = java_super_call(super(), "getUrl")
-        PreLogUtil.put("Url: " + url, self, "getUrl")
+        PreLogUtil.put("Url: " + (url if url is not None else "null"), self, "getUrl")
         return url
 
 
     # throws Exception
     def write(self) -> None:
-        with self._lock:
-            return \__class__.__dict__["_write_unlocked"].__get__(self, \__class__)()
-
-    def _write_unlocked(self) -> None:
-        pass
+        with java_monitor(self.lockObject):
+            pass
 
 
     # throws Exception
     def load(self) -> None:
-        with self._lock:
-            return \__class__.__dict__["_load_unlocked"].__get__(self, \__class__)()
-
-    def _load_unlocked(self) -> None:
-        pass
+        with java_monitor(self.lockObject):
+            pass
 
 
     def setHasRead(self, value: bool) -> None:
-        with self._lock:
-            return \__class__.__dict__["_setHasRead_unlocked"].__get__(self, \__class__)(value)
-
-    def _setHasRead_unlocked(self, value: bool) -> None:
-        pass
+        with java_monitor(self.lockObject):
+            pass
 # from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
 

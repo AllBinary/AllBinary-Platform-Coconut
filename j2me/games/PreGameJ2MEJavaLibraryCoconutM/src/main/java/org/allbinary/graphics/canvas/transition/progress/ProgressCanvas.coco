@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_divide  # NOQA
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.canvas.RunnableCanvas import RunnableCanvas
 from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
@@ -52,8 +54,8 @@ class ProgressCanvas(*java_bases(RunnableCanvas, \PaintableInterface, UpdateMyFo
         from org.allbinary.canvas.Processor import Processor
         from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
         from org.allbinary.midlet.AllBinaryMidlet import AllBinaryMidlet
-        from org.allbinary.thread.PathFindingThreadPool import PathFindingThreadPool  # NOQA
-        from org.allbinary.thread.ThreadPool import ThreadPool  # NOQA
+        from org.allbinary.thread.PathFindingThreadPool import PathFindingThreadPool
+        from org.allbinary.thread.ThreadPool import ThreadPool
         if "hasPainted" not in vars(self): self.hasPainted: \bool = False
         if "backgroundBasicColor" not in vars(self): self.backgroundBasicColor: \BasicColor = None
         self.GAUGE_PAINTABLE: \Paintable = ProgressPaintable(self)
@@ -68,14 +70,19 @@ class ProgressCanvas(*java_bases(RunnableCanvas, \PaintableInterface, UpdateMyFo
         self.background: \bool = True
         self.paintable: \PaintableInterface = self.GAUGE_PAINTABLE
         self.inProgress: \bool = False
-        self.IN_GAME_PROCESSOR: \Processor = (\Processor()  # Java anonymous class body:
-#         self.pathFindingThreadPool: ThreadPool = PathFindingThreadPool.getInstance()
-#         
-# 
-#         # throws Exception
-#         def process(self) -> None:
-#             self.pathFindingThreadPool.runAPriorityTask()
-)
+        _java_listener_owner = self
+        class _JavaListenerN66866(\Processor):
+
+            def __init__(self, *_java_args) -> None:
+                super().__init__(*_java_args)
+                self.pathFindingThreadPool: \ThreadPool = PathFindingThreadPool.getInstance()
+
+
+            # throws Exception
+            def process(self) -> None:
+                self.pathFindingThreadPool.runAPriorityTask()
+        self.IN_GAME_PROCESSOR: \Processor = _JavaListenerN66866()
+
         self.inGameProcessor: \Processor = \Processor.getInstance()
         self.progressEndListener: \ProgressEndListener = \ProgressEndListener.instance
         self.backgroundLabel: \str = "Background AI Game Loading..."
@@ -94,7 +101,7 @@ class ProgressCanvas(*java_bases(RunnableCanvas, \PaintableInterface, UpdateMyFo
         super().__init__(NullCommandListener.NULL_COMMAND_LISTENER, CanvasStrings.getInstance().EMPTY_CHILD_NAME_LIST, False)
         \__class__._init_fields(self)
         self.backgroundBasicColor = backgroundBasicColor
-        self.gauge = ABCustomGaugeItem(StringUtil.getInstance().EMPTY_STRING, int(self.maxValue), 0, backgroundBasicColor, foregroundBasicColor)
+        self.gauge = ABCustomGaugeItem(StringUtil.getInstance().EMPTY_STRING, java_d2i(self.maxValue), 0, backgroundBasicColor, foregroundBasicColor)
 
 
     def updateMeasurement(self, \graphics: \Graphics) -> None:
@@ -179,7 +186,7 @@ class ProgressCanvas(*java_bases(RunnableCanvas, \PaintableInterface, UpdateMyFo
 
 
     def isInGame(self) -> \bool:
-        if self.inGameProcessor == self.IN_GAME_PROCESSOR:
+        if self.inGameProcessor is self.IN_GAME_PROCESSOR:
             return True
         return False
 
@@ -192,7 +199,7 @@ class ProgressCanvas(*java_bases(RunnableCanvas, \PaintableInterface, UpdateMyFo
         from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
         from org.allbinary.logic.string.StringMaker import StringMaker
         self.setText(\str(StringMaker().append(text).append(\str(SmallIntegerSingletonFactory.getInstance().getAt(index)))))
-        self.gauge.setValue(self.gauge.getValue() + self.getMaxValue() / \float(value))
+        self.gauge.setValue(self.gauge.getValue() + (self.getMaxValue() / \float(value) if \float(value) else java_fdiv(self.getMaxValue(), \float(value))))
 
 
     def addPortion(self, value: int, text: \str, index: int) -> None:
@@ -201,7 +208,7 @@ class ProgressCanvas(*java_bases(RunnableCanvas, \PaintableInterface, UpdateMyFo
         from org.allbinary.logic.string.StringMaker import \StringMaker
         self.setText(\str(StringMaker().append(text).append(\str(SmallIntegerSingletonFactory.getInstance().getAt(index)))))
         PreLogUtil.put(self.text, self, self.ADD_PORTION)
-        self.gauge.setValue(self.gauge.getValue() + self.getMaxValue() / \float(value))
+        self.gauge.setValue(self.gauge.getValue() + (self.getMaxValue() / \float(value) if \float(value) else java_fdiv(self.getMaxValue(), \float(value))))
 
 
     def addNormalPortion(self, value: int, text: \str) -> None:
@@ -209,7 +216,7 @@ class ProgressCanvas(*java_bases(RunnableCanvas, \PaintableInterface, UpdateMyFo
         if self.text != text:
             PreLogUtil.put(text, self, self.ADD_PORTION)
         self.setText(text)
-        self.gauge.setValue(self.gauge.getValue() + self.getMaxValue() / \float(value))
+        self.gauge.setValue(self.gauge.getValue() + (self.getMaxValue() / \float(value) if \float(value) else java_fdiv(self.getMaxValue(), \float(value))))
 
 
     def setValue(self, value: int) -> None:

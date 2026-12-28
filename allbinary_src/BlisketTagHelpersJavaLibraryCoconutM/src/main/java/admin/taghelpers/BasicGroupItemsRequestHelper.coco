@@ -16,7 +16,10 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
-import datetime
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
+import datetime  # NOQA
+from java.util.Calendar import Calendar
 from admin.taghelpers.ModifyTable import ModifyTable
 
 
@@ -105,8 +108,8 @@ class BasicGroupItemsRequestHelper(ModifyTable):
         values.put(BasicGroupItemData.ITEM_EIGHT, self.itemEight)
         values.put(BasicGroupItemData.ITEM_NINE, self.itemNine)
         values.put(BasicGroupItemData.ITEM_TEN, self.itemTen)
-        calendar: \datetime.datetime = datetime.datetime.now()
-        time: \str = \str(\str(int(calendar.getTimeInMillis())))
+        calendar: \Calendar = \Calendar.getInstance()
+        time: \str = java_new_string(\str(int(calendar.getTimeInMillis())))
         values.put(EntryData.getInstance().LASTMODIFIED, time)
         return values
 
@@ -118,8 +121,8 @@ class BasicGroupItemsRequestHelper(ModifyTable):
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
-            calendar: \datetime.datetime = datetime.datetime.now()
-            time: \str = \str(\str(int(calendar.getTimeInMillis())))
+            calendar: \Calendar = \Calendar.getInstance()
+            time: \str = java_new_string(\str(int(calendar.getTimeInMillis())))
             values: \BasicArrayList = BasicArrayListD()
             values.add(self.id)
             values.add(self.itemOne)
@@ -135,12 +138,12 @@ class BasicGroupItemsRequestHelper(ModifyTable):
             values.add(time)
             values.add(time)
             BasicGroupItemsEntityFactory.getInstance().getBasicGroupItemsEntityInstance().insert(values)
-            success: \str = "Successfully inserted " + self.id + " into items table"
+            success: \str = "Successfully inserted " + (self.id if self.id is not None else "null") + " into items table"
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                 self.logUtil.putF(success, self, "insert()")
             return success
         except Exception as e:
-            error: \str = "Failed to insert " + self.id + " into items table"
+            error: \str = "Failed to insert " + (self.id if self.id is not None else "null") + " into items table"
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, "inserts()", e)
             return error
@@ -178,7 +181,7 @@ class BasicGroupItemsRequestHelper(ModifyTable):
                 self.logUtil.putF(\str(StringMaker().append(self.id).append(CommonSeps.getInstance().SPACE).append(success)), self, "update()")
             return success
         except Exception as e:
-            error: \str = "Failed to update: " + self.id
+            error: \str = "Failed to update: " + (self.id if self.id is not None else "null")
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, "update()", e)
             return error

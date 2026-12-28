@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -24,8 +26,8 @@ class SmallLongFactory:
     def _init_fields(self) -> None:
         self.NEGATIVE_MAX: \int = 500
         self.POSITIVE_MAX: \int = 0x2D1
-        self.INTEGER_ARRAY: list[\int] = [None] * (self.NEGATIVE_MAX + self.POSITIVE_MAX)
-        self.STRING_ARRAY: list[str] = [None] * (self.NEGATIVE_MAX + self.POSITIVE_MAX)
+        self.INTEGER_ARRAY: list[\int] = [None] * (((((self.NEGATIVE_MAX + self.POSITIVE_MAX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.STRING_ARRAY: list[str] = [None] * (((((self.NEGATIVE_MAX + self.POSITIVE_MAX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         self.MIN: \int = 0
         self.lastMin: \int = 0
         self.lastNegativeMin: \int = 0
@@ -37,10 +39,10 @@ class SmallLongFactory:
 
 
     def initWithRange(self, value: \int, negativeValue: \int) -> None:
-        for index in range(value - 1, self.lastMin - 1, -1):
-            self.INTEGER_ARRAY[index + self.NEGATIVE_MAX] = \int(index)
-        for index in range(negativeValue - 1, self.lastNegativeMin - 1, -1):
-            self.INTEGER_ARRAY[index] = \int(-index)
+        for index in range((_jw if (_jw := value - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.lastMin - 1, -1):
+            self.INTEGER_ARRAY.__setitem__(index + self.NEGATIVE_MAX, \int(index))
+        for index in range((_jw if (_jw := negativeValue - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.lastNegativeMin - 1, -1):
+            self.INTEGER_ARRAY.__setitem__(index, \int((_jw if (_jw := -index) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         if self.lastMin < value:
             self.lastMin = value
             self.MIN = value
@@ -51,10 +53,10 @@ class SmallLongFactory:
     def init(self) -> None:
         if self.INTEGER_ARRAY[0] is None:
             if self.lastMin < self.POSITIVE_MAX or self.lastNegativeMin < self.NEGATIVE_MAX:
-                for index in range(self.POSITIVE_MAX - 1, self.lastMin - 1, -1):
-                    self.INTEGER_ARRAY[index + self.NEGATIVE_MAX] = \int(index)
-                for index in range(self.NEGATIVE_MAX - 1, self.lastNegativeMin - 1, -1):
-                    self.INTEGER_ARRAY[index] = \int(-index)
+                for index in range((_jw if (_jw := self.POSITIVE_MAX - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.lastMin - 1, -1):
+                    self.INTEGER_ARRAY.__setitem__(index + self.NEGATIVE_MAX, \int(index))
+                for index in range((_jw if (_jw := self.NEGATIVE_MAX - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.lastNegativeMin - 1, -1):
+                    self.INTEGER_ARRAY.__setitem__(index, \int((_jw if (_jw := -index) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
                 self.lastMin = self.POSITIVE_MAX
                 self.lastNegativeMin = self.NEGATIVE_MAX
 
@@ -63,16 +65,16 @@ class SmallLongFactory:
         \__class__._init_fields(self)
 
 
-    def getInstanceNoThrow(self, index: \int) -> \int:
-        if index + self.NEGATIVE_MAX > len(self.INTEGER_ARRAY) - 1:
+    def getInstanceNoThrow(self, index: \long) -> \int:
+        if (_jw if (_jw := index + self.NEGATIVE_MAX) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000) > (_jw if (_jw := len(self.INTEGER_ARRAY) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             return self.INTEGER_ARRAY[-1 + self.NEGATIVE_MAX]
-        return self.INTEGER_ARRAY[(index) + self.NEGATIVE_MAX]
+        return self.INTEGER_ARRAY[((_jw if (_jw := index) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + self.NEGATIVE_MAX]
 
 
     def getString(self, index: \int) -> str:
-        i: \int = index + self.NEGATIVE_MAX
+        i: \int = (_jw if (_jw := index + self.NEGATIVE_MAX) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if self.STRING_ARRAY[i] is None:
-            self.STRING_ARRAY[i] = str(self.INTEGER_ARRAY[i])
+            self.STRING_ARRAY.__setitem__(i, str(self.INTEGER_ARRAY[i]))
         return self.STRING_ARRAY[i]
 
 

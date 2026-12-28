@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide  # NOQA
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -70,9 +71,9 @@ class ImageModifierUtil:
             index3: \int = 0
             for index in range(0, width):
                 for index2 in range(0, height):
-                    index3 = (index2 * imageData.bytesPerLine) + (index * 4)
-                    rx = (imageData.data[index3] & 0xFF) << 16
-                    gx = (imageData.data[index3 + 1] & 0xFF) << 8
+                    index3 = (_jw if (_jw := (index2 * imageData.bytesPerLine) + (index * 4)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    rx = (((((imageData.data[index3] & 0xFF)) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)
+                    gx = (((((imageData.data[index3 + 1] & 0xFF)) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)
                     bx = (imageData.data[index3 + 2] & 0xFF)
                     if rx != 0 or gx != 0 or bx != 0:
                         imageData.data[index3] = ((\int(r) + 128) % 256 - 128)
@@ -94,9 +95,9 @@ class ImageModifierUtil:
             if \image.getType() >= \OpenGLESImage.TYPE:
                 openGLESImage: \OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(\image)
                 openGLESImage.imageProcessor = ModifierOpenGLESImageProcessor.getInstance()
-                openGLESImage.openGLESImageProperties.redf = basicColor.getRedComponent()
-                openGLESImage.openGLESImageProperties.greenf = basicColor.getGreenComponent()
-                openGLESImage.openGLESImageProperties.bluef = basicColor.getBlueComponent()
+                setattr(openGLESImage.openGLESImageProperties, "redf", basicColor.getRedComponent())
+                setattr(openGLESImage.openGLESImageProperties, "greenf", basicColor.getGreenComponent())
+                setattr(openGLESImage.openGLESImageProperties, "bluef", basicColor.getBlueComponent())
                 return
         newBufferedImage: \Image = None
         if java_predicate(\image, "isMutable"):
@@ -106,9 +107,9 @@ class ImageModifierUtil:
             swtImage: \SwtImmutableImage = \image
             newBufferedImage = swtImage.getImage()
         MAX: \float = 255.0
-        r: \float = (\float(basicColor.red)) / MAX
-        g: \float = (\float(basicColor.green)) / MAX
-        b: \float = (\float(basicColor.blue)) / MAX
+        r: \float = ((\float(basicColor.red)) / MAX if MAX else java_fdiv((\float(basicColor.red)), MAX))
+        g: \float = ((\float(basicColor.green)) / MAX if MAX else java_fdiv((\float(basicColor.green)), MAX))
+        b: \float = ((\float(basicColor.blue)) / MAX if MAX else java_fdiv((\float(basicColor.blue)), MAX))
         rx: \int = 0
         gx: \int = 0
         bx: \int = 0
@@ -116,12 +117,12 @@ class ImageModifierUtil:
         if imageData.depth == 24:
             size: \int = len(imageData.data)
             for index in range(0, size, 4):
-                rx = (imageData.data[index] & 0xFF) << 16
-                gx = (imageData.data[index + 1] & 0xFF) << 8
+                rx = (((((imageData.data[index] & 0xFF)) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)
+                gx = (((((imageData.data[index + 1] & 0xFF)) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)
                 bx = (imageData.data[index + 2] & 0xFF)
-                rx = \int(rx * r)
-                gx = \int(gx * g)
-                bx = \int(bx * b)
+                rx = java_d2i(rx * r)
+                gx = java_d2i(gx * g)
+                bx = java_d2i(bx * b)
                 imageData.data[index] = ((\int(rx) + 128) % 256 - 128)
                 imageData.data[index + 1] = ((\int(gx) + 128) % 256 - 128)
                 imageData.data[index + 2] = ((\int(bx) + 128) % 256 - 128)

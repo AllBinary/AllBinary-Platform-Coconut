@@ -17,6 +17,8 @@ from __future__ import annotations
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int  # NOQA
 from org.allbinary.game.input.form.BuildingRTSFormInput import BuildingRTSFormInput
 
 
@@ -77,7 +79,7 @@ class BuildingAdvancedRTSFormInput(BuildingRTSFormInput):
         advancedRTSPlayerLayerInterface: \AdvancedRTSPlayerLayerInterface = rtsPlayerLayerInterface
         advancedPlayerOwnedRTSLayers: \AdvancedPlayerOwnedRTSLayers = advancedRTSPlayerLayerInterface.getAdvancedPlayerOwnedRTSLayers()
         totalHouses: \int = advancedPlayerOwnedRTSLayers.getHouseList().size()
-        if totalHouses < 1 and layerInterface.getName().indexOf(" House") < 0:
+        if totalHouses < 1 and layerInterface.getName().find(" House") < 0:
             rtsPlayerLayerInterface.add(ErrorSound.getInstance())
             if not (rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()):
                 GameNotificationEventHandler.getInstance().fireEvent(self.atLeastOneHouseGameNotificationEvent)

@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from tags.PropertiesTag import PropertiesTag
 
 
@@ -61,7 +63,7 @@ class TableTag(PropertiesTag):
         from org.allbinary.logic.java.bool.BooleanUtil import BooleanUtil
         from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
         if not (StringValidationUtil.getInstance().isEmpty(self.enabled)):
-            if BooleanUtil.getInstance().getFromString(self.enabled) or ((self.enabled > "on") - (self.enabled < "on")) == 0:
+            if BooleanUtil.getInstance().getFromString(self.enabled) or java_compare_to(self.enabled, "on") == 0:
                 return True
         return False
 
@@ -245,56 +247,56 @@ class TableTag(PropertiesTag):
                 self.logUtil.putF(\str(stringBuffer), self, self.tagStrings.DO_START_TAG)
             if self.getTagRequestHelperFactoryInterface() is not None:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
-                    self.logUtil.putF("TableTag RequestHelper: " + __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(\type(self.getTagRequestHelperFactoryInterface())), self, self.tagStrings.DO_START_TAG)
+                    self.logUtil.putF("TableTag RequestHelper: " + (_js if (_js := __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(\type(self.getTagRequestHelperFactoryInterface()))) is not None else "null"), self, self.tagStrings.DO_START_TAG)
             else:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
                     self.logUtil.putF("TableTag RequestHelper: null", self, self.tagStrings.DO_START_TAG)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
-                self.logUtil.putF("TableTag this.getCommand(): " + \str(self.getCommand()), self, self.tagStrings.DO_START_TAG)
+                self.logUtil.putF("TableTag this.getCommand(): " + (_js if (_js := self.getCommand()) is not None else "null"), self, self.tagStrings.DO_START_TAG)
             if java_predicate(self, "isEnabled"):
                 if self.getCommand() is not None:
-                    if self.getCommand().compareTo(self.commonStrings.INSERT) == 0 or self.getCommand().compareTo(SqlStrings.getInstance().INSERT_INTO) == 0 or self.getCommand().compareTo(self.commonStrings.DELETE) == 0 or self.getCommand().compareTo(self.commonStrings.UPDATE) == 0 or self.getCommand().compareTo(SqlStrings.getInstance().UPDATE) == 0:
+                    if java_compare_to(self.getCommand(), self.commonStrings.INSERT) == 0 or java_compare_to(self.getCommand(), SqlStrings.getInstance().INSERT_INTO) == 0 or java_compare_to(self.getCommand(), self.commonStrings.DELETE) == 0 or java_compare_to(self.getCommand(), self.commonStrings.UPDATE) == 0 or java_compare_to(self.getCommand(), SqlStrings.getInstance().UPDATE) == 0:
                         self.requestObject = self.getTagRequestHelperFactoryInterface().getInstance(self.getPropertiesHashMap(), self.pageContext)
-                    if self.getCommand().compareTo(self.commonStrings.INSERT) == 0 or self.getCommand().compareTo(SqlStrings.getInstance().INSERT_INTO) == 0:
+                    if java_compare_to(self.getCommand(), self.commonStrings.INSERT) == 0 or java_compare_to(self.getCommand(), SqlStrings.getInstance().INSERT_INTO) == 0:
                         self.insert()
-                    elif self.getCommand().compareTo(self.commonStrings.DELETE) == 0:
+                    elif java_compare_to(self.getCommand(), self.commonStrings.DELETE) == 0:
                         self.delete()
-                    elif self.getCommand().compareTo(self.commonStrings.UPDATE) == 0 or self.getCommand().compareTo(SqlStrings.getInstance().UPDATE) == 0:
+                    elif java_compare_to(self.getCommand(), self.commonStrings.UPDATE) == 0 or java_compare_to(self.getCommand(), SqlStrings.getInstance().UPDATE) == 0:
                         self.update()
-                    if self.getCommand().compareTo(GLOBALS2.BACKUP) == 0:
+                    if java_compare_to(self.getCommand(), GLOBALS2.BACKUP) == 0:
                         output: \str = self.backup()
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output + "<br />")
+                            self.pageContext.getOut().print_((output if output is not None else "null") + "<br />")
                         return self.SKIP_BODY
-                    elif self.getCommand().compareTo(GLOBALS2.RESTORE) == 0:
+                    elif java_compare_to(self.getCommand(), GLOBALS2.RESTORE) == 0:
                         self.getPropertiesHashMap().put("current", self.getCurrent())
                         self.getPropertiesHashMap().put("total", self.getTotal())
                         output: \str = self.restore()
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output + "<br />")
+                            self.pageContext.getOut().print_((output if output is not None else "null") + "<br />")
                         return self.SKIP_BODY
-                    elif self.getCommand().compareTo(self.commonStrings.DROP) == 0:
+                    elif java_compare_to(self.getCommand(), self.commonStrings.DROP) == 0:
                         output: \str = self.drop()
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output + "<br />")
+                            self.pageContext.getOut().print_((output if output is not None else "null") + "<br />")
                         return self.SKIP_BODY
-                    elif self.getCommand().compareTo(self.commonStrings.CREATE) == 0:
+                    elif java_compare_to(self.getCommand(), self.commonStrings.CREATE) == 0:
                         output: \str = self.create()
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output + "<br />")
+                            self.pageContext.getOut().print_((output if output is not None else "null") + "<br />")
                         return self.SKIP_BODY
-                    elif self.getCommand().compareTo(self.commonStrings.INSERT) == 0:
+                    elif java_compare_to(self.getCommand(), self.commonStrings.INSERT) == 0:
                         output: \str = self.insert()
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output + "<br />")
-                    elif self.getCommand().compareTo(self.commonStrings.DELETE) == 0:
+                            self.pageContext.getOut().print_((output if output is not None else "null") + "<br />")
+                    elif java_compare_to(self.getCommand(), self.commonStrings.DELETE) == 0:
                         output: \str = self.delete()
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output + "<br />")
-                    elif self.getCommand().compareTo(self.commonStrings.UPDATE) == 0:
+                            self.pageContext.getOut().print_((output if output is not None else "null") + "<br />")
+                    elif java_compare_to(self.getCommand(), self.commonStrings.UPDATE) == 0:
                         output: \str = self.update()
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output + "<br />")
+                            self.pageContext.getOut().print_((output if output is not None else "null") + "<br />")
             return self.EVAL_BODY_INCLUDE
         except LicensingException as e:
             AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)

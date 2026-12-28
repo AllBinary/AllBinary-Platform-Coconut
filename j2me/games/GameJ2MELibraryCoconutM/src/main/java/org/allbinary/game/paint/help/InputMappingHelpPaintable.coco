@@ -17,6 +17,9 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
+from java.lang.JavaRuntimeStatic import java_index_of, java_trim, \java_new_string, java_string_call, java_parse_int  # NOQA
 from org.allbinary.game.paint.help.HelpPaintable import HelpPaintable
 
 
@@ -73,7 +76,7 @@ class InputMappingHelpPaintable(HelpPaintable):
         \__class__._init_fields(self)
         self.gameInputMappingArray = gameInputMappingArray
         self.update(self.NONE, self.NONE)
-        if backgroundBasicColor == self.basicColorFactory.WHITE or basicColor == self.basicColorFactory.WHITE:
+        if backgroundBasicColor is self.basicColorFactory.WHITE or basicColor is self.basicColorFactory.WHITE:
             self.selectedBasicColor = self.basicColorFactory.RED
         else:
             self.selectedBasicColor = self.basicColorFactory.WHITE
@@ -110,26 +113,26 @@ class InputMappingHelpPaintable(HelpPaintable):
             actionString = \str(stringMaker.append(inputInfo[index]).append(self.commonSeps.COLON).append(self.commonSeps.SPACE).append(self.commonSeps.SPACE))
             updateMyFontProperties.actionStringArray[index] = actionString
             stringMaker.delete(0, stringMaker.length())
-            updateMyFontProperties.keymappingBeginWidthArray[index] = (font.stringWidth(\str(stringMaker.append(updateMyFontProperties.actionStringArray[index]).append(keyMappings))) >> 1)
-            updateMyFontProperties.actionStringDeltaXArray[index] = font.stringWidth(actionString)
+            updateMyFontProperties.keymappingBeginWidthArray.__setitem__(index, (font.stringWidth(\str(stringMaker.append(updateMyFontProperties.actionStringArray[index]).append(keyMappings))) >> 1))
+            updateMyFontProperties.actionStringDeltaXArray.__setitem__(index, font.stringWidth(actionString))
             size2 = list_.size()
             updateMyFontProperties.inputDeltaXArray[index] = [0] * (size2)
             updateMyFontProperties.sepArray[index] = [None] * (size2)
             updateMyFontProperties.sepWidthArray[index] = [0] * (size2)
             for index2 in range(0, size2):
                 \input = list_.objectArray[index2]
-                updateMyFontProperties.inputDeltaXArray[index][index2] = font.stringWidth(\input.getName())
+                updateMyFontProperties.inputDeltaXArray[index].__setitem__(index2, font.stringWidth(\input.getName()))
                 updateMyFontProperties.sepArray[index][index2] = self.EMPTY_STRING
-                if index2 + 1 < list_.size():
+                if (_jw if (_jw := index2 + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < list_.size():
                     if list_.size() == 2:
                         updateMyFontProperties.sepArray[index][index2] = InputMappingHelpPaintable.AND
                     else:
-                        if index2 + 2 == list_.size():
+                        if (_jw if (_jw := index2 + 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == list_.size():
                             updateMyFontProperties.sepArray[index][index2] = InputMappingHelpPaintable.MORE_THAN_TWO_IN_LIST_AND
                         else:
                             updateMyFontProperties.sepArray[index][index2] = InputMappingHelpPaintable.SEP
                 if updateMyFontProperties.sepArray[index][index2] != self.EMPTY_STRING:
-                    updateMyFontProperties.sepWidthArray[index][index2] = font.stringWidth(updateMyFontProperties.sepArray[index][index2])
+                    updateMyFontProperties.sepWidthArray[index].__setitem__(index2, font.stringWidth(updateMyFontProperties.sepArray[index][index2]))
         self.updateMyFontProperties = updateMyFontProperties
         java_super_call(super(), "updateMeasurement", \graphics)
 
@@ -163,7 +166,7 @@ class InputMappingHelpPaintable(HelpPaintable):
             inputBasicColorArray[index] = [None] * (size2)
             for index2 in range(0, size2):
                 inputBasicColorArray[index][index2] = self.basicColor
-            if gameKey == selectedGameKey:
+            if gameKey is selectedGameKey:
                 stringMaker.delete(0, stringMaker.length())
                 self.logUtil.putF(\str(stringMaker.append("Found: selected GameKey: ").append(self.stringUtil.toString(selectedGameKey))), self, self.commonStrings.UPDATE)
                 actionBasicColor[index] = self.selectedBasicColor
@@ -193,11 +196,11 @@ class InputMappingHelpPaintable(HelpPaintable):
         for index in range(0, size):
             key = keyList.objectArray[index]
             stringBuffer.append(key.getName())
-            if index + 1 < keyList.size():
+            if (_jw if (_jw := index + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < keyList.size():
                 if keyList.size() == 2:
                     stringBuffer.append(InputMappingHelpPaintable.AND)
                 else:
-                    if index + 2 == keyList.size():
+                    if (_jw if (_jw := index + 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == keyList.size():
                         stringBuffer.append(InputMappingHelpPaintable.MORE_THAN_TWO_IN_LIST_AND)
                     else:
                         stringBuffer.append(InputMappingHelpPaintable.SEP)
@@ -211,7 +214,7 @@ class InputMappingHelpPaintable(HelpPaintable):
         self.myFontProcessor.process(\graphics)
         halfWidth: \int = self.displayInfo.getLastHalfWidth()
         \graphics.setColor(\int(self.basicColor))
-        \graphics.drawString(self.title, halfWidth - self.titleBeginWidth, self.updateMyFontProperties.charHeight, self.anchor)
+        \graphics.drawString(self.title, (_jw if (_jw := halfWidth - self.titleBeginWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.updateMyFontProperties.charHeight, self.anchor)
         inputInfo: list[\str] = self.inputInfo
         size: \int = len(inputInfo)
         y: \int = 0
@@ -223,24 +226,24 @@ class InputMappingHelpPaintable(HelpPaintable):
         sep: \str = None
         beginWidth: \int = 0
         for index in range(0, size):
-            y = (index + 3) * self.updateMyFontProperties.charHeight
+            y = (_jw if (_jw := (index + 3) * self.updateMyFontProperties.charHeight) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             deltaX = 0
             list_ = self.keyMappingArray[index]
             size2 = list_.size()
             beginWidth = self.updateMyFontProperties.keymappingBeginWidthArray[index]
             \graphics.setColor(\int(self.actionBasicColor[index]))
             actionString = self.updateMyFontProperties.actionStringArray[index]
-            \graphics.drawString(actionString, halfWidth - beginWidth + deltaX, y, self.anchor)
-            deltaX += self.updateMyFontProperties.actionStringDeltaXArray[index]
+            \graphics.drawString(actionString, (_jw if (_jw := halfWidth - beginWidth + deltaX) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, self.anchor)
+            deltaX = (_jw if (_jw := deltaX + self.updateMyFontProperties.actionStringDeltaXArray[index]) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             for index2 in range(0, size2):
                 \input = list_.objectArray[index2]
                 \graphics.setColor(\int(self.inputBasicColorArray[index][index2]))
-                \graphics.drawString(\input.getName(), halfWidth - beginWidth + deltaX, y, self.anchor)
-                deltaX += self.updateMyFontProperties.inputDeltaXArray[index][index2]
+                \graphics.drawString(\input.getName(), (_jw if (_jw := halfWidth - beginWidth + deltaX) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, self.anchor)
+                deltaX = (_jw if (_jw := deltaX + self.updateMyFontProperties.inputDeltaXArray[index][index2]) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 sep = self.updateMyFontProperties.sepArray[index][index2]
                 \graphics.setColor(\int(self.basicColor))
-                \graphics.drawString(sep, halfWidth - beginWidth + deltaX, y, self.anchor)
-                deltaX += self.updateMyFontProperties.sepWidthArray[index][index2]
+                \graphics.drawString(sep, (_jw if (_jw := halfWidth - beginWidth + deltaX) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, self.anchor)
+                deltaX = (_jw if (_jw := deltaX + self.updateMyFontProperties.sepWidthArray[index][index2]) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 # from javax.microedition.lcdui.Font import Font
 # from javax.microedition.lcdui.Graphics import Graphics
 # from org.allbinary.game.input.GameKey import GameKey

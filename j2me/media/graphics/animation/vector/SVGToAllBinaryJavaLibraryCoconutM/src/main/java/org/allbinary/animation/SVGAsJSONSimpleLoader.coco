@@ -19,6 +19,8 @@ import math
 from java.lang.System import System  # NOQA
 from java.lang.JavaRuntimeStatic import java_equals
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 import traceback
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -106,9 +108,9 @@ class SVGAsJSONSimpleLoader:
         from org.allbinary.util.BasicArrayList import \BasicArrayList
         from org.json.me.JSONObject import \JSONObject
         shape: \JSONObject = self.asObject(value, shapeType.getName())
-        if shapeType == self.shapeTypeFactory.LINE:
+        if shapeType is self.shapeTypeFactory.LINE:
             self.addLine(pointVector, shape)
-        elif shapeType == self.shapeTypeFactory.CIRCLE:
+        elif shapeType is self.shapeTypeFactory.CIRCLE:
             self.addCircle(pointVector, shape)
         else:
             self.addRectangle(pointVector, shape)
@@ -132,8 +134,8 @@ class SVGAsJSONSimpleLoader:
         radius: \int = self.readInt(circle, self.KEY_R)
         for index in range(0, self.CIRCLE_SEGMENTS + 1):
             angle: \float = java_divide((math.pi * 2.0 * index), self.CIRCLE_SEGMENTS)
-            x: \int = \int(\int(math.floor(cx + (math.cos(angle) * radius) + 0.5)))
-            y: \int = \int(\int(math.floor(cy + (math.sin(angle) * radius) + 0.5)))
+            x: \int = (_jw if (_jw := java_round(\float(cx) + (math.cos(angle) * \float(radius)))) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            y: \int = (_jw if (_jw := java_round(\float(cy) + (math.sin(angle) * \float(radius)))) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             self.addPoint(pointVector, x, y)
         self.addSeparator(pointVector)
 
@@ -147,9 +149,9 @@ class SVGAsJSONSimpleLoader:
         width: \int = self.readInt(rectangle, self.graphicsStrings.WIDTH)
         height: \int = self.readInt(rectangle, self.graphicsStrings.HEIGHT)
         self.addPoint(pointVector, x, y)
-        self.addPoint(pointVector, x + width, y)
-        self.addPoint(pointVector, x + width, y + height)
-        self.addPoint(pointVector, x, y + height)
+        self.addPoint(pointVector, (_jw if (_jw := x + width) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y)
+        self.addPoint(pointVector, (_jw if (_jw := x + width) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := y + height) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.addPoint(pointVector, x, (_jw if (_jw := y + height) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         self.addPoint(pointVector, x, y)
         self.addSeparator(pointVector)
 
@@ -169,7 +171,7 @@ class SVGAsJSONSimpleLoader:
         from org.json.me.JSONObject import \JSONObject
         value: \object = anyType.get(key)
         if value is None:
-            raise ValueError(self.ERROR_MISSING_KEY_PREFIX + key)
+            raise ValueError((self.ERROR_MISSING_KEY_PREFIX if self.ERROR_MISSING_KEY_PREFIX is not None else "null") + (key if key is not None else "null"))
         return self.toInt(value, key)
 
 
@@ -191,24 +193,24 @@ class SVGAsJSONSimpleLoader:
 
     def toInt(self, value: \object, key: \str) -> \int:
         if isinstance(value, Number):
-            return \int(\int(math.floor(\float((value)) + 0.5)))
+            return (_jw if (_jw := java_round(\float((value)))) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if isinstance(value, \str):
-            return \int(\int(math.floor(\float(value) + 0.5)))
-        raise ValueError(self.ERROR_INVALID_NUMBER_PREFIX + key)
+            return (_jw if (_jw := java_round(\float(value))) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        raise ValueError((self.ERROR_INVALID_NUMBER_PREFIX if self.ERROR_INVALID_NUMBER_PREFIX is not None else "null") + (key if key is not None else "null"))
 
 
     def asObject(self, value: \object, name: \str) -> \JSONObject:
         from org.json.me.JSONObject import \JSONObject
         if isinstance(value, \JSONObject):
             return value
-        raise ValueError(self.ERROR_EXPECTED_OBJECT_PREFIX + name)
+        raise ValueError((self.ERROR_EXPECTED_OBJECT_PREFIX if self.ERROR_EXPECTED_OBJECT_PREFIX is not None else "null") + (name if name is not None else "null"))
 
 
     def toPoints(self, pointVector: \BasicArrayList) -> list[list[\int]]:
         from org.allbinary.util.BasicArrayList import \BasicArrayList
         if pointVector.size() == 0:
             return self.EMPTY_POINTS
-        points: list[list[\int]] = [[0] * (2) for _ in range(pointVector.size())]
+        points: list[list[\int]] = (( _jd1, _jd2) => [[0] * _jd2 for _ in range(_jd1)])(pointVector.size(), 2)
         for index in range(0, pointVector.size()):
             point: list[\int] = pointVector.get(index)
             points[index] = point
@@ -227,9 +229,9 @@ class SVGAsJSONSimpleLoader:
         for index in range(0, size):
             size2: \int = len(points[index])
             for index2 in range(0, size2):
-                stringBuilder.appendint(\int(points[index][index2]))
+                stringBuilder.appendint(points[index][index2])
                 stringBuilder.append(CommonSeps.getInstance().COMMA)
-        print(\str(stringBuilder))
+        print((_js if (_js := \str(stringBuilder)) is not None else "null"))
 # from org.allbinary.graphics.GraphicsStrings import GraphicsStrings
 # from org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
 # from org.allbinary.logic.string.StringMaker import StringMaker

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from org.allbinary.animation.image.ImageBaseRotationAnimation import ImageBaseRotationAnimation
 
 
@@ -76,7 +77,7 @@ class AllBinaryJ2SEImageRotationAnimation(ImageBaseRotationAnimation):
         self.originalImageArray[0] = originalImage
         self.imageToShow = \image
         self.twoImages[0] = \image
-        self.twoImages[1] = ImageCopyUtil.getInstance().createImageForRotation(\image)
+        self.twoImages.__setitem__(1, ImageCopyUtil.getInstance().createImageForRotation(\image))
 
 
     def setBasicColorP(self, basicColor: \BasicColor) -> None:

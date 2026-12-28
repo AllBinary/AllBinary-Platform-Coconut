@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_divide  # NOQA
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -50,13 +51,13 @@ class ImageScaleUtil:
         from org.allbinary.image.ImageCache import \ImageCache
         width: \int = originalImage.getWidth()
         height: \int = originalImage.getHeight()
-        scaleX: \float = scaleNominatorX / scaleDenominatorX
-        scaleY: \float = scaleNominatorY / scaleDenominatorY
+        scaleX: \float = (scaleNominatorX / scaleDenominatorX if scaleDenominatorX else java_fdiv(scaleNominatorX, scaleDenominatorX))
+        scaleY: \float = (scaleNominatorY / scaleDenominatorY if scaleDenominatorY else java_fdiv(scaleNominatorY, scaleDenominatorY))
         \image: \Image = None
         if cached:
-            \image = imageCache.get(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(\type(self)), \int((\float(width) * scaleX)), \int((\float(height) * scaleY)))
+            \image = imageCache.get(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(\type(self)), java_d2i((\float(width) * scaleX)), java_d2i((\float(height) * scaleY)))
         else:
-            \image = imageCache.get("createImage", \int((\float(width) * scaleX)), \int((\float(height) * scaleY)))
+            \image = imageCache.get("createImage", java_d2i((\float(width) * scaleX)), java_d2i((\float(height) * scaleY)))
         self.scale(originalImage, \image, scaleX, scaleY, True)
         return \image
 

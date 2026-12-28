@@ -15,8 +15,12 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
+from java.lang.JavaRuntimeStatic import java_index_of, java_trim, \java_new_string, java_string_call, java_parse_int  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.animation.IndexedAnimation import IndexedAnimation
 from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
@@ -24,6 +28,7 @@ from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterf
 
 @java_inherited_overloads
 class TextAnimation(*java_bases(IndexedAnimation, UpdateMyFontInterface)):
+    fontTextureOffset: \bool = True
     def _java_defaults(self):
         vars(self).setdefault("updateMyFontProcessor", None)
         vars(self).setdefault("myFontProcessor", None)
@@ -32,6 +37,7 @@ class TextAnimation(*java_bases(IndexedAnimation, UpdateMyFontInterface)):
         vars(self).setdefault("fontHeight", 0)
         vars(self).setdefault("offsetY", 0)
         vars(self).setdefault("textChangeListener", None)
+        vars(self).setdefault("hasTextAlpha", False)
 
     def _init_fields(self) -> None:
         from org.allbinary.graphics.Anchor import Anchor
@@ -44,6 +50,17 @@ class TextAnimation(*java_bases(IndexedAnimation, UpdateMyFontInterface)):
         self.fontHeight: \int = 0
         self.offsetY: \int = 0
         self.textChangeListener: \TextChangeListener = \TextChangeListener.getInstance()
+        if "hasTextAlpha" not in vars(self): self.hasTextAlpha: \bool = False
+
+
+    @staticmethod
+    def isFontTextureOffset() -> \bool:
+        return TextAnimation.fontTextureOffset
+
+
+    @staticmethod
+    def setFontTextureOffset(fontTextureOffset: \bool) -> None:
+        TextAnimation.fontTextureOffset = fontTextureOffset
 
 
     def __init__(self, \text: str, animationBehavior: \AnimationBehavior) -> None:
@@ -62,8 +79,8 @@ class TextAnimation(*java_bases(IndexedAnimation, UpdateMyFontInterface)):
         from org.allbinary.graphics.threed.SWTJOGLProcessor import SWTJOGLProcessor
         \font: \Font = \graphics.getFont()
         self.fontHeight = \font.getHeight()
-        adjustedFontHeight: \int = \int(-float(self.fontHeight) * 2.00)
-        self.offsetY = (adjustedFontHeight if java_predicate(SWTJOGLProcessor.getInstance(), "isJOGL") else 0)
+        adjustedFontHeight: \int = java_d2i(-float(self.fontHeight) * 2.00)
+        self.offsetY = (adjustedFontHeight if TextAnimation.fontTextureOffset and java_predicate(SWTJOGLProcessor.getInstance(), "isJOGL") else 0)
         self.textChangeListener.onMeasure()
         self.textChangeListener = \TextChangeListener.getInstance()
         self.myFontProcessor = \MyFontProcessor.getInstance()
@@ -80,12 +97,31 @@ class TextAnimation(*java_bases(IndexedAnimation, UpdateMyFontInterface)):
         self.paintXYNoUpdate(\graphics, x, y)
 
 
+    def setAlpha(self, alpha: \int) -> None:
+        java_super_call(super(), "setAlpha", alpha)
+        self.hasTextAlpha = True
+
+
     def paintXYNoUpdate(self, \graphics: \Graphics, x: \int, y: \int) -> None:
         from javax.microedition.lcdui.Graphics import \Graphics
-        self.basicSetColorUtil.setBasicColorP3(\graphics, self.getBasicColorP(), self.getColor())
+        if not (self.hasTextAlpha) or self.alphaP >= 255:
+            self.basicSetColorUtil.setBasicColorP3(\graphics, self.getBasicColorP(), self.getColor())
+            self.drawLines(\graphics, x, y)
+        elif self.alphaP > 0:
+            previousColor: \int = \graphics.getColor()
+            try:
+                color: \int = (((((self.alphaP) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | (self.getColor() & 0x00ffffff)
+                self.basicSetColorUtil.setBasicColorP3(\graphics, self.getBasicColorP(), color)
+                self.drawLines(\graphics, x, y)
+            finally:
+                \graphics.setColor(previousColor)
+
+
+    def drawLines(self, \graphics: \Graphics, x: \int, y: \int) -> None:
+        from javax.microedition.lcdui.Graphics import \Graphics
         size: \int = len(self.textArrayP)
         for index in range(0, size):
-            \graphics.drawString(self.textArrayP[index], x, y + self.offsetY + (index * self.fontHeight), self.anchor)
+            \graphics.drawString(self.textArrayP[index], x, (_jw if (_jw := y + self.offsetY + (index * self.fontHeight)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
 
 
     def setTextWithOnMeasure(self, \text: str, textChangeListener: \TextChangeListener) -> None:
@@ -104,14 +140,14 @@ class TextAnimation(*java_bases(IndexedAnimation, UpdateMyFontInterface)):
             endIndex: \int = 0
             while index >= 0:
                 startIndex = index
-                index = \text.find('\n', startIndex)
+                index = java_index_of(\text, '\n', startIndex)
                 endIndex = index
                 if index < 0:
                     endIndex = len(\text)
-                list_.add(\text[startIndex:endIndex])
+                list_.add(java_substring(\text, startIndex, endIndex))
                 if index < 0:
                     break
-                index += 1
+                index = index + 1 if index != 2147483647 else -2147483648
         if list_.size() > 0:
             textArray: list[str] = [None] * (list_.size())
             size: \int = list_.size()

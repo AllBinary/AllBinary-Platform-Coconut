@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from org.allbinary.animation.image.BaseImageAnimationFactory import BaseImageAnimationFactory
 
 
@@ -41,7 +42,7 @@ class AllBinaryScreenRelationalImageAnimationInterfaceFactory(BaseImageAnimation
         from org.microemu.android.device.AndroidImageInterface import AndroidImageInterface
         super().__init__(\image, PrimitiveIntUtil.getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory)
         \__class__._init_fields(self)
-        if self.lastImage != NullImage.NULL_IMAGE:
+        if self.lastImage is not NullImage.NULL_IMAGE:
             androidImageInterface: \AndroidImageInterface = self.lastImage
             androidImageInterface.getBitmap().recycle()
         scale: \float = ScreenRelationalUtil.getInstance().getScaleImage(\image)

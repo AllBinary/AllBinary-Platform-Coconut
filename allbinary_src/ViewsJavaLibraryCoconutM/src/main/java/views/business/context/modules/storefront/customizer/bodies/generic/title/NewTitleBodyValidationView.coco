@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
 from views.business.context.modules.storefront.customizer.bodies.generic.title.TitleBodyCustomizerView import TitleBodyCustomizerView
@@ -41,7 +43,7 @@ class NewTitleBodyValidationView(*java_bases(TitleBodyCustomizerView, Validation
         super().__init__(transformInfoInterface)
         \__class__._init_fields(self)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "NewTitleBodyValidationView()")
+            self.logUtil.putF("View Name: " + (_js if (_js := transformInfoInterface.getName()) is not None else "null"), self, "NewTitleBodyValidationView()")
         self.titleBody = TitleBodyValidation()
 
 
@@ -58,7 +60,7 @@ class NewTitleBodyValidationView(*java_bases(TitleBodyCustomizerView, Validation
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("View Name: " + self.getTransformInfoInterface().getName(), self, self.commonStrings.IS_VALID)
+                self.logUtil.putF("View Name: " + (_js if (_js := self.getTransformInfoInterface().getName()) is not None else "null"), self, self.commonStrings.IS_VALID)
             if True:
                 CustomizerUtil.getInstance().insert(self.getTransformInfoInterface(), self.titleBody)
             return True

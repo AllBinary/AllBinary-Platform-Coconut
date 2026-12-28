@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from tags.StoreValidationTransformTag import StoreValidationTransformTag
 
 
@@ -34,34 +35,34 @@ class WorkFlowsTag(StoreValidationTransformTag):
         from org.allbinary.globals.GLOBALS2 import GLOBALS2
         try:
             if self.getCommand() is not None:
-                if self.getCommand().compareTo(GLOBALS2.NEW) == 0:
+                if java_compare_to(self.getCommand(), GLOBALS2.NEW) == 0:
                     self.setName("New WorkFlow View")
                     self.setObjectFile("views.admin.workflow.NewView")
-                elif self.getCommand().compareTo(self.commonStrings.INSERT) == 0:
+                elif java_compare_to(self.getCommand(), self.commonStrings.INSERT) == 0:
                     self.setName("Add Validation WorkFlow View")
                     self.setObjectFile("views.admin.workflow.AddValidationView")
-                elif self.getCommand().compareTo(GLOBALS2.VIEW) == 0:
+                elif java_compare_to(self.getCommand(), GLOBALS2.VIEW) == 0:
                     self.setName("Validation WorkFlow View")
                     self.setObjectFile("views.admin.workflow.WorkflowsValidationView")
-                elif self.getCommand().compareTo(GLOBALS2.EDIT) == 0:
+                elif java_compare_to(self.getCommand(), GLOBALS2.EDIT) == 0:
                     self.setName("Validation WorkFlow View")
                     self.setObjectFile("views.admin.workflow.EditValidationView")
-                elif self.getCommand().compareTo(self.commonStrings.UPDATE) == 0:
+                elif java_compare_to(self.getCommand(), self.commonStrings.UPDATE) == 0:
                     self.setName("Update Validation WorkFlow View")
                     self.setObjectFile("views.admin.workflow.UpdateValidationView")
-                elif self.getCommand().compareTo(self.commonStrings.DELETE) == 0:
+                elif java_compare_to(self.getCommand(), self.commonStrings.DELETE) == 0:
                     self.setName("Delete Validation WorkFlow View")
                     self.setObjectFile("views.admin.workflow.DeleteValidationView")
-                elif self.getCommand().compareTo(GLOBALS2.BACKUP) == 0:
+                elif java_compare_to(self.getCommand(), GLOBALS2.BACKUP) == 0:
                     raise Exception("View not implemented")
-                elif self.getCommand().compareTo(GLOBALS2.RESTORE) == 0:
+                elif java_compare_to(self.getCommand(), GLOBALS2.RESTORE) == 0:
                     raise Exception("View not implemented")
-                elif self.getCommand().compareTo(self.commonStrings.DROP) == 0:
+                elif java_compare_to(self.getCommand(), self.commonStrings.DROP) == 0:
                     raise Exception("View not implemented")
-                elif self.getCommand().compareTo(self.commonStrings.CREATE) == 0:
+                elif java_compare_to(self.getCommand(), self.commonStrings.CREATE) == 0:
                     raise Exception("View not implemented")
                 else:
-                    raise Exception("No Such View Command: " + str(self.getCommand()))
+                    raise Exception("No Such View Command: " + (_js if (_js := self.getCommand()) is not None else "null"))
                 return java_super_call(super(), "doStartTag")
             raise Exception("Command Null")
         except Exception as e:

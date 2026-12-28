@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from javax.microedition.rms.RecordComparator import RecordComparator
 
 
@@ -65,7 +66,7 @@ class ScoreComparator(RecordComparator):
             return self.getLowTooHigh(scoreOne, scoreTwo)
 
 
-    def getHighTooLow(self, scoreOne: \int, scoreTwo: \int) -> \int:
+    def getHighTooLow(self, scoreOne: \long, scoreTwo: \long) -> \int:
         if scoreOne > scoreTwo:
             return RecordComparator.PRECEDES
         elif scoreOne < scoreTwo:
@@ -74,7 +75,7 @@ class ScoreComparator(RecordComparator):
             return RecordComparator.EQUIVALENT
 
 
-    def getLowTooHigh(self, scoreOne: \int, scoreTwo: \int) -> \int:
+    def getLowTooHigh(self, scoreOne: \long, scoreTwo: \long) -> \int:
         if scoreOne < scoreTwo:
             return RecordComparator.PRECEDES
         elif scoreOne > scoreTwo:

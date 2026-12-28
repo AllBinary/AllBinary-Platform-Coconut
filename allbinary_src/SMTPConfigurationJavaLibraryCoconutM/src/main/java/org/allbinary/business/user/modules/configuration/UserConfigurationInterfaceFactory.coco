@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 
 
 class UserConfigurationInterfaceFactory:
@@ -53,10 +55,10 @@ class UserConfigurationInterfaceFactory:
         from org.allbinary.logic.io.path.AbPath import AbPath
         from org.allbinary.logic.io.path.AbPathData import AbPathData
         from org.w3c.dom.Document import \Document
-        abPath: \AbPath = \AbPath(URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance().USERCONFIGURATIONPATH, \str(UserConfigurationInterfaceFactory.configurationName) + \str(userRole) + \str(AbPathData.getInstance().EXTENSION_SEP) + \str(UserConfigurationData.UNCRYPTED_EXTENSION))
+        abPath: \AbPath = \AbPath((_js if (_js := URLGLOBALS.getMainPath()) is not None else "null") + (_js if (_js := FREEBLISKET_PATH_GLOBALS.getInstance().USERCONFIGURATIONPATH) is not None else "null"), (UserConfigurationInterfaceFactory.configurationName if UserConfigurationInterfaceFactory.configurationName is not None else "null") + (_js if (_js := \str(userRole)) is not None else "null") + (_js if (_js := AbPathData.getInstance().EXTENSION_SEP) is not None else "null") + (UserConfigurationData.UNCRYPTED_EXTENSION if UserConfigurationData.UNCRYPTED_EXTENSION is not None else "null"))
         documentString: \str = CryptFileReader(UserConfigurationData.UNCRYPTED_EXTENSION, UserConfigurationData.ENCRYPTED_EXTENSION).get(abPath)
-        \document: \Document = DomDocumentHelper.create(documentString)
-        return UserConfigurationInterfaceFactory.getInstance(\document)
+        \document: \Document = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(documentString)
+        return getattr(UserConfigurationInterfaceFactory, "getInstance_j1_1", UserConfigurationInterfaceFactory.getInstance)(\document)
 
 
     # throws Exception

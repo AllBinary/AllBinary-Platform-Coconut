@@ -1,0 +1,7 @@
+# java module SWTWithoutJOGLJavaLibrary
+junit
+LoggingJ2MEAll
+Log
+CommonJavaLibrary
+microemu-midp
+microemu-cldc

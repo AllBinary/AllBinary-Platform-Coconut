@@ -18,6 +18,8 @@ from __future__ import annotations
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from org.allbinary.game.displayable.canvas.BasicMenuInputProcessor import BasicMenuInputProcessor
 
 
@@ -92,11 +94,11 @@ class CommandFormInputProcessor(BasicMenuInputProcessor):
         self.logUtil.putF(\str(command), self, self.PROCESS_COMMAND)
         features: \Features = \Features.getInstance()
         openGLFeatureFactory: \OpenGLFeatureFactory = \OpenGLFeatureFactory.getInstance()
-        if SWTUtil.isSWT and features.isFeature(openGLFeatureFactory.OPENGL) and command != GameCommandsFactory.getInstance().EXIT_COMMAND:
+        if SWTUtil.isSWT and features.isFeature(openGLFeatureFactory.OPENGL) and command is not GameCommandsFactory.getInstance().EXIT_COMMAND:
             CommandRunnable(self, command).run()
         else:
             PrimaryThreadPool.getInstance().runTask(CommandRunnable(self, command))
-        if command == GameCommandsFactory.getInstance().QUIT_COMMAND:
+        if command is GameCommandsFactory.getInstance().QUIT_COMMAND:
             return -1
         else:
             return 1
@@ -131,7 +133,7 @@ class CommandFormInputProcessor(BasicMenuInputProcessor):
     # throws Exception
     def processMotionInputs(self) -> \int:
         from org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
-        lastIndex: \int = self.motionGestureEventList.size() - 1
+        lastIndex: \int = (_jw if (_jw := self.motionGestureEventList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if lastIndex >= 0:
             motionGestureEvent: \MotionGestureEvent = self.motionGestureEventList.objectArray[lastIndex]
             self.processMotionInput(motionGestureEvent)
@@ -149,7 +151,7 @@ class CommandFormInputProcessor(BasicMenuInputProcessor):
         from org.allbinary.media.audio.SelectSound import \SelectSound
         touchMotionGestureFactory: \TouchMotionGestureFactory = \TouchMotionGestureFactory.getInstance()
         motionGestureInput: \MotionGestureInput = motionGestureEvent.getMotionGesture()
-        if motionGestureInput == touchMotionGestureFactory.RELEASED:
+        if motionGestureInput is touchMotionGestureFactory.RELEASED:
             point: \GPoint = motionGestureEvent.getCurrentPoint()
             if self.form.isInForm(point):
                 index: \int = self.form.getSelectedIndexForPoint(point)
@@ -169,7 +171,7 @@ class CommandFormInputProcessor(BasicMenuInputProcessor):
                 self.doubleClickTimeHelper.delay = self.DOUBLE_CLICK_DELAY
                 self.doubleClickTimeHelper.setStartTimeTNT()
             self.hasPressed = False
-        elif motionGestureInput == touchMotionGestureFactory.PRESSED:
+        elif motionGestureInput is touchMotionGestureFactory.PRESSED:
             self.doubleClickTimeHelper.delay = 0
             self.hasPressed = True
 

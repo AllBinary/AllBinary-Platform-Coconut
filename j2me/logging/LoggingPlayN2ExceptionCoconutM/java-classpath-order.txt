@@ -1,0 +1,22 @@
+# java module LoggingPlayN2Exception
+junit
+J2MEJsInteropCompatibilityJavaLibrary
+Log
+CommonJavaLibrary
+LogPlayN2JavaLibrary
+ExceptionHTMLJavaLibrary
+playn-core
+pythagoras
+react
+playn-html
+playn-core
+playn-webgl
+playn-webgl
+gwt-user
+jsinterop-annotations
+jsinterop-annotations
+validation-api
+validation-api
+javax.servlet-api
+sac
+gwt-voices

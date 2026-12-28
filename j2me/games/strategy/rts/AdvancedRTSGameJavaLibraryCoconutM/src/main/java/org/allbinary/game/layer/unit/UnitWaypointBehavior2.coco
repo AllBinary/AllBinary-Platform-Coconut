@@ -19,6 +19,8 @@ from java.lang.JavaRuntimeStatic import java_new_inner
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 from org.allbinary.game.layer.SteeringVisitor import SteeringVisitor
 from org.allbinary.game.layer.unit.UnitWaypointBehavior import UnitWaypointBehavior
@@ -112,7 +114,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
         if "waitingOnTargetPath" not in vars(self): self.waitingOnTargetPath: \bool = False
         if "waitingOnWaypointPath" not in vars(self): self.waitingOnWaypointPath: \bool = False
         self.targetWithoutCachedPathLayerInterface: \CollidableDestroyableDamageableLayer = \CollidableDestroyableDamageableLayer.getNullInstance()
-        self.buildingSteeringVisitor: \BuildingSteeringVisitor = java_new_inner(self, BuildingSteeringVisitor)
+        self.buildingSteeringVisitor: \BuildingSteeringVisitor = java_new_inner(self, UnitWaypointBehavior2.BuildingSteeringVisitor)
 
 
     def __init__(self, ownerAdvancedRTSGameLayer: \UnitLayer, fakeWaypoint: \AdvancedRTSGameLayer) -> None:
@@ -135,7 +137,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
     def initRange(self, weaponRange: \int) -> None:
         java_super_call(super(), "initRange", weaponRange)
         self.closeRange = weaponRange
-        self.sensorRange = weaponRange * 4
+        self.sensorRange = (_jw if (_jw := weaponRange * 4) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.initRange(self.associatedAdvancedRTSGameLayer, self.closeRange, self.sensorRange)
 
 
@@ -156,7 +158,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
         from org.allbinary.game.layer.AdvancedRTSGameLayer import \AdvancedRTSGameLayer
         from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
         if java_predicate(self.waypointPathRunnable, "isRunning"):
-            if self.waypointPathsListP != UnitWaypointBehavior2.runningWaypointPathList:
+            if self.waypointPathsListP is not UnitWaypointBehavior2.runningWaypointPathList:
                 self.waypointPathRunnable.setRunning(False)
                 if self.waitingOnTargetPath:
                     self.setTargetPath()
@@ -185,7 +187,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
     def onEnemyMovement(self, layerInterface: \AdvancedRTSGameLayer) -> None:
         from org.allbinary.game.layer.AdvancedRTSGameLayer import \AdvancedRTSGameLayer
         anotherTargetDistance: \int = self.layerDistanceUtil.getDistance(self.associatedAdvancedRTSGameLayer, layerInterface)
-        if layerInterface == self.currentTargetLayerInterfaceP:
+        if layerInterface is self.currentTargetLayerInterfaceP:
             self.setCurrentTargetDistance(anotherTargetDistance)
         else:
             self.processPossibleTarget(layerInterface, anotherTargetDistance)
@@ -196,7 +198,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
         from org.allbinary.game.layer.AdvancedRTSGameLayer import \AdvancedRTSGameLayer
         from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import \CollidableDestroyableDamageableLayer
         isShorterThanCurrentTargetDistance: \bool = self.getCurrentTargetDistance() > anotherTargetDistance
-        isCurrentTargetDestroyed: \bool = self.currentTargetLayerInterfaceP != \CollidableDestroyableDamageableLayer.getNullInstance() and java_predicate(self.currentTargetLayerInterfaceP, "isDestroyed")
+        isCurrentTargetDestroyed: \bool = self.currentTargetLayerInterfaceP is not \CollidableDestroyableDamageableLayer.getNullInstance() and java_predicate(self.currentTargetLayerInterfaceP, "isDestroyed")
         self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processPossibleTarget(self.associatedAdvancedRTSGameLayer, self, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed)
         if java_predicate(self, "isWaypointListEmptyOrOnlyTargets") and self.isInSensorRange(layerInterface, anotherTargetDistance) and (isShorterThanCurrentTargetDistance or isCurrentTargetDestroyed):
             self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processSetTarget(self.associatedAdvancedRTSGameLayer, self, layerInterface, anotherTargetDistance)
@@ -211,7 +213,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
         from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import \GeographicMapCellPosition
         from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import \SimpleGeographicMapCellPositionFactory
         if java_predicate(self, "isTrackingWaypoint") or java_predicate(self.associatedAdvancedRTSGameLayer.getParentLayer(), "isDestroyed"):
-            if java_predicate(self.progressTimeDelayHelper, "isTimeTNT") and self.nextUnvisitedPathGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
+            if java_predicate(self.progressTimeDelayHelper, "isTimeTNT") and self.nextUnvisitedPathGeographicMapCellPosition is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
                 self.associatedAdvancedRTSGameLayer.teleportTo(self.nextUnvisitedPathGeographicMapCellPosition)
             if java_predicate(self.getCompleteTimeDelayHelper(), "isTimeTNT"):
                 geographicMapCellPosition: \GeographicMapCellPosition = self.currentGeographicMapCellHistoryP.getTracked().get(self.currentGeographicMapCellHistoryP.getSize() - 1)
@@ -248,13 +250,13 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
     # throws Exception
     def setTargetPath(self) -> None:
         from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import \CollidableDestroyableDamageableLayer
-        if self.currentTargetLayerInterfaceP != \CollidableDestroyableDamageableLayer.getNullInstance():
+        if self.currentTargetLayerInterfaceP is not \CollidableDestroyableDamageableLayer.getNullInstance():
             if java_predicate(self.currentTargetLayerInterfaceP, "isDestroyed"):
                 self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.setTargetPath(self.associatedAdvancedRTSGameLayer)
                 self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings.KILL, self.basicColorFactory.ORANGE)
                 self.clearTarget()
                 return
-            if self.currentTargetLayerInterfaceP == self.waypointPathRunnable.getTargetLayer():
+            if self.currentTargetLayerInterfaceP is self.waypointPathRunnable.getTargetLayer():
                 self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.setTargetPathIgnoreNewPath(self.associatedAdvancedRTSGameLayer, self)
                 self.insertWaypoint(0, self.currentTargetLayerInterfaceP)
                 self.setRandomGeographicMapCellHistory(self.waypointPathsListP)
@@ -288,7 +290,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
                     self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processWaypointTracked(self.associatedAdvancedRTSGameLayer, self)
                     if self.visitIfAtMidPoint(geographicMapCellPosition):
                         self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processWaypointTrackedVisit(self.associatedAdvancedRTSGameLayer, geographicMapCellPosition)
-                    if java_predicate(self.currentGeographicMapCellHistoryP, "isAllVisited2") and self.currentTargetLayerInterfaceP != \CollidableDestroyableDamageableLayer.getNullInstance():
+                    if java_predicate(self.currentGeographicMapCellHistoryP, "isAllVisited2") and self.currentTargetLayerInterfaceP is not \CollidableDestroyableDamageableLayer.getNullInstance():
                         oldWaypointLayer: \AdvancedRTSGameLayer = self.currentTargetLayerInterfaceP
                         oldWaypointLayer.getWaypointBehavior().getWaypoint().visit(self.associatedAdvancedRTSGameLayer)
                         self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings.ALL_VISITED_SHORT, self.basicColorFactory.GREEN)
@@ -322,7 +324,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
         from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import \GeographicMapCellPosition
         from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import \SimpleGeographicMapCellPositionFactory
         unitLayer: \UnitLayer = self.associatedAdvancedRTSGameLayer
-        if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and self.nextUnvisitedPathGeographicMapCellPosition == geographicMapCellPosition:
+        if geographicMapCellPosition is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and self.nextUnvisitedPathGeographicMapCellPosition is geographicMapCellPosition:
             point: \GPoint = geographicMapCellPosition.getMidPoint()
             afterNextPoint: \GPoint = self.afterNextUnvisitedPathGeographicMapCellPosition.getMidPoint()
             beyondMidPoint: \bool = True
@@ -352,13 +354,13 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
         from org.allbinary.game.layer.AdvancedRTSGameLayer import \AdvancedRTSGameLayer
         from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import \CollidableDestroyableDamageableLayer
         self.targetWithoutCachedPathLayerInterface = \CollidableDestroyableDamageableLayer.getNullInstance()
-        for index in range(self.getPossibleTargetList().size() - 1, 0 - 1, -1):
+        for index in range((_jw if (_jw := self.getPossibleTargetList().size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             layerInterface: \AdvancedRTSGameLayer = self.getPossibleTargetList().get(index)
             if java_predicate(layerInterface, "isDestroyed"):
                 self.getPossibleTargetList().remove(layerInterface)
             else:
                 self.onEnemyMovement(layerInterface)
-        if self.targetWithoutCachedPathLayerInterface != \CollidableDestroyableDamageableLayer.getNullInstance():
+        if self.targetWithoutCachedPathLayerInterface is not \CollidableDestroyableDamageableLayer.getNullInstance():
             self.waitingOnTargetPath = True
             self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings.THINKING_ABOUT_TARGET, self.basicColorFactory.GREEN)
             self.runWaypointPathTask(self.currentTargetLayerInterfaceP)
@@ -369,7 +371,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
     def processTargeting(self) -> None:
         from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import \CollidableDestroyableDamageableLayer
         from org.allbinary.graphics.GPoint import \GPoint
-        if self.currentTargetLayerInterfaceP != \CollidableDestroyableDamageableLayer.getNullInstance() and (self.isInSensorRange(self.currentTargetLayerInterfaceP, self.getCurrentTargetDistance()) or java_predicate(self, "isTrackingWaypoint")):
+        if self.currentTargetLayerInterfaceP is not \CollidableDestroyableDamageableLayer.getNullInstance() and (self.isInSensorRange(self.currentTargetLayerInterfaceP, self.getCurrentTargetDistance()) or java_predicate(self, "isTrackingWaypoint")):
             if java_predicate(self.currentTargetLayerInterfaceP, "isDestroyed"):
                 self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.targetDestroyed(self.associatedAdvancedRTSGameLayer)
                 self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings.KILL, self.basicColorFactory.ORANGE)
@@ -402,7 +404,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
         self.setCurrentPathGeographicMapCellPosition(self.nextUnvisitedPathGeographicMapCellPosition)
         self.nextUnvisitedPathGeographicMapCellPosition = self.currentGeographicMapCellHistoryP.getFirstUnvisited()
         self.afterNextUnvisitedPathGeographicMapCellPosition = self.currentGeographicMapCellHistoryP.getAfterIfNotLast(self.nextUnvisitedPathGeographicMapCellPosition)
-        if self.getCurrentPathGeographicMapCellPosition() != self.nextUnvisitedPathGeographicMapCellPosition:
+        if self.getCurrentPathGeographicMapCellPosition() is not self.nextUnvisitedPathGeographicMapCellPosition:
             self.progressTimeDelayHelper.setStartTimeTNT()
 
 
@@ -438,7 +440,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
         self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.removeWaypoint(self.associatedAdvancedRTSGameLayer, self, waypointLayer, reason)
         self.targetList.remove(waypointLayer)
         self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.removeWaypointList(self.associatedAdvancedRTSGameLayer, self, self.targetList)
-        if self.currentTargetLayerInterfaceP == waypointLayer:
+        if self.currentTargetLayerInterfaceP is waypointLayer:
             self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.removeWaypointClear(self.associatedAdvancedRTSGameLayer)
             self.clearTarget()
 
@@ -461,7 +463,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
         list_: \BasicArrayList = self.targetList
         if list_.size() == 0:
             return True
-        for index in range(list_.size() - 1, 0 - 1, -1):
+        for index in range((_jw if (_jw := list_.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             layerInterface: \AdvancedRTSGameLayer = list_.get(index)
             if java_predicate(layerInterface, "isWaypointListEmptyOrOnlyTargets"):
                 return False
@@ -482,7 +484,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
         from org.allbinary.logic.string.StringMaker import StringMaker
         from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import \CollidableDestroyableDamageableLayer
         stringBuffer: \StringMaker = \StringMaker()
-        if self.currentTargetLayerInterfaceP != \CollidableDestroyableDamageableLayer.getNullInstance():
+        if self.currentTargetLayerInterfaceP is not \CollidableDestroyableDamageableLayer.getNullInstance():
             stringBuffer.append(UnitWaypointBehavior2.TARGET_LAYER)
             stringBuffer.append(self.commonSeps.SPACE)
             stringBuffer.append(self.currentTargetLayerInterfaceP.getName())
@@ -497,7 +499,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
     def addWaypointFromUser(self, advancedRTSGameLayer: \AdvancedRTSGameLayer) -> None:
         from org.allbinary.game.layer.AdvancedRTSGameLayer import \AdvancedRTSGameLayer
         if java_predicate(advancedRTSGameLayer, "isDestroyed"):
-            raise Exception("Trying to add a dead: " + \str(advancedRTSGameLayer))
+            raise Exception("Trying to add a dead: " + java_str(advancedRTSGameLayer))
         self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.addWaypointFromUser(self.associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
         self.targetList.clear()
         self.targetList.add(advancedRTSGameLayer)

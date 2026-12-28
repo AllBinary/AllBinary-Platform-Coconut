@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -34,7 +35,7 @@ class InGameOptionsFormFactory:
     @staticmethod
     def getInstance() -> \InGameOptionsFormFactory:
         from org.allbinary.logic.NullUtil import NullUtil
-        if InGameOptionsFormFactory.instance == NullUtil.getInstance().NULL_OBJECT:
+        if InGameOptionsFormFactory.instance is NullUtil.getInstance().NULL_OBJECT:
             InGameOptionsFormFactory.instance = InGameOptionsFormFactory()
         return InGameOptionsFormFactory.instance
 
@@ -47,7 +48,7 @@ class InGameOptionsFormFactory:
         from org.allbinary.init.Init import Init
         from org.allbinary.string.CommonStrings import CommonStrings
         try:
-            if self.SINGLETON == \CommandForm.getNullCommandForm():
+            if self.SINGLETON is \CommandForm.getNullCommandForm():
                 initInterface.init()
                 self.SINGLETON = InGameOptionsForm(commandListener, title, backgrounBasicColor, foregroundBasicColor)
         except Exception as e:

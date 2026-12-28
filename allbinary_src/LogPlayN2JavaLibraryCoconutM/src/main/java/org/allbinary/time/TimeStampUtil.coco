@@ -15,7 +15,9 @@
 
 from __future__ import annotations
 
-import datetime
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+import datetime  # NOQA
+from java.util.Date import Date
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -36,7 +38,7 @@ class TimeStampUtil:
     def getAsString(self) -> str:
         from com.google.gwt.i18n.client.DateTimeFormat import DateTimeFormat
         simpleDataFormat: \DateTimeFormat = \DateTimeFormat.getFormat("yyyy-MM-dd HH:mm:ss.SSS")
-        date: \datetime.datetime = datetime.datetime()
+        date: \Date = \Date()
         return simpleDataFormat.format(date)
 # from com.google.gwt.i18n.client.DateTimeFormat import DateTimeFormat
 # from java.util.Date import Date

@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -102,9 +104,9 @@ class DomHelper:
         numberOfNodes: \int = nodeList.getLength()
         for index in range(0, numberOfNodes):
             node: \Node = nodeList.item(index)
-            if node.getNodeName().compareTo(nodeName) == 0:
+            if java_compare_to(node.getNodeName(), nodeName) == 0:
                 return node.getChildNodes()
-        raise Exception(nodeName + " Node Not Found")
+        raise Exception((nodeName if nodeName is not None else "null") + " Node Not Found")
 
 
     # throws Exception
@@ -146,10 +148,10 @@ class DomHelper:
         numberOfNodes: \int = nodeList.getLength()
         for index in range(0, numberOfNodes):
             node: \Node = nodeList.item(index)
-            self.logUtil.putF("NodeName: " + str(node.getNodeName()), self, "searchNodeList")
-            if node.getNodeName().compareTo(nodeName) == 0:
+            self.logUtil.putF("NodeName: " + (_js if (_js := node.getNodeName()) is not None else "null"), self, "searchNodeList")
+            if java_compare_to(node.getNodeName(), nodeName) == 0:
                 return node
-        raise Exception(nodeName + " Node Not Found in search")
+        raise Exception((nodeName if nodeName is not None else "null") + " Node Not Found in search")
 
 
     # throws Exception
@@ -160,10 +162,10 @@ class DomHelper:
         numberOfNodes: \int = nodeList.size()
         for index in range(0, numberOfNodes):
             node: \Node = nodeList.get(index)
-            self.logUtil.putF("NodeName: " + str(node.getNodeName()), self, "searchNodeList")
-            if node.getNodeName().compareTo(nodeName) == 0:
+            self.logUtil.putF("NodeName: " + (_js if (_js := node.getNodeName()) is not None else "null"), self, "searchNodeList")
+            if java_compare_to(node.getNodeName(), nodeName) == 0:
                 return node
-        raise Exception(nodeName + " Node Not Found in search")
+        raise Exception((nodeName if nodeName is not None else "null") + " Node Not Found in search")
 
     def searchNodeList(self, *args):
         if len(args) == 2 and True and (args[0] is None or isinstance(args[0], str)) and (args[1] is None or any(base.__name__ == "NodeList" for base in \type(args[1]).__mro__)):

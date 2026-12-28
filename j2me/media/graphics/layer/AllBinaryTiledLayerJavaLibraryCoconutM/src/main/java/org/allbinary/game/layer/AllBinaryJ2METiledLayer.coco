@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
 
 
@@ -71,19 +73,17 @@ class AllBinaryJ2METiledLayer(AllBinaryTiledLayer):
         stringMaker: \StringMaker = \StringMaker()
         rowIndex = firstRow
         while rowIndex < totalRows:
-            # continue skips the update below
             x = x0
             columnIndex = firstColumn
             while columnIndex < totalColumns:
-                # continue skips the update below
                 tile = self.tiledLayerP.getCell(columnIndex, rowIndex)
                 if tile < 0:
                     tile = self.tiledLayerP.getAnimatedTile(tile)
                 if tile == 0:
-                    continue
-                tile -= 1
+                    columnIndex += 1; x += tileWidth; continue
+                tile = tile - 1 if tile != -2147483648 else 2147483647
                 stringMaker.delete(0, stringMaker.length())
-                graphics.drawString(str(stringMaker.appendint(columnIndex).append(commonSeps.COMMA).appendint(rowIndex).append(commonSeps.COLON).appendint(tile)), x + 5, y + 10, 0)
+                graphics.drawString(str(stringMaker.appendint(columnIndex).append(commonSeps.COMMA).appendint(rowIndex).append(commonSeps.COLON).appendint(tile)), (_jw if (_jw := x + 5) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := y + 10) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
                 columnIndex += 1
                 x += tileWidth
             rowIndex += 1
@@ -93,12 +93,12 @@ class AllBinaryJ2METiledLayer(AllBinaryTiledLayer):
 
     def moveDXY(self, dx: \int, dy: \int) -> None:
         self.tiledLayerP.move(dx, dy)
-        java_super_call(super(), "moveDXY", -dx, -dy)
+        java_super_call(super(), "moveDXY", (_jw if (_jw := -dx) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := -dy) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 
     def setPosition(self, x: \int, y: \int, z: \int) -> None:
         self.tiledLayerP.setPosition(x, y)
-        java_super_call(super(), "setPosition", -x, -y, z)
+        java_super_call(super(), "setPosition", (_jw if (_jw := -x) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := -y) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), z)
 
 
     def getTiledLayer(self) -> \TiledLayer:

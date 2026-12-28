@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 
 
 class StringMaker:
@@ -22,47 +24,47 @@ class StringMaker:
         from jsinterop.annotations.JsMethod import JsMethod  # NOQA
         if string is None: string = "null"
         stringLength: \int = len(string)
-        self.ensureCapacity(self.currentLength + stringLength)
+        self.ensureCapacity((_jw if (_jw := self.currentLength + stringLength) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         self.charArray[self.currentLength:self.currentLength + (stringLength - 0)] = list(string[0:stringLength])
 
-        self.currentLength += stringLength
+        self.currentLength = (_jw if (_jw := self.currentLength + stringLength) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         return self
 
 
     def appendchar(self, c: str) -> \StringMaker:
         from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
-        self.ensureCapacity(self.currentLength + 1)
-        self.charArray[((setattr(self, "currentLength", self.currentLength + 1) or self.currentLength) - 1)] = c
+        self.ensureCapacity((_jw if (_jw := self.currentLength + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.charArray[(setattr(self, "currentLength", _jo1 + 1 if (_jo1 := self.currentLength) < 1073741823 else (_jo1 + 1 if _jo1 != 2147483647 else -2147483648)) or _jo1)] = c
         return self
 
 
     def appendCharArray(self, charArray: list[str], start: \int, end: \int) -> \StringMaker:
         from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
-        self.ensureCapacity(self.currentLength + (end - start))
+        self.ensureCapacity((_jw if (_jw := self.currentLength + (end - start)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         for index in range(start, end):
-            self.charArray[((setattr(self, "currentLength", self.currentLength + 1) or self.currentLength) - 1)] = charArray[index]
+            self.charArray[(setattr(self, "currentLength", _jo1 + 1 if (_jo1 := self.currentLength) < 1073741823 else (_jo1 + 1 if _jo1 != 2147483647 else -2147483648)) or _jo1)] = charArray[index]
         return self
 
 
     def appendbyte(self, b: \int) -> \StringMaker:
         from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
-        self.append(str(b))
+        self.append(java_str(b))
         return self
 
 
     def appendshort(self, b: \int) -> \StringMaker:
         from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
-        self.append(str(b))
+        self.append(java_str(b))
         return self
 
 
     def appendint(self, i: \int) -> \StringMaker:
         from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
-        self.append(str(i))
+        self.append(java_str(i))
         return self
 
 
-    def appendlong(self, l: \int) -> \StringMaker:
+    def appendlong(self, l: \long) -> \StringMaker:
         from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
         self.append(str(l))
         return self
@@ -70,25 +72,25 @@ class StringMaker:
 
     def appendfloat(self, f: float) -> \StringMaker:
         from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
-        self.append(str(f))
+        self.append(java_float_str(f))
         return self
 
 
     def appendboolean(self, \bool: \bool) -> \StringMaker:
         from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
         if \bool:
-            self.ensureCapacity(self.currentLength + 4)
-            self.charArray[((setattr(self, "currentLength", self.currentLength + 1) or self.currentLength) - 1)] = 't'
-            self.charArray[((setattr(self, "currentLength", self.currentLength + 1) or self.currentLength) - 1)] = 'r'
-            self.charArray[((setattr(self, "currentLength", self.currentLength + 1) or self.currentLength) - 1)] = 'u'
-            self.charArray[((setattr(self, "currentLength", self.currentLength + 1) or self.currentLength) - 1)] = 'e'
+            self.ensureCapacity((_jw if (_jw := self.currentLength + 4) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            self.charArray[(setattr(self, "currentLength", _jo1 + 1 if (_jo1 := self.currentLength) < 1073741823 else (_jo1 + 1 if _jo1 != 2147483647 else -2147483648)) or _jo1)] = 't'
+            self.charArray[(setattr(self, "currentLength", _jo1 + 1 if (_jo1 := self.currentLength) < 1073741823 else (_jo1 + 1 if _jo1 != 2147483647 else -2147483648)) or _jo1)] = 'r'
+            self.charArray[(setattr(self, "currentLength", _jo1 + 1 if (_jo1 := self.currentLength) < 1073741823 else (_jo1 + 1 if _jo1 != 2147483647 else -2147483648)) or _jo1)] = 'u'
+            self.charArray[(setattr(self, "currentLength", _jo1 + 1 if (_jo1 := self.currentLength) < 1073741823 else (_jo1 + 1 if _jo1 != 2147483647 else -2147483648)) or _jo1)] = 'e'
         else:
-            self.ensureCapacity(self.currentLength + 5)
-            self.charArray[((setattr(self, "currentLength", self.currentLength + 1) or self.currentLength) - 1)] = 'f'
-            self.charArray[((setattr(self, "currentLength", self.currentLength + 1) or self.currentLength) - 1)] = 'a'
-            self.charArray[((setattr(self, "currentLength", self.currentLength + 1) or self.currentLength) - 1)] = 'l'
-            self.charArray[((setattr(self, "currentLength", self.currentLength + 1) or self.currentLength) - 1)] = 's'
-            self.charArray[((setattr(self, "currentLength", self.currentLength + 1) or self.currentLength) - 1)] = 'e'
+            self.ensureCapacity((_jw if (_jw := self.currentLength + 5) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            self.charArray[(setattr(self, "currentLength", _jo1 + 1 if (_jo1 := self.currentLength) < 1073741823 else (_jo1 + 1 if _jo1 != 2147483647 else -2147483648)) or _jo1)] = 'f'
+            self.charArray[(setattr(self, "currentLength", _jo1 + 1 if (_jo1 := self.currentLength) < 1073741823 else (_jo1 + 1 if _jo1 != 2147483647 else -2147483648)) or _jo1)] = 'a'
+            self.charArray[(setattr(self, "currentLength", _jo1 + 1 if (_jo1 := self.currentLength) < 1073741823 else (_jo1 + 1 if _jo1 != 2147483647 else -2147483648)) or _jo1)] = 'l'
+            self.charArray[(setattr(self, "currentLength", _jo1 + 1 if (_jo1 := self.currentLength) < 1073741823 else (_jo1 + 1 if _jo1 != 2147483647 else -2147483648)) or _jo1)] = 's'
+            self.charArray[(setattr(self, "currentLength", _jo1 + 1 if (_jo1 := self.currentLength) < 1073741823 else (_jo1 + 1 if _jo1 != 2147483647 else -2147483648)) or _jo1)] = 'e'
         return self
 
 
@@ -96,7 +98,7 @@ class StringMaker:
         from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
         oldCapacity: \int = len(self.charArray)
         if minSize > oldCapacity:
-            newCapacity: \int = oldCapacity * 3
+            newCapacity: \int = (_jw if (_jw := oldCapacity * 3) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if newCapacity < minSize:
                 newCapacity = minSize
             copy: list[str] = ['\0'] * (newCapacity)
@@ -112,7 +114,7 @@ class StringMaker:
 
     def delete(self, start: \int, end: \int) -> \StringMaker:
         from jsinterop.annotations.JsMethod import \JsMethod  # NOQA
-        self.currentLength -= (end - start)
+        self.currentLength = (_jw if (_jw := self.currentLength - (end - start)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         return self
 
 

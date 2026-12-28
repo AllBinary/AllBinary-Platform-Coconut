@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 
 
 class GeographicMapCellPositionTracking:
@@ -33,7 +34,7 @@ class GeographicMapCellPositionTracking:
     # throws Exception
     def getCurrentOverCellType(self, geographicMap: \BasicGeographicMap) -> \GeographicMapCellType:
         geographicMapCellPosition: \GeographicMapCellPosition = self.currentGeographicMapCellPosition
-        if geographicMapCellPosition != self.previousGeographicMapCellPosition:
+        if geographicMapCellPosition is not self.previousGeographicMapCellPosition:
             self.currentCellType = geographicMap.getCellTypeAt(geographicMapCellPosition)
         return self.currentCellType
 
@@ -43,18 +44,18 @@ class GeographicMapCellPositionTracking:
         from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
         from org.allbinary.game.displayable.canvas.AllBinaryGameCanvasInterface import AllBinaryGameCanvasInterface
         from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        if gameCanvasInterface != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
+        if gameCanvasInterface is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
             geographicMapCompositeInterface: \GeographicMapCompositeInterface = gameCanvasInterface.getLayerManager()
             geographicMapInterface: \BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
             self.newGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(\layer.getXP() + \layer.getHalfWidth(), \layer.getYP() + \layer.getHalfHeight())
-            if self.newGeographicMapCellPosition != self.currentGeographicMapCellPosition:
+            if self.newGeographicMapCellPosition is not self.currentGeographicMapCellPosition:
                 self.currentGeographicMapCellPosition = self.newGeographicMapCellPosition
                 return True
         return False
 
 
     def updateEnd(self) -> bool:
-        if self.currentGeographicMapCellPosition != self.previousGeographicMapCellPosition:
+        if self.currentGeographicMapCellPosition is not self.previousGeographicMapCellPosition:
             self.previousGeographicMapCellPosition = self.currentGeographicMapCellPosition
             return True
         return False

@@ -1,0 +1,2 @@
+# java module J2MEExceptionLibrary
+junit

@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import UserEmailEventListenerInterface
 
 
@@ -52,7 +54,7 @@ class UserEmailEventListenerModule(UserEmailEventListenerInterface):
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            self.logUtil.putF("Add Email To Que For Sending: " + \str(emailEvent), self, "onEmailSendRequest")
+            self.logUtil.putF("Add Email To Que For Sending: " + (_js if (_js := \str(emailEvent)) is not None else "null"), self, "onEmailSendRequest")
         to: \str = self.userInterface.getMainEmail()
         email: \BasicEmail = \BasicEmail(emailEvent.getEmailInfo(), to)
         EmailQueueFactory.getInstance().offer(email.getEmail())

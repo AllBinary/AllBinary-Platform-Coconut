@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from org.allbinary.logic.visual.dhtml.html.HtmlTag import HtmlTag
 
 
@@ -107,23 +109,23 @@ class HtmlTable(HtmlTag):
         result: \str = stringUtil.EMPTY_STRING
         attributeKeys: list[object] = self.otherAttributes.keySet().toArray()
         result = self.before
-        result += \str(self.START)
-        result += " "
+        result = result if result is not None else "null"; result += java_str(self.START)
+        result = result if result is not None else "null"; result += " "
         for i in range(0, len(attributeKeys)):
             key: \str = attributeKeys[i]
             value: \str = self.otherAttributes.get(key)
-            if value is not None and ((value > stringUtil.EMPTY_STRING) - (value < stringUtil.EMPTY_STRING)) != 0:
-                result += \str(key)
-                result += "=\""
-                result += \str(value)
-                result += "\" "
-        result += \str(self.END)
+            if value is not None and java_compare_to(value, stringUtil.EMPTY_STRING) != 0:
+                result = result if result is not None else "null"; result += java_str(key)
+                result = result if result is not None else "null"; result += "=\""
+                result = result if result is not None else "null"; result += java_str(value)
+                result = result if result is not None else "null"; result += "\" "
+        result = result if result is not None else "null"; result += java_str(self.END)
         size: \int = self.htmlRowsVector.size()
         for i in range(0, size):
-            result += \str(\str(self.htmlRowsVector.get(i)))
-            result += " "
-        result += \str(self.ENDTAG)
-        result += \str(self.after)
+            result = result if result is not None else "null"; result += java_str(\str(self.htmlRowsVector.get(i)))
+            result = result if result is not None else "null"; result += " "
+        result = result if result is not None else "null"; result += java_str(self.ENDTAG)
+        result = result if result is not None else "null"; result += java_str(self.after)
         return result
 
     def __str__(self) -> \str:

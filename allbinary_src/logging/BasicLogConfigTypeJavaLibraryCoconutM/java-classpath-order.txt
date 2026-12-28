@@ -1,0 +1,7 @@
+# java module BasicLogConfigTypeJavaLibrary
+junit
+LoggingJ2MEAll
+Log
+CommonJavaLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary

@@ -16,6 +16,9 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
+from java.lang.JavaRuntimeStatic import java_index_of, java_trim, \java_new_string, java_string_call, java_parse_int  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -96,15 +99,16 @@ class OpenGLCapabilities:
             stringBuffer: \StringMaker = \StringMaker()
             self.glVersionString = gl.glGetString(GL10.GL_VERSION)
             GL_SHADING_LANGUAGE_VERSION: \int = 0x8b8c
-            self.glShaderVersionString = gl.glGetString(GL_SHADING_LANGUAGE_VERSION)
+            fixedES: \bool = self.glVersionString is not None and (self.glVersionString.startswith("OpenGL ES-CM 1.") or self.glVersionString.startswith("OpenGL ES-CL 1.") or self.glVersionString.startswith("OpenGL ES 1."))
+            self.glShaderVersionString = (None if fixedES else gl.glGetString(GL_SHADING_LANGUAGE_VERSION))
             if self.glShaderVersionString is None:
                 self.glShaderVersionString = self.stringUtil.EMPTY_STRING
             try:
                 if self.glShaderVersionString is not None and self.glShaderVersionString.find('.') >= 0:
                     startIndex: \int = self.glShaderVersionString.rfind(' ')
                     if startIndex >= 0:
-                        self.glShaderVersionString = self.glShaderVersionString[startIndex + 1:]
-                    self.shaderVersion = \int(self.glShaderVersionString.replace(\CommonSeps.getInstance().PERIOD, \StringUtil.getInstance().EMPTY_STRING))
+                        self.glShaderVersionString = java_substring(self.glShaderVersionString, (_jw if (_jw := startIndex + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                    self.shaderVersion = java_parse_int(self.glShaderVersionString.replace(\CommonSeps.getInstance().PERIOD, \StringUtil.getInstance().EMPTY_STRING), 10)
             except Exception as e:
                 commonStrings: \CommonStrings = \CommonStrings.getInstance()
                 self.logUtil.put(commonStrings.EXCEPTION, self, METHOD_NAME, e)
@@ -122,10 +126,10 @@ class OpenGLCapabilities:
             if self.glRenderer is None:
                 self.glRenderer = self.stringUtil.EMPTY_STRING
             if self.glRenderer.lower().find("pixelflinger") >= 0:
-                self.acceleratedString = "Probably Not for " + self.glRenderer
+                self.acceleratedString = "Probably Not for " + (self.glRenderer if self.glRenderer is not None else "null")
                 self.possiblyAccelerated = False
             else:
-                self.acceleratedString = "Probably for " + self.glRenderer
+                self.acceleratedString = "Probably for " + (self.glRenderer if self.glRenderer is not None else "null")
                 self.possiblyAccelerated = True
             self.glExtensionDrawTexture = False
             if self.glVersionString is None:
@@ -135,6 +139,14 @@ class OpenGLCapabilities:
                 self.glVersion = self.VERSION_1_0
             elif self.glVersionString.find(" 1.1") >= 0:
                 self.glVersion = self.VERSION_1_1
+            elif self.glVersionString.startswith("OpenGL ES 2.0"):
+                self.glVersion = self.VERSION_2_0
+            elif self.glVersionString.startswith("OpenGL ES 3.0"):
+                self.glVersion = self.VERSION_3_0
+            elif self.glVersionString.startswith("OpenGL ES 3.1"):
+                self.glVersion = self.VERSION_3_1
+            elif self.glVersionString.startswith("OpenGL ES 3.2"):
+                self.glVersion = self.VERSION_3_2
             else:
                 self.glVersion = self.VERSION_UNK
             if isinstance(gl, GL11):

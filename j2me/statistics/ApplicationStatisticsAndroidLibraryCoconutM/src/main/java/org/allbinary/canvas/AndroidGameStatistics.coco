@@ -18,6 +18,8 @@ from __future__ import annotations
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_divide  # NOQA
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from org.allbinary.canvas.BaseGameStatistics import BaseGameStatistics
 
 
@@ -62,7 +64,7 @@ class AndroidGameStatistics(BaseGameStatistics):
 
 
     def nextOnDraw(self) -> None:
-        self.totalOnDraws += 1
+        self.totalOnDraws = self.totalOnDraws + 1 if self.totalOnDraws != 9223372036854775807 else -9223372036854775808
 
 
     def toStringArray(self) -> list[\str]:
@@ -70,18 +72,18 @@ class AndroidGameStatistics(BaseGameStatistics):
         for index in range(0, len(stringArray)):
             self.ANDROID_STRING_ARRAY[index] = stringArray[index]
         totalTime: \int = self.getTimeDelayHelper().getElapsed(self.gameTickTimeDelayHelper.startTime)
-        totalTime = (\int(totalTime / 10000))
+        totalTime = (java_ldiv(totalTime, 10000))
         self.ANDROID_STRING_ARRAY[10] = self.TOTAL_ONDRAWS
-        self.ANDROID_STRING_ARRAY[11] = \str(self.totalOnDraws)
+        self.ANDROID_STRING_ARRAY.__setitem__(11, \str(self.totalOnDraws))
         self.ANDROID_STRING_ARRAY[12] = self.ONDRAWS_RATE
-        self.ANDROID_STRING_ARRAY[13] = \str(\int(self.totalOnDraws / totalTime))
+        self.ANDROID_STRING_ARRAY.__setitem__(13, \str(java_ldiv(self.totalOnDraws, totalTime)))
         return self.ANDROID_STRING_ARRAY
 
 
     def toString(self) -> \str:
         from org.allbinary.logic.string.StringMaker import StringMaker
         totalTime: \int = self.getTimeDelayHelper().getElapsed(self.gameTickTimeDelayHelper.startTime)
-        totalTime = (\int(totalTime / 1000))
+        totalTime = (java_ldiv(totalTime, 1000))
         if totalTime > 0:
             stringBuffer: \StringMaker = \StringMaker()
             stringBuffer.append(java_super_call(super(), "toStringAt", totalTime))
@@ -89,7 +91,7 @@ class AndroidGameStatistics(BaseGameStatistics):
                 stringBuffer.append(self.TOTAL_ONDRAWS)
                 stringBuffer.append(\str(self.totalOnDraws))
                 stringBuffer.append(self.ONDRAWS_RATE)
-                drawsOverTime: \str = \str(\int(self.totalOnDraws / totalTime))
+                drawsOverTime: \str = \str(java_ldiv(self.totalOnDraws, totalTime))
                 stringBuffer.append(drawsOverTime)
             return \str(stringBuffer)
         else:

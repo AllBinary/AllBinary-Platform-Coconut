@@ -15,8 +15,12 @@
 
 from __future__ import annotations
 
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide  # NOQA
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
+from java.lang.JavaRuntimeStatic import java_index_of, java_trim, \java_new_string, java_string_call, java_parse_int  # NOQA
 import os
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
@@ -33,6 +37,7 @@ class FileUtil:
         from org.allbinary.logic.io.StreamUtil import StreamUtil
         from org.allbinary.logic.io.file.directory.Directory import Directory
         from org.allbinary.string.CommonStrings import CommonStrings
+        self.lockObject: \object = \object()
         self.logUtil: \LogUtil = \LogUtil.getInstance()
         self.directory: \Directory = \Directory.getInstance()
         self.logConfigTypeFactory: \LogConfigTypeFactory = \LogConfigTypeFactory.getInstance()
@@ -59,7 +64,7 @@ class FileUtil:
         from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
         from org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
         dataOutputStream: \AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(\file)
-        self.write(inputStream, dataOutputStream)
+        (getattr(self, "write_j2_2", self.write) if \type(self).__name__ == "FileUtil" else self.write)(inputStream, dataOutputStream)
 
 
     # throws Exception
@@ -106,11 +111,11 @@ class FileUtil:
         from org.allbinary.logic.io.path.AbPath import AbPath
         from org.allbinary.logic.string.StringUtil import StringUtil
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        beginIndex: \int = \file.getPath().indexOf(cloud) + len(cloud)
-        endIndex: \int = \file.getPath().indexOf(\file.getName())
-        fixedPathString: \str = \str(realPath.toFileSystemString()) + \file.getPath().substring(beginIndex, endIndex)
+        beginIndex: \int = \file.getPath().find(cloud) + len(cloud)
+        endIndex: \int = \file.getPath().find(\file.getName())
+        fixedPathString: \str = (_js if (_js := realPath.toFileSystemString()) is not None else "null") + (_js if (_js := java_substring(\file.getPath(), beginIndex, endIndex)) is not None else "null")
         fixedPath: \AbPath = \AbPath(fixedPathString, StringUtil.getInstance().EMPTY_STRING)
-        self.directory.create(fixedPath)
+        (getattr(self.directory, "create_j1_1", self.directory.create) if \type(self.directory).__name__ == "Directory" else self.directory.create)(fixedPath)
         \string: \str = fixedPath.toFileSystemString()
         if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
             self.logUtil.putF(\string, self, "fixPath")
@@ -151,7 +156,7 @@ class FileUtil:
                     self.logUtil.putF(\str(stringBuffer), FileUtil.getInstance(), "copyToCloud")
             dataOutputStream: \AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(outFile)
             fileInputStream: \AbFileInputStream = AbFileLocalInputStream(\file)
-            self.copy(fileInputStream, dataOutputStream)
+            (getattr(self, "copy_j2_1", self.copy) if \type(self).__name__ == "FileUtil" else self.copy)(fileInputStream, dataOutputStream)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILEERROR):
                 stringBuffer: \StringMaker = \StringMaker()
@@ -164,7 +169,7 @@ class FileUtil:
 
     # throws Exception
     def copyToCloud_j2(self, \file: \AbFile, outFile: \AbFile) -> None:
-        self.copyToCloud(\file, outFile, False, False)
+        (getattr(self, "copyToCloud_j4_2", self.copyToCloud) if \type(self).__name__ == "FileUtil" else self.copyToCloud)(\file, outFile, False, False)
 
 
     # throws Exception
@@ -191,7 +196,7 @@ class FileUtil:
                     self.logUtil.putF(\str(stringBuffer), FileUtil.getInstance(), "copyToCloud")
             dataOutputStream: \AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(outFile)
             fileInputStream: \AbFileInputStream = AbFileLocalInputStream(\file)
-            self.copy(fileInputStream, dataOutputStream)
+            (getattr(self, "copy_j2_1", self.copy) if \type(self).__name__ == "FileUtil" else self.copy)(fileInputStream, dataOutputStream)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILEERROR):
                 stringBuffer: \StringMaker = \StringMaker()
@@ -280,7 +285,7 @@ class FileUtil:
                 return
             dataOutputStream: \AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(toFile)
             fileInputStream: \AbFileInputStream = \AbFileInputStream.createFromAbFile(fromFile)
-            self.copy(fileInputStream, dataOutputStream)
+            (getattr(self, "copy_j2_1", self.copy) if \type(self).__name__ == "FileUtil" else self.copy)(fileInputStream, dataOutputStream)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILEERROR):
                 stringBuffer: \StringMaker = \StringMaker()
@@ -308,9 +313,9 @@ class FileUtil:
             separatorChar = AbPathData.getInstance().SEPARATOR
         lastIndex: \int = newDirectory.rfind(separatorChar)
         if lastIndex >= len(newDirectory):
-            newDirectory = newDirectory[0:len(newDirectory) - 1]
+            newDirectory = java_substring(newDirectory, 0, (_jw if (_jw := len(newDirectory) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             lastIndex = newDirectory.rfind(separatorChar)
-        return newDirectory[lastIndex:len(newDirectory)]
+        return java_substring(newDirectory, lastIndex, len(newDirectory))
 
 
     # throws Exception
@@ -325,17 +330,17 @@ class FileUtil:
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
         \file: \AbFile = \AbFile.createAbFileFromAbPath(fromDirectoryAbPath)
         if not (java_predicate(\file, "isDirectory")):
-            raise Exception("Not a directory: " + \str(\file.getPath()))
-        fileList: \BasicArrayList = self.directory.search(\file, True)
+            raise Exception("Not a directory: " + (_js if (_js := \file.getPath()) is not None else "null"))
+        fileList: \BasicArrayList = (getattr(self.directory, "search_j2_2", self.directory.search) if \type(self.directory).__name__ == "Directory" else self.directory.search)(\file, True)
         size: \int = fileList.size()
         stringBuffer: \StringMaker = \StringMaker()
         stringBuffer.append("Searched: ")
         stringBuffer.append(\file.getPath())
         stringBuffer.append(" Total: ")
         stringBuffer.appendint(size)
-        portion: \int = \int(size / total) + 1
-        start: \int = portion * current
-        end: \int = start + portion
+        portion: \int = (_jw if (_jw := java_idiv(size, total) + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        start: \int = (_jw if (_jw := portion * current) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        end: \int = (_jw if (_jw := start + portion) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if end > size:
             end = size
         stringBuffer.append(" Section: ")
@@ -351,10 +356,10 @@ class FileUtil:
                 pass
             else:
                 \path: \str = \AbPath(nextFile.getPath(), StringUtil.getInstance().EMPTY_STRING).getPath()
-                beginIndex: \int = __import__("java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(fromDirectoryAbPath.getPath())
-                if \path.indexOf(URLGLOBALS.getWebappPath()) < 0:
-                    beginIndex -= __import__("java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(\AbPath(URLGLOBALS.getWebappPath(), StringUtil.getInstance().EMPTY_STRING).getPath())
-                newPath: \str = \str(toDirectoryAbPath.toFileSystemString()) + \path.substring(beginIndex)
+                beginIndex: \int = len(fromDirectoryAbPath.getPath())
+                if \path.find(URLGLOBALS.getWebappPath()) < 0:
+                    beginIndex = (_jw if (_jw := beginIndex - len(\AbPath(URLGLOBALS.getWebappPath(), StringUtil.getInstance().EMPTY_STRING).getPath())) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                newPath: \str = (_js if (_js := toDirectoryAbPath.toFileSystemString()) is not None else "null") + (_js if (_js := java_substring(\path, beginIndex)) is not None else "null")
                 toFile: \AbFile = \AbFile.createAbFileFromAbPath(\AbPath(newPath, StringUtil.getInstance().EMPTY_STRING))
                 self.copyFile(nextFile, toFile, overwriteNewer, overwriteAll)
 
@@ -378,9 +383,9 @@ class FileUtil:
                 stringBuffer.append(to.getPath())
                 self.logUtil.putF(\str(stringBuffer), FileUtil.getInstance(), "copyDirectory")
             newDirectory: \str = FileUtil.getNewDirectory(fromFile)
-            newDirectoryAbPath: \AbPath = \AbPath(\str(to.getPath() + AbPathData.getInstance().SEPARATOR) + newDirectory, StringUtil.getInstance().EMPTY_STRING)
-            if not (self.directory.create(newDirectoryAbPath)):
-                raise Exception("Failed to create directory: " + \str(newDirectoryAbPath))
+            newDirectoryAbPath: \AbPath = \AbPath((_js if (_js := to.getPath()) is not None else "null") + (_js if (_js := AbPathData.getInstance().SEPARATOR) is not None else "null") + (newDirectory if newDirectory is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
+            if not ((getattr(self.directory, "create_j1_1", self.directory.create) if \type(self.directory).__name__ == "Directory" else self.directory.create)(newDirectoryAbPath)):
+                raise Exception("Failed to create directory: " + java_str(newDirectoryAbPath))
             fileArray: list[\AbFile] = FileWrapperUtil.wrapFiles(fromFile.listFiles())
             size: \int = len(fileArray)
             if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
@@ -415,10 +420,6 @@ class FileUtil:
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
     def copy_j2_2(self, fromAbPath: \AbPath, to: \AbPath) -> bool:
-        with self._lock:
-            return \__class__.__dict__["_copy_j2_2_unlocked"].__get__(self, \__class__)(fromAbPath, to)
-
-    def _copy_j2_2_unlocked(self, fromAbPath: \AbPath, to: \AbPath) -> bool:
         from org.allbinary.logic.io.file.AbFile import \AbFile
         from org.allbinary.logic.io.file.AbFile import \AbFile
         from org.allbinary.logic.io.file.FileWrapperUtil import \FileWrapperUtil
@@ -428,76 +429,77 @@ class FileUtil:
         from org.allbinary.logic.string.StringMaker import \StringMaker
         from java.io.File import File  # NOQA
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
-        COPY: \str = "copy"
-        try:
-            if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                stringBuffer: \StringMaker = \StringMaker()
-                stringBuffer.append("Copying AbPaths from: ")
-                stringBuffer.append(\str(fromAbPath))
-                stringBuffer.append(" to: ")
-                stringBuffer.append(\str(to))
-                self.logUtil.putF(\str(stringBuffer), FileUtil.getInstance(), COPY)
-            if fromAbPath is None:
-                raise Exception("Cannot Copy From A Null Location")
-            if to is None:
-                raise Exception("Cannot Copy To A Null Location")
-            fromLocationFile: \AbFile = \AbFile.createAbFileFromAbPath(fromAbPath)
-            toLocationFile: \AbFile = \AbFile.createAbFileFromAbPath(to)
-            if java_predicate(fromLocationFile, "isFile"):
-                if java_predicate(toLocationFile, "isDirectory"):
-                    \file: \AbFile = \AbFile.createAbFileWithChild(toLocationFile, fromLocationFile.getName())
-                    self.copyFile(fromLocationFile, \file)
-                    if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                        stringBuffer: \StringMaker = \StringMaker()
-                        stringBuffer.append("Copied file=")
-                        stringBuffer.append(fromLocationFile.getName())
-                        stringBuffer.append(" from: ")
-                        stringBuffer.append(fromLocationFile.getPath())
-                        stringBuffer.append(" to: ")
-                        stringBuffer.append(toLocationFile.getPath())
-                        self.logUtil.putF(\str(stringBuffer), FileUtil.getInstance(), COPY)
-                else:
-                    self.copyFile(fromLocationFile, toLocationFile)
-                    if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                        stringBuffer: \StringMaker = \StringMaker()
-                        stringBuffer.append("Copied file with new name ")
-                        stringBuffer.append(" from: ")
-                        stringBuffer.append(fromLocationFile.getPath())
-                        stringBuffer.append(" to: ")
-                        stringBuffer.append(toLocationFile.getPath())
-                        self.logUtil.putF(\str(stringBuffer), FileUtil.getInstance(), COPY)
-            elif java_predicate(fromLocationFile, "isDirectory") and java_predicate(toLocationFile, "isDirectory"):
-                if fromAbPath.toFileSystemString().charAt(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(fromAbPath.toFileSystemString()) - 1) == os.sep:
-                    if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                        self.logUtil.putF("Copying subdirectories", FileUtil.getInstance(), COPY)
-                    fileArray: list[\AbFile] = FileWrapperUtil.wrapFiles(fromLocationFile.listFiles())
-                    for index in range(0, len(fileArray)):
-                        \file: \AbFile = fileArray[index]
-                        if java_predicate(\file, "isFile"):
-                            aFile: \AbFile = \AbFile.createAbFileWithChild(toLocationFile, \file.getName())
-                            self.copyFile(\file, aFile)
-                        elif java_predicate(\file, "isDirectory"):
-                            self.copyDirectory(\file, toLocationFile)
-                        else:
-                            raise Exception("File Copy Error")
-                    if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                        self.logUtil.putF("Copied subdirectories", FileUtil.getInstance(), COPY)
-                else:
-                    if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                        self.logUtil.putF("Copyinhg directory", FileUtil.getInstance(), COPY)
-                    self.copyDirectory(fromLocationFile, toLocationFile)
-                    if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                        self.logUtil.putF("Copied directory", FileUtil.getInstance(), COPY)
-            return True
-        except Exception as e:
-            if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILEERROR):
-                stringBuffer: \StringMaker = \StringMaker()
-                stringBuffer.append("Error Copying fromAbPath: ")
-                stringBuffer.append(\str(fromAbPath))
-                stringBuffer.append(" to: ")
-                stringBuffer.append(\str(to))
-                self.logUtil.put(\str(stringBuffer), FileUtil.getInstance(), COPY, e)
-            raise e
+        with java_monitor(self.lockObject):
+            COPY: \str = "copy"
+            try:
+                if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
+                    stringBuffer: \StringMaker = \StringMaker()
+                    stringBuffer.append("Copying AbPaths from: ")
+                    stringBuffer.append(\str(fromAbPath))
+                    stringBuffer.append(" to: ")
+                    stringBuffer.append(\str(to))
+                    self.logUtil.putF(\str(stringBuffer), FileUtil.getInstance(), COPY)
+                if fromAbPath is None:
+                    raise Exception("Cannot Copy From A Null Location")
+                if to is None:
+                    raise Exception("Cannot Copy To A Null Location")
+                fromLocationFile: \AbFile = \AbFile.createAbFileFromAbPath(fromAbPath)
+                toLocationFile: \AbFile = \AbFile.createAbFileFromAbPath(to)
+                if java_predicate(fromLocationFile, "isFile"):
+                    if java_predicate(toLocationFile, "isDirectory"):
+                        \file: \AbFile = \AbFile.createAbFileWithChild(toLocationFile, fromLocationFile.getName())
+                        self.copyFile(fromLocationFile, \file)
+                        if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
+                            stringBuffer: \StringMaker = \StringMaker()
+                            stringBuffer.append("Copied file=")
+                            stringBuffer.append(fromLocationFile.getName())
+                            stringBuffer.append(" from: ")
+                            stringBuffer.append(fromLocationFile.getPath())
+                            stringBuffer.append(" to: ")
+                            stringBuffer.append(toLocationFile.getPath())
+                            self.logUtil.putF(\str(stringBuffer), FileUtil.getInstance(), COPY)
+                    else:
+                        self.copyFile(fromLocationFile, toLocationFile)
+                        if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
+                            stringBuffer: \StringMaker = \StringMaker()
+                            stringBuffer.append("Copied file with new name ")
+                            stringBuffer.append(" from: ")
+                            stringBuffer.append(fromLocationFile.getPath())
+                            stringBuffer.append(" to: ")
+                            stringBuffer.append(toLocationFile.getPath())
+                            self.logUtil.putF(\str(stringBuffer), FileUtil.getInstance(), COPY)
+                elif java_predicate(fromLocationFile, "isDirectory") and java_predicate(toLocationFile, "isDirectory"):
+                    if fromAbPath.toFileSystemString()[(_jw if (_jw := len(fromAbPath.toFileSystemString()) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] == os.sep:
+                        if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
+                            self.logUtil.putF("Copying subdirectories", FileUtil.getInstance(), COPY)
+                        fileArray: list[\AbFile] = FileWrapperUtil.wrapFiles(fromLocationFile.listFiles())
+                        for index in range(0, len(fileArray)):
+                            \file: \AbFile = fileArray[index]
+                            if java_predicate(\file, "isFile"):
+                                aFile: \AbFile = \AbFile.createAbFileWithChild(toLocationFile, \file.getName())
+                                self.copyFile(\file, aFile)
+                            elif java_predicate(\file, "isDirectory"):
+                                self.copyDirectory(\file, toLocationFile)
+                            else:
+                                raise Exception("File Copy Error")
+                        if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
+                            self.logUtil.putF("Copied subdirectories", FileUtil.getInstance(), COPY)
+                    else:
+                        if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
+                            self.logUtil.putF("Copyinhg directory", FileUtil.getInstance(), COPY)
+                        self.copyDirectory(fromLocationFile, toLocationFile)
+                        if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
+                            self.logUtil.putF("Copied directory", FileUtil.getInstance(), COPY)
+                return True
+            except Exception as e:
+                if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILEERROR):
+                    stringBuffer: \StringMaker = \StringMaker()
+                    stringBuffer.append("Error Copying fromAbPath: ")
+                    stringBuffer.append(\str(fromAbPath))
+                    stringBuffer.append(" to: ")
+                    stringBuffer.append(\str(to))
+                    self.logUtil.put(\str(stringBuffer), FileUtil.getInstance(), COPY, e)
+                raise e
 
     def copy(self, *args):
         if len(args) == 2 and True and (args[0] is None or any(base.__name__ == "AbFileInputStream" for base in \type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "AbDataOutputStream" for base in \type(args[1]).__mro__)):
@@ -514,7 +516,7 @@ class FileUtil:
         skipFile: \str = None
         for index in range(0, size):
             skipFile = skipFiles[index]
-            if \file.getPath().compareTo(skipFile) == 0:
+            if java_compare_to(\file.getPath(), skipFile) == 0:
                 return True
         return False
 
@@ -535,7 +537,7 @@ class FileUtil:
             fileInputStreamFactory: \FileStreamFactory = \FileStreamFactory.getInstance()
             fileOutputStream: \OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, filePath)
             dataOutputStream = \AbDataOutputStream(fileOutputStream)
-            dataOutputStream.write(list(\string.encode()), 0, len(\string))
+            dataOutputStream.write(java_get_bytes(\string), 0, len(\string))
             dataOutputStream.flush()
         finally:
             \StreamUtil.getInstance().close(dataOutputStream)
@@ -581,7 +583,7 @@ class FileUtil:
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
 
 
-def _FileUtil_instance() -> object:
+def _FileUtil_instance() -> \object:
     return FileUtil()
 
 lazy_static(FileUtil, "instance", _FileUtil_instance)

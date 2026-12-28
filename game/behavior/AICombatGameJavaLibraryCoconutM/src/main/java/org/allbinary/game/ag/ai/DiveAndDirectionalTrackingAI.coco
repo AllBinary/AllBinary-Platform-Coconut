@@ -18,6 +18,8 @@ from __future__ import annotations
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.game.ai.BasicAI import BasicAI
 from org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface import DestroyedEventListenerInterface
@@ -129,7 +131,7 @@ class DiveAndDirectionalTrackingAI(*java_bases(BasicAI, TrackingEventListenerInt
         ownerLayerInterface: \AllBinaryLayer = self.getOwnerLayerInterface()
         groupArray: list[\Group] = layerInterface.getGroupInterface()
         ownerGroupArray: list[\Group] = ownerLayerInterface.getGroupInterface()
-        if groupArray == ownerGroupArray:
+        if groupArray is ownerGroupArray:
             return
         x: \int = self.lastTrackingLayerInterface.getXP()
         y: \int = self.lastTrackingLayerInterface.getYP()
@@ -139,19 +141,19 @@ class DiveAndDirectionalTrackingAI(*java_bases(BasicAI, TrackingEventListenerInt
         if self.mathUtil.abs(yDistance) > self.mathUtil.abs(xDistance):
             if yDistance > self.MIN_DISTANCE:
                 self.directionOfTarget = directionFactory.UP
-            elif yDistance < -self.MIN_DISTANCE:
+            elif yDistance < (_jw if (_jw := -self.MIN_DISTANCE) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                 self.directionOfTarget = directionFactory.DOWN
         else:
             if xDistance > self.MIN_DISTANCE:
                 self.directionOfTarget = directionFactory.LEFT
-            elif xDistance < -self.MIN_DISTANCE:
+            elif xDistance < (_jw if (_jw := -self.MIN_DISTANCE) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                 self.directionOfTarget = directionFactory.RIGHT
-        if not (self.initialDropped) and self.directionOfTarget != directionFactory.NOT_BORDERED_WITH:
+        if not (self.initialDropped) and self.directionOfTarget is not directionFactory.NOT_BORDERED_WITH:
             self.drop()
         if self.initialDropped:
-            if self.directionOfTarget == directionFactory.UP or self.directionOfTarget == directionFactory.DOWN:
+            if self.directionOfTarget is directionFactory.UP or self.directionOfTarget is directionFactory.DOWN:
                 self.verticalTargeting(x)
-            elif self.directionOfTarget == directionFactory.LEFT or self.directionOfTarget == directionFactory.RIGHT:
+            elif self.directionOfTarget is directionFactory.LEFT or self.directionOfTarget is directionFactory.RIGHT:
                 self.horizontalTargeting(y)
             else:
                 self.artificialIntelligenceInterface.processAI(allBinaryLayerManager)
@@ -165,7 +167,7 @@ class DiveAndDirectionalTrackingAI(*java_bases(BasicAI, TrackingEventListenerInt
             self.moveRight()
         if ownerLayerInterface.getXP() > x:
             self.moveLeft()
-        if ownerLayerInterface.getXP() > x - 3 and ownerLayerInterface.getXP() < x + 3:
+        if ownerLayerInterface.getXP() > (_jw if (_jw := x - 3) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) and ownerLayerInterface.getXP() < (_jw if (_jw := x + 3) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             self.setDive()
 
 
@@ -177,7 +179,7 @@ class DiveAndDirectionalTrackingAI(*java_bases(BasicAI, TrackingEventListenerInt
             self.moveDown()
         if ownerLayerInterface.getYP() > y:
             self.moveUp()
-        if ownerLayerInterface.getYP() > y - 3 and ownerLayerInterface.getYP() < y + 3:
+        if ownerLayerInterface.getYP() > (_jw if (_jw := y - 3) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) and ownerLayerInterface.getYP() < (_jw if (_jw := y + 3) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             self.setDive()
 
 
@@ -236,22 +238,22 @@ class DiveAndDirectionalTrackingAI(*java_bases(BasicAI, TrackingEventListenerInt
 
 
     def isBeyondTarget(self) -> bool:
-        if self.directionOfTarget == self.directionFactory.DOWN:
+        if self.directionOfTarget is self.directionFactory.DOWN:
             if self.getOwnerLayerInterface().getYP() > self.lastTrackingLayerInterface.getYP() + self.MIN_DISTANCE:
                 return True
             else:
                 return False
-        elif self.directionOfTarget == self.directionFactory.UP:
+        elif self.directionOfTarget is self.directionFactory.UP:
             if self.getOwnerLayerInterface().getYP() < self.lastTrackingLayerInterface.getYP() + self.MIN_DISTANCE:
                 return True
             else:
                 return False
-        elif self.directionOfTarget == self.directionFactory.RIGHT:
+        elif self.directionOfTarget is self.directionFactory.RIGHT:
             if self.getOwnerLayerInterface().getXP() > self.lastTrackingLayerInterface.getXP() + self.MIN_DISTANCE:
                 return True
             else:
                 return False
-        elif self.directionOfTarget == self.directionFactory.LEFT:
+        elif self.directionOfTarget is self.directionFactory.LEFT:
             if self.getOwnerLayerInterface().getXP() < self.lastTrackingLayerInterface.getXP() + self.MIN_DISTANCE:
                 return True
             else:
@@ -276,9 +278,10 @@ class DiveAndDirectionalTrackingAI(*java_bases(BasicAI, TrackingEventListenerInt
         from org.allbinary.game.combat.destroy.event.DestroyedEvent import DestroyedEvent
         from org.allbinary.game.combat.destroy.event.DestroyedEventHandler import \DestroyedEventHandler
         from org.allbinary.game.tracking.TrackingEventHandler import \TrackingEventHandler
-        if self.getOwnerLayerInterface() == destroyedEvent.getLayerInterface():
+        if self.getOwnerLayerInterface() is destroyedEvent.getLayerInterface():
             TrackingEventHandler.getInstance().removeListener(self)
             DestroyedEventHandler.getInstance().removeListener(self)
+            self.list_.clear()
 
 
     def setLastDirection(self, lastDirection: \Direction) -> None:

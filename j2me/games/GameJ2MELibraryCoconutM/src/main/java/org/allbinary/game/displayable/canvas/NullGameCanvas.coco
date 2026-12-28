@@ -15,8 +15,10 @@
 
 from __future__ import annotations
 
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
@@ -50,7 +52,7 @@ class NullGameCanvas(AllBinaryGameCanvas):
     @staticmethod
     def getInstance() -> \NullGameCanvas:
         from org.allbinary.logic.NullUtil import NullUtil
-        if NullGameCanvas.instance == NullUtil.getInstance().NULL_OBJECT:
+        if NullGameCanvas.instance is NullUtil.getInstance().NULL_OBJECT:
             NullGameCanvas.instance = NullGameCanvas.createNull()
         return NullGameCanvas.instance
 
@@ -77,11 +79,8 @@ class NullGameCanvas(AllBinaryGameCanvas):
 
 
     def isGameOver(self) -> \bool:
-        with self._lock:
-            return \__class__.__dict__["_isGameOver_unlocked"].__get__(self, \__class__)()
-
-    def _isGameOver_unlocked(self) -> \bool:
-        return False
+        with java_monitor(self.lockObject):
+            return False
 
 
     def setRunning(self, running: \bool) -> None:
@@ -89,27 +88,18 @@ class NullGameCanvas(AllBinaryGameCanvas):
 
 
     def isRunning(self) -> \bool:
-        with self._lock:
-            return \__class__.__dict__["_isRunning_unlocked"].__get__(self, \__class__)()
-
-    def _isRunning_unlocked(self) -> \bool:
-        return self.runningNull
+        with java_monitor(self.lockObject):
+            return self.runningNull
 
 
     def pause(self) -> None:
-        with self._lock:
-            return \__class__.__dict__["_pause_unlocked"].__get__(self, \__class__)()
-
-    def _pause_unlocked(self) -> None:
-        self.setPaused(True)
+        with java_monitor(self.lockObject):
+            self.setPaused(True)
 
 
     def unPause(self) -> None:
-        with self._lock:
-            return \__class__.__dict__["_unPause_unlocked"].__get__(self, \__class__)()
-
-    def _unPause_unlocked(self) -> None:
-        self.setPaused(False)
+        with java_monitor(self.lockObject):
+            self.setPaused(False)
 
 
     def initCommands(self, cmdListener: \CommandListener) -> None:

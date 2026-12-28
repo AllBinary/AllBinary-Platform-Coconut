@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -54,13 +55,13 @@ class LogUtil:
         if className is None:
             className = CommonStrings.getInstance().EMPTY
         message: \str = self.logFormatUtil.getS(className, functionName, specialMessage)
-        PlayN.log().debug(self.LOG_SUCCESS + message)
+        PlayN.log().debug((self.LOG_SUCCESS if self.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"))
 
 
     def putFS(self, specialMessage: \str, className: \str, functionName: \str) -> None:
         from playn.core.PlayN import \PlayN
         message: \str = self.logFormatUtil.getS(className, functionName, specialMessage)
-        PlayN.log().debug(self.LOG_SUCCESS + message)
+        PlayN.log().debug((self.LOG_SUCCESS if self.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"))
 
 
     def put(self, specialMessage: \str, anyType: \object, functionName: \str, exception: \object) -> None:
@@ -72,9 +73,9 @@ class LogUtil:
             className = CommonStrings.getInstance().EMPTY
         message: \str = self.logFormatUtil.get(className, functionName, specialMessage, exception)
         if exception is not None:
-            PlayN.log().error(self.LOG_SUCCESS + message, exception)
+            PlayN.log().error((self.LOG_SUCCESS if self.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"), exception)
         else:
-            PlayN.log().debug(self.LOG_SUCCESS + message)
+            PlayN.log().debug((self.LOG_SUCCESS if self.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"))
 # from org.allbinary.string.CommonStrings import CommonStrings
 # from playn.core.PlayN import PlayN
 from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil

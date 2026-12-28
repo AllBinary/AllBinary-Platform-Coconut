@@ -16,81 +16,170 @@
 from __future__ import annotations
 
 import math
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
 from java.lang.JavaRuntimeStatic import java_equals
+from java.lang.JavaBoxes import Boolean
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_fmax, java_fmin  # NOQA
 import threading
 from java.lang.JavaRuntimeStatic import java_bases
+from javax.microedition.media.control.RateControl import RateControl
 from javax.sound.sampled.LineListener import LineListener
 from org.allbinary.media.audio.BasicPlayer import BasicPlayer
 
 
 @java_inherited_overloads
-class PCClipWavPlayer(*java_bases(BasicPlayer, LineListener)):
+class PCClipWavPlayer(*java_bases(BasicPlayer, LineListener, RateControl)):
+    NORMAL_RATE: \int = 100000
     _lock = threading.RLock()
     def _java_defaults(self):
         vars(self).setdefault("logUtil", None)
-        vars(self).setdefault("audioInputStream", None)
         vars(self).setdefault("clip", None)
+        vars(self).setdefault("sourceFormat", None)
+        vars(self).setdefault("samples", None)
+        vars(self).setdefault("rate", 0)
+        vars(self).setdefault("nextStartMicros", 0)
+        vars(self).setdefault("request", 0)
 
     def _init_fields(self) -> None:
+        from org.allbinary.logic.NullUtil import NullUtil
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
         self.logUtil: \LogUtil = \LogUtil.getInstance()
-        if "audioInputStream" not in vars(self): self.audioInputStream: \AudioInputStream = None
-        if "clip" not in vars(self): self.clip: \Clip = None
+        self.clip: \Clip = NullClip()
+        self.sourceFormat: \AudioFormat = NullAudioFormat.NULL_AUDIO_FORMAT
+        self.samples: list[\int] = NullUtil.getInstance().NULL_BYTE_ARRAY
+        self.rate: \int = PCClipWavPlayer.NORMAL_RATE
+        if "nextStartMicros" not in vars(self): self.nextStartMicros: \int = 0
+        if "request" not in vars(self): self.request: \int = 0
+
+
+    def getMediaTime(self) -> \int:
+        with java_monitor(self.lockObject):
+            position: \int = self.clip.getMicrosecondPosition()
+            duration: \int = self.clip.getMicrosecondLength()
+            offset: \int = (java_irem(position, duration) if self.getLoopCount() < 0 and duration > 0 else position)
+            return java_round(java_fdiv(\float(offset) * \float(self.rate), \float(PCClipWavPlayer.NORMAL_RATE)))
+
+
+    # throws MediaException
+    def setMediaTime(self, micros: \long) -> \int:
+        from javax.microedition.media.MediaException import MediaException  # NOQA
+        with java_monitor(self.lockObject):
+            position: \int = max(0, min(java_round((\float(micros) * \float(PCClipWavPlayer.NORMAL_RATE) / \float(self.rate) if \float(self.rate) else java_fdiv(\float(micros) * \float(PCClipWavPlayer.NORMAL_RATE), \float(self.rate)))), self.clip.getMicrosecondLength()))
+            self.clip.setMicrosecondPosition(position)
+            if not (java_predicate(self.clip, "isRunning")):
+                self.nextStartMicros = position
+            return self.getMediaTime()
 
 
     def __init__(self, inputStream: \InputStream) -> None:
         \__class__._java_defaults(self)
-        from org.allbinary.media.audio.NullAudioFormat import NullAudioFormat
-        from org.allbinary.media.audio.NullClip import NullClip
-        from java.io.ByteArrayInputStream import ByteArrayInputStream
+        from java.io.ByteArrayOutputStream import ByteArrayOutputStream
         from java.io.InputStream import InputStream
         from javax.sound.sampled.AudioInputStream import AudioInputStream
         from javax.sound.sampled.AudioSystem import AudioSystem
-        from javax.sound.sampled.Clip import Clip
-        from org.allbinary.logic.NullUtil import NullUtil
         super().__init__()
         \__class__._init_fields(self)
-        audioInputStream: \AudioInputStream = \AudioInputStream(ByteArrayInputStream(NullUtil.getInstance().NULL_BYTE_ARRAY), NullAudioFormat.NULL_AUDIO_FORMAT, 0)
-        clip: \Clip = NullClip()
+        \audio = None
         try:
-            audioInputStream = AudioSystem.getAudioInputStream(inputStream)
-            clip = self.create(audioInputStream)
-            if clip is None:
-                self.logUtil.put("Clip was null", self, self.commonStrings.CONSTRUCTOR, Exception())
-                raise RuntimeError()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-        self.audioInputStream = audioInputStream
-        self.clip = clip
-
-
-    def close(self) -> None:
-        from org.allbinary.thread.ARunnable import ARunnable
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.thread.MusicThreadPool import MusicThreadPool
-        _java_listener_owner = self
-        class _JavaListenerN66744(ARunnable):
-
-
-
-            def run(self) -> None:
-                from org.allbinary.logic.communication.log.PreLogUtil import \PreLogUtil
-                try:
-                    (self if hasattr(self, "close2") else _java_listener_owner).close2()
-                except Exception as e:
-                    PreLogUtil.putOE((self if hasattr(self, "commonStrings") else _java_listener_owner).commonStrings.EXCEPTION, self, (self if hasattr(self, "commonStrings") else _java_listener_owner).commonStrings.PROCESS, e)
-        MusicThreadPool.getInstance().runTask(_JavaListenerN66744()
-            )
+            with __import__("java.lang.JavaRuntimeStatic", fromlist=["JavaResources"]).JavaResources() as _jr:
+                \audio = _jr.add(AudioSystem.getAudioInputStream(inputStream))
+                self.sourceFormat = \audio.getFormat()
+                \bytes: \ByteArrayOutputStream = \ByteArrayOutputStream()
+                buffer: list[\int] = [0] * (8192)
+                \count: \int = 0
+                while ((\count := \audio.read(buffer))) != -1:
+                    \bytes.write(buffer, 0, \count)
+                self.samples = \bytes.toByteArray()
+                self.clip = self.open(PCClipWavPlayer.NORMAL_RATE)
+        except Exception as failure:
+            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, failure)
 
 
     # throws Exception
-    def close2(self) -> None:
-        self.clip.drain()
-        self.clip.flush()
-        self.clip.close()
+    def \open(self, newRate: \int) -> \Clip:
+        from java.io.ByteArrayInputStream import ByteArrayInputStream
+        from javax.sound.sampled.AudioFormat import AudioFormat
+        from javax.sound.sampled.AudioInputStream import \AudioInputStream
+        from javax.sound.sampled.AudioSystem import \AudioSystem
+        from javax.sound.sampled.Clip import Clip
+        from javax.sound.sampled.BooleanControl import BooleanControl
+        frequency: \float = java_divide(self.sourceFormat.getSampleRate() * newRate, PCClipWavPlayer.NORMAL_RATE)
+        playback: \AudioFormat = \AudioFormat(self.sourceFormat.getEncoding(), frequency, self.sourceFormat.getSampleSizeInBits(), self.sourceFormat.getChannels(), self.sourceFormat.getFrameSize(), frequency, java_predicate(self.sourceFormat, "isBigEndian"))
+        raw: \AudioInputStream = \AudioInputStream(ByteArrayInputStream(self.samples), playback, java_divide(len(self.samples), playback.getFrameSize()))
+        output: \AudioFormat = (\AudioFormat(self.sourceFormat.getEncoding(), self.sourceFormat.getSampleRate(), 16, 2, 4, self.sourceFormat.getFrameRate(), java_predicate(self.sourceFormat, "isBigEndian")) if self.sourceFormat.getChannels() == 1 and self.sourceFormat.getSampleSizeInBits() == 16 else self.sourceFormat)
+        opened: \Clip = AudioSystem.getClip()
+        stream = None
+        try:
+            with __import__("java.lang.JavaRuntimeStatic", fromlist=["JavaResources"]).JavaResources() as _jr:
+                stream = _jr.add((raw if newRate == PCClipWavPlayer.NORMAL_RATE and output is self.sourceFormat else AudioSystem.getAudioInputStream(output, raw)))
+                opened.open(stream)
+                if Boolean.getBoolean("allbinary.test.mute"):
+                    if not (opened.isControlSupported(BooleanControl.Type.MUTE)):
+                        raise RuntimeError("The test requires a mute-capable mixer")
+                    (opened.getControl(BooleanControl.Type.MUTE)).setValue(True)
+                opened.addLineListener(self)
+                return opened
+        except Exception as failure:
+            opened.close()
+            raise failure
+
+
+    def getRate(self) -> \int:
+        with java_monitor(self.lockObject):
+            return self.rate
+
+
+    def getMinRate(self) -> \int:
+        return java_idiv(PCClipWavPlayer.NORMAL_RATE, 2)
+
+
+    def getMaxRate(self) -> \int:
+        return (_jw if (_jw := PCClipWavPlayer.NORMAL_RATE * 4) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+
+
+    def setRate(self, requested: \int) -> \int:
+        from javax.sound.sampled.Clip import \Clip
+        with java_monitor(self.lockObject):
+            \next: \int = min(self.getMaxRate(), max(self.getMinRate(), requested))
+            if \next == self.rate or not (java_predicate(self.clip, "isOpen")):
+                return self.rate
+            try:
+                replacement: \Clip = self.open(\next)
+                previous: \Clip = self.clip
+                volume: \float = self.getVolume()
+                active: \bool = java_predicate(previous, "isRunning")
+                position: \int = self.getMediaTime()
+                previous.removeLineListener(self)
+                previous.stop()
+                self.clip = replacement
+                self.rate = \next
+                previous.close()
+                self.setVolumeF(java_fmin(1.0, volume))
+                self.setMediaTime(position)
+                if active:
+                    self.nextStartMicros = 0
+                    replacement.loop(self.clipRepeatCount())
+                    replacement.start()
+            except Exception as failure:
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, failure)
+            return self.rate
+
+
+    def close(self) -> None:
+        from javax.microedition.media.Player import Player
+        from org.allbinary.logic.NullUtil import \NullUtil
+        with java_monitor(self.lockObject):
+            self.request = self.request + 1 if self.request != 9223372036854775807 else -9223372036854775808
+            self.clip.removeLineListener(self)
+            self.clip.stop()
+            self.clip.close()
+            self.samples = NullUtil.getInstance().NULL_BYTE_ARRAY
+            self.setState(Player.CLOSED)
 
 
     def getContentType(self) -> str:
@@ -100,106 +189,92 @@ class PCClipWavPlayer(*java_bases(BasicPlayer, LineListener)):
 
     # throws MediaException
     def start(self) -> None:
-        with self._lock:
-            return \__class__.__dict__["_start_unlocked"].__get__(self, \__class__)()
+        from org.allbinary.thread.ARunnable import ARunnable
+        from javax.microedition.media.MediaException import \MediaException  # NOQA
+        from javax.microedition.media.Player import \Player
+        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
+        from org.allbinary.thread.MusicThreadPool import MusicThreadPool
+        with java_monitor(self.lockObject):
+            self.setState(Player.STARTED)
+            token: \int = (setattr(self, "request", (_jv0 := self.request + 1 if self.request < 1073741823 else (self.request + 1 if self.request != 9223372036854775807 else -9223372036854775808))) or _jv0)
+            _java_listener_owner = self
+            class _JavaListenerN70545(ARunnable):
 
-    def _start_unlocked(self) -> None:
-        from org.allbinary.thread.ARunnable import \ARunnable
-        from javax.microedition.media.MediaException import MediaException  # NOQA
-        from org.allbinary.logic.communication.log.PreLogUtil import \PreLogUtil
-        from org.allbinary.thread.MusicThreadPool import \MusicThreadPool
-        _java_listener_owner = self
-        class _JavaListenerN67156(ARunnable):
 
 
-
-            def run(self) -> None:
-                from org.allbinary.logic.communication.log.PreLogUtil import \PreLogUtil
-                try:
-                    (self if hasattr(self, "start2") else _java_listener_owner).start2()
-                except Exception as e:
-                    PreLogUtil.putOE((self if hasattr(self, "commonStrings") else _java_listener_owner).commonStrings.EXCEPTION, self, (self if hasattr(self, "commonStrings") else _java_listener_owner).commonStrings.PROCESS, e)
-        MusicThreadPool.getInstance().runTask(_JavaListenerN67156()
+                def run(self) -> None:
+                    from org.allbinary.logic.communication.log.PreLogUtil import \PreLogUtil
+                    try:
+                        _java_listener_owner.start2(token)
+                    except Exception as e:
+                        PreLogUtil.putOE((self if hasattr(self, "commonStrings") else _java_listener_owner).commonStrings.EXCEPTION, self, (self if hasattr(self, "commonStrings") else _java_listener_owner).commonStrings.PROCESS, e)
+            MusicThreadPool.getInstance().runTask(_JavaListenerN70545()
             )
 
 
-    # throws Exception
-    def start2(self) -> None:
-        self.clip.setFramePosition(0)
-        self.clip.loop(self.getLoopCount())
-        self.clip.start()
-        java_super_call(super(), "start")
-
-
-    # throws Exception
-    def create(self, audioInputStream: \AudioInputStream) -> \Clip:
-        from javax.sound.sampled.AudioInputStream import \AudioInputStream
-        from javax.sound.sampled.AudioSystem import \AudioSystem
+    def clipRepeatCount(self) -> \int:
         from javax.sound.sampled.Clip import \Clip
-        clip: \Clip = AudioSystem.getClip()
-        clip.addLineListener(self)
-        clip.open(audioInputStream)
-        return clip
+        \count: \int = self.getLoopCount()
+        return (\Clip.LOOP_CONTINUOUSLY if \count < 0 else max(0, (_jw if (_jw := \count - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+
+
+    # throws Exception
+    def start2(self, token: \long) -> None:
+        from javax.microedition.media.Player import \Player
+        with java_monitor(self.lockObject):
+            if token != self.request or self.getState() == Player.CLOSED:
+                return
+            self.clip.setMicrosecondPosition(self.nextStartMicros)
+            self.nextStartMicros = 0
+            self.clip.loop(self.clipRepeatCount())
+            self.clip.start()
+            java_super_call(super(), "start")
 
 
     # throws MediaException
     def stop(self) -> None:
-        with self._lock:
-            return \__class__.__dict__["_stop_unlocked"].__get__(self, \__class__)()
-
-    def _stop_unlocked(self) -> None:
-        from org.allbinary.thread.ARunnable import \ARunnable
         from javax.microedition.media.MediaException import \MediaException  # NOQA
-        from org.allbinary.logic.communication.log.PreLogUtil import \PreLogUtil
-        from org.allbinary.thread.MusicThreadPool import \MusicThreadPool
-        _java_listener_owner = self
-        class _JavaListenerN67738(ARunnable):
-
-
-
-            def run(self) -> None:
-                from org.allbinary.logic.communication.log.PreLogUtil import \PreLogUtil
-                try:
-                    (self if hasattr(self, "stop2") else _java_listener_owner).stop2()
-                except Exception as e:
-                    PreLogUtil.putOE((self if hasattr(self, "commonStrings") else _java_listener_owner).commonStrings.EXCEPTION, self, (self if hasattr(self, "commonStrings") else _java_listener_owner).commonStrings.PROCESS, e)
-        MusicThreadPool.getInstance().runTask(_JavaListenerN67738()
-            )
-
-
-    # throws Exception
-    def stop2(self) -> None:
-        self.clip.stop()
-        java_super_call(super(), "stop")
+        with java_monitor(self.lockObject):
+            self.request = self.request + 1 if self.request != 9223372036854775807 else -9223372036854775808
+            self.clip.stop()
+            java_super_call(super(), "stop")
 
 
     def getControl(self, controlType: str) -> \Control:
         from org.allbinary.media.audio.NullControl import NullControl
         from javax.microedition.media.Control import Control
+        if java_equals("RateControl", controlType) or java_equals("javax.microedition.media.control.RateControl", controlType):
+            return self
         return NullControl()
 
 
     def getControls(self) -> list[\Control]:
         from javax.microedition.media.Control import \Control
-        return [None] * (0)
+        return [self]
 
 
     def setVolume(self, leftVolume: \int, rightVolume: \int) -> None:
-        self.setVolumeF((float(leftVolume)) / 100.0)
-
-
-    def getVolume(self) -> float:
         from javax.sound.sampled.FloatControl import FloatControl
+        louder: \int = max(leftVolume, rightVolume)
+        self.setVolumeF(\float(louder) / 100.0)
+        if self.clip.isControlSupported(\FloatControl.Type.BALANCE):
+            balance: \FloatControl = self.clip.getControl(\FloatControl.Type.BALANCE)
+            balance.setValue((0 if louder == 0 else java_fdiv(\float(((_jw if (_jw := rightVolume - leftVolume) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))), \float(louder))))
+
+
+    def getVolume(self) -> \float:
+        from javax.sound.sampled.FloatControl import \FloatControl
         masterGainFloatControl: \FloatControl = self.clip.getControl(\FloatControl.Type.MASTER_GAIN)
-        return float(math.pow(10.0, masterGainFloatControl.getValue() / 20.0))
+        return math.pow(10.0, java_fdiv(masterGainFloatControl.getValue(), 20.0))
 
 
-    def setVolumeF(self, volume: float) -> None:
+    def setVolumeF(self, volume: \float) -> None:
         from javax.sound.sampled.FloatControl import \FloatControl
         if volume < 0.0 or volume > 1.0:
-            raise ValueError("Volume: " + str(volume))
+            raise ValueError("Volume: " + java_float_str(volume))
         masterGainFloatControl: \FloatControl = self.clip.getControl(\FloatControl.Type.MASTER_GAIN)
-        masterGainFloatControl.setValue(20.0 * float(math.log10(volume)))
+        gain: \float = (masterGainFloatControl.getMinimum() if volume == 0.0 else 20.0 * math.log10(volume))
+        masterGainFloatControl.setValue(max(masterGainFloatControl.getMinimum(), java_fmin(gain, masterGainFloatControl.getMaximum())))
 
 
     def getDuration(self) -> \int:
@@ -207,22 +282,33 @@ class PCClipWavPlayer(*java_bases(BasicPlayer, LineListener)):
 
 
     def update(self, event: \LineEvent) -> None:
+        from javax.microedition.media.Player import \Player
         from javax.microedition.media.PlayerListener import PlayerListener
         from javax.sound.sampled.LineEvent import LineEvent
-        if java_equals(event.getType(), LineEvent.Type.STOP):
-            size: \int = self.listenersList.size()
-            for index in range(0, size):
-                listener: \PlayerListener = self.listenersList.get(size)
-                listener.playerUpdate(self, \PlayerListener.END_OF_MEDIA, None)
+        with java_monitor(self.lockObject):
+            if event.getLine() != self.clip or self.getState() == Player.CLOSED:
+                return
+            if java_equals(event.getType(), LineEvent.Type.STOP):
+                if java_predicate(self.clip, "isRunning") or self.clip.getFramePosition() < self.clip.getFrameLength():
+                    return
+                self.setState(Player.PREFETCHED)
+                size: \int = self.listenersList.size()
+                for index in range(0, size):
+                    listener: \PlayerListener = self.listenersList.get(index)
+                    listener.playerUpdate(self, \PlayerListener.END_OF_MEDIA, None)
 # from org.allbinary.thread.ARunnable import ARunnable
 # from java.io.ByteArrayInputStream import ByteArrayInputStream
+# from java.io.ByteArrayOutputStream import ByteArrayOutputStream
 # from java.io.InputStream import InputStream
+# from javax.sound.sampled.AudioFormat import AudioFormat
 # from javax.microedition.media.Control import Control
 # from javax.microedition.media.MediaException import MediaException
+# from javax.microedition.media.Player import Player
 # from javax.microedition.media.PlayerListener import PlayerListener
 # from javax.sound.sampled.AudioInputStream import AudioInputStream
 # from javax.sound.sampled.AudioSystem import AudioSystem
 # from javax.sound.sampled.Clip import Clip
+# from javax.sound.sampled.BooleanControl import BooleanControl
 # from javax.sound.sampled.FloatControl import FloatControl
 # from javax.sound.sampled.LineEvent import LineEvent
 # from org.allbinary.logic.NullUtil import NullUtil
@@ -230,4 +316,6 @@ class PCClipWavPlayer(*java_bases(BasicPlayer, LineListener)):
 # from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
 # from org.allbinary.logic.string.StringUtil import StringUtil
 # from org.allbinary.thread.MusicThreadPool import MusicThreadPool
+from org.allbinary.media.audio.NullClip import NullClip
+from org.allbinary.media.audio.NullAudioFormat import NullAudioFormat
 

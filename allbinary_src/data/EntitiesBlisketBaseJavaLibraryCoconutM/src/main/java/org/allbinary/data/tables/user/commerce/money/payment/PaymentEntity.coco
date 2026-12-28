@@ -18,7 +18,10 @@ from __future__ import annotations
 import random
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
-import datetime
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
+import datetime  # NOQA
+from java.util.Calendar import Calendar
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from org.allbinary.data.tables.user.commerce.money.payment.PaymentEntityInterface import PaymentEntityInterface
@@ -170,11 +173,11 @@ class PaymentEntity(*java_bases(AbSqlBean, PaymentEntityInterface)):
             vector.add(paymentInterface.getName())
             vector.add(paymentInterface.getType())
             vector.add(paymentInterface.getExpiration())
-            \random: \int = \random.Random().nextInt(SuperCrypt.KEYMAX)
+            \random: \int = \random.Random().randrange(SuperCrypt.KEYMAX)
             vector.add(SuperCrypt(\random).encrypt(paymentInterface.getNumber()))
             vector.add(\str(\int(\random)))
-            calendar: \datetime.datetime = datetime.datetime.now()
-            time: \str = \str(\str(\int(calendar.getTimeInMillis())))
+            calendar: \Calendar = \Calendar.getInstance()
+            time: \str = java_new_string(\str(\int(calendar.getTimeInMillis())))
             vector.add(time)
             java_super_call(super(), "insert", vector)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):

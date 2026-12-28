@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 import threading
 
 
@@ -22,6 +24,8 @@ class UserEmailEventHandler:
     _lock = threading.RLock()
 
     def _init_fields(self) -> None:
+        from org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject: \SynchObject = \SynchObject()
         if "emailVector" not in vars(self): self.emailVector: \BasicArrayList = None
         if "emailInfo" not in vars(self): self.emailInfo: \EmailInfo = None
         if "userEmailEventNameData" not in vars(self): self.userEmailEventNameData: \UserEmailEventNameData = None
@@ -35,39 +39,30 @@ class UserEmailEventHandler:
 
     # throws Exception
     def receiveEmailInfo(self, userEmailEventNameData: \UserEmailEventNameData, emailInfo: \EmailInfo) -> None:
-        with self._lock:
-            return \__class__.__dict__["_receiveEmailInfo_unlocked"].__get__(self, \__class__)(userEmailEventNameData, emailInfo)
-
-    def _receiveEmailInfo_unlocked(self, userEmailEventNameData: \UserEmailEventNameData, emailInfo: \EmailInfo) -> None:
         from org.allbinary.logic.communication.smtp.event.UserEmailEventNameData import UserEmailEventNameData
         from org.allbinary.logic.communication.smtp.info.EmailInfo import EmailInfo
-        self.userEmailEventNameData = userEmailEventNameData
-        self.emailInfo = emailInfo
-        self.fireEmailEvent()
+        with java_monitor(self.lockObject):
+            self.userEmailEventNameData = userEmailEventNameData
+            self.emailInfo = emailInfo
+            self.fireEmailEvent()
 
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     def addListener_j1_1(self, vector: \BasicArrayList) -> None:
-        with self._lock:
-            return \__class__.__dict__["_addListener_j1_1_unlocked"].__get__(self, \__class__)(vector)
-
-    def _addListener_j1_1_unlocked(self, vector: \BasicArrayList) -> None:
         from org.allbinary.util.BasicArrayList import BasicArrayList
         from org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import UserEmailEventListenerInterface
-        size: \int = vector.size()
-        for index in range(0, size):
-            userEmailEventListenerInterface: \UserEmailEventListenerInterface = vector.get(index)
-            self.addListener(userEmailEventListenerInterface)
+        with java_monitor(self.lockObject):
+            size: \int = vector.size()
+            for index in range(0, size):
+                userEmailEventListenerInterface: \UserEmailEventListenerInterface = vector.get(index)
+                (getattr(self, "addListener_j1_2", self.addListener) if \type(self).__name__ == "UserEmailEventHandler" else self.addListener)(userEmailEventListenerInterface)
 
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     def addListener_j1_2(self, emailEventListenerInterface: \UserEmailEventListenerInterface) -> None:
-        with self._lock:
-            return \__class__.__dict__["_addListener_j1_2_unlocked"].__get__(self, \__class__)(emailEventListenerInterface)
-
-    def _addListener_j1_2_unlocked(self, emailEventListenerInterface: \UserEmailEventListenerInterface) -> None:
         from org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import \UserEmailEventListenerInterface
-        self.emailVector.add(emailEventListenerInterface)
+        with java_monitor(self.lockObject):
+            self.emailVector.add(emailEventListenerInterface)
 
     def addListener(self, *args):
         if len(args) == 1 and True and (args[0] is None or any(base.__name__ == "BasicArrayList" for base in \type(args[0]).__mro__)):
@@ -80,27 +75,21 @@ class UserEmailEventHandler:
 
 
     def removeListener(self, emailEventListenerInterface: \UserEmailEventListenerInterface) -> None:
-        with self._lock:
-            return \__class__.__dict__["_removeListener_unlocked"].__get__(self, \__class__)(emailEventListenerInterface)
-
-    def _removeListener_unlocked(self, emailEventListenerInterface: \UserEmailEventListenerInterface) -> None:
         from org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import \UserEmailEventListenerInterface
-        self.emailVector.remove(emailEventListenerInterface)
+        with java_monitor(self.lockObject):
+            self.emailVector.remove(emailEventListenerInterface)
 
 
     # throws Exception
     def fireEmailEvent(self) -> None:
-        with self._lock:
-            return \__class__.__dict__["_fireEmailEvent_unlocked"].__get__(self, \__class__)()
-
-    def _fireEmailEvent_unlocked(self) -> None:
         from org.allbinary.logic.communication.smtp.event.EmailEvent import EmailEvent
         from org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import \UserEmailEventListenerInterface
-        emailEvent: \EmailEvent = \EmailEvent(self, self.userEmailEventNameData, self.emailInfo, 0)
-        size: \int = self.emailVector.size()
-        for index in range(0, size):
-            emailEventListenerInterface: \UserEmailEventListenerInterface = self.emailVector.get(index)
-            emailEventListenerInterface.onEmailSendRequest(emailEvent)
+        with java_monitor(self.lockObject):
+            emailEvent: \EmailEvent = \EmailEvent(self, self.userEmailEventNameData, self.emailInfo, 0)
+            size: \int = self.emailVector.size()
+            for index in range(0, size):
+                emailEventListenerInterface: \UserEmailEventListenerInterface = self.emailVector.get(index)
+                emailEventListenerInterface.onEmailSendRequest(emailEvent)
 # from org.allbinary.util.BasicArrayList import BasicArrayList
 # from org.allbinary.util.BasicArrayListD import BasicArrayListD
 # from org.allbinary.logic.StdUtil import StdUtil
@@ -108,4 +97,5 @@ class UserEmailEventHandler:
 # from org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import UserEmailEventListenerInterface
 # from org.allbinary.logic.communication.smtp.event.UserEmailEventNameData import UserEmailEventNameData
 # from org.allbinary.logic.communication.smtp.info.EmailInfo import EmailInfo
+# from org.allbinary.thread.SynchObject import SynchObject
 

@@ -1,0 +1,5 @@
+# java module TransitionAnimationJavaLibrary
+junit
+LoggingJ2MEAll
+Log
+CommonJavaLibrary

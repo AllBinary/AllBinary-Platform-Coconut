@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from org.allbinary.canvas.Processor import Processor
 
 
@@ -49,15 +50,15 @@ class EndGameProcessor(Processor):
         from org.allbinary.graphics.paint.NullPaintable import NullPaintable
         if java_predicate(self.gameCanvas, "isHighScoreSubmitted"):
             if self.gameCanvas.getGameStateTimeHelper().isElapsedTNT(self.WAIT):
-                if self.gameCanvas.getGameState() == self.gameStateFactory.SHOW_END_RESULT_GAME_STATE:
+                if self.gameCanvas.getGameState() is self.gameStateFactory.SHOW_END_RESULT_GAME_STATE:
                     highScoresBase: \HighScoresHelperBase = self.gameCanvas.highScoresHelper
                     highScores: \HighScores = highScoresBase.getSelectedHighScores()
-                    if highScores != NullHighScoresSingletonFactory.getInstance():
+                    if highScores is not NullHighScoresSingletonFactory.getInstance():
                         highScoresBase.selectHighScores()
                         self.gameCanvas.getRealHighScoresPaintable().setHighScores(highScores)
                         self.gameCanvas.setGameState(self.gameStateFactory.SHOW_HIGH_SCORE_GAME_STATE)
                         self.gameCanvas.setHighScoresPaintable(self.gameCanvas.getRealHighScoresPaintable())
-                elif self.gameCanvas.getGameState() == self.gameStateFactory.SHOW_HIGH_SCORE_GAME_STATE:
+                elif self.gameCanvas.getGameState() is self.gameStateFactory.SHOW_HIGH_SCORE_GAME_STATE:
                     self.gameCanvas.setGameState(self.gameStateFactory.SHOW_END_RESULT_GAME_STATE)
                     self.gameCanvas.setHighScoresPaintable(NullPaintable.getInstance())
 # from org.allbinary.game.score.HighScores import HighScores

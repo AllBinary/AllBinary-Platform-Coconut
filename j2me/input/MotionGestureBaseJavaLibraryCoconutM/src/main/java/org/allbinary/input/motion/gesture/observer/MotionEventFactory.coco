@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from org.allbinary.logic.util.event.AllBinaryEventObjectFactoryInterface import AllBinaryEventObjectFactoryInterface
 
 
@@ -43,8 +44,8 @@ class MotionEventFactory(AllBinaryEventObjectFactoryInterface):
         from org.allbinary.input.motion.gesture.TouchMotionGestureFactory import \TouchMotionGestureFactory
         from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         inputFactory: \InputFactory = \InputFactory.getInstance()
-        \input: \Input = inputFactory.getInstanceById(((setattr(MotionEventFactory, "index", MotionEventFactory.index + 1) or MotionEventFactory.index) - 1))
-        if \input == inputFactory.NO_INPUT:
+        \input: \Input = inputFactory.getInstanceById((setattr(MotionEventFactory, "index", _jo0 + 1 if (_jo0 := MotionEventFactory.index) < 1073741823 else (_jo0 + 1 if _jo0 != 2147483647 else -2147483648)) or _jo0))
+        if \input is inputFactory.NO_INPUT:
             return MotionGestureEvent(self.source, self.id, TouchMotionGestureFactory.getInstance().NO_MOTION)
         else:
             return MotionGestureEvent(self.source, self.id, \input)

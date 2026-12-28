@@ -16,6 +16,9 @@
 from __future__ import annotations
 
 from java.lang.JavaMonitor import java_monitor, java_wait
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
+from java.lang.JavaRuntimeStatic import java_index_of, java_trim, \java_new_string, java_string_call, java_parse_int  # NOQA
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -29,6 +32,7 @@ class ThreadPool:
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
         from org.allbinary.string.CommonStrings import CommonStrings
         from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+        self.lockObject: \object = \object()
         self.logUtil: \LogUtil = \LogUtil.getInstance()
         self.commonStrings: \CommonStrings = \CommonStrings.getInstance()
         self.NULL_RUNNABLE: \NullRunnable = \NullRunnable.getInstance()
@@ -69,7 +73,7 @@ class ThreadPool:
 
 
     def runTaskWithPriority(self, task: \PriorityRunnable) -> None:
-        with java_monitor(self):
+        with java_monitor(self.lockObject):
             if not (self.isAlive):
                 self.init()
             if task is not None:
@@ -81,52 +85,53 @@ class ThreadPool:
                     if runnable.getPriority() > task.getPriority():
                         lowerPriorityRunnable = runnable
                         break
-                if lowerPriorityRunnable == self.threadObjectUtil.NULL_PRIORITY_RUNNABLE:
+                if lowerPriorityRunnable is self.threadObjectUtil.NULL_PRIORITY_RUNNABLE:
                     self.taskQueue.add(task)
                 else:
                     index: \int = self.taskQueue.indexOf(lowerPriorityRunnable)
                     self.taskQueue.addAt(index, task)
-                java_monitor(self).notify()
+                java_monitor(self.lockObject).notify()
 
 
     def runTask(self, task: \object) -> None:
-        with java_monitor(self):
+        with java_monitor(self.lockObject):
             if not (self.isAlive):
                 self.init()
             if task is not None:
                 self.taskQueue.add(task)
-                java_monitor(self).notify()
+                java_monitor(self.lockObject).notify()
 
 
     # throws InterruptedException
     def getTask(self) -> \object:
-        with java_monitor(self):
+        with java_monitor(self.lockObject):
             while self.taskQueue.size() == 0:
                 if not (self.isAlive):
                     return self.NULL_RUNNABLE
-                java_wait(self)
+                java_wait(self.lockObject)
             runnable: \object = self.taskQueue.removeAt(0)
             return runnable
 
 
     def clear(self) -> None:
-        with java_monitor(self):
+        with java_monitor(self.lockObject):
             if self.isAlive:
                 self.taskQueue.clear()
 
 
     def close(self) -> None:
-        with java_monitor(self):
+        with java_monitor(self.lockObject):
             if self.isAlive:
                 self.isAlive = False
                 self.taskQueue.clear()
+                java_monitor(self.lockObject).notify_all()
 
 
     def join(self) -> None:
-        with java_monitor(self):
+        with java_monitor(self.lockObject):
             self.isAlive = False
             self.taskQueue.clear()
-            java_monitor(self).notify_all()
+            java_monitor(self.lockObject).notify_all()
 
 
     def isBusy(self) -> \bool:
@@ -159,7 +164,7 @@ class ThreadPool:
 
     def createName(self) -> \str:
         from org.allbinary.logic.string.StringMaker import StringMaker
-        return \str(StringMaker().append(self.poolName).append(ThreadPool.ROOT_NAME).appendint(((setattr(self, "threadID", self.threadID + 1) or self.threadID) - 1)))
+        return \str(StringMaker().append(self.poolName).append(ThreadPool.ROOT_NAME).appendint((setattr(self, "threadID", _jo0 + 1 if (_jo0 := self.threadID) < 1073741823 else (_jo0 + 1 if _jo0 != 2147483647 else -2147483648)) or _jo0)))
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.logic.string.StringMaker import StringMaker
 # from org.allbinary.string.CommonStrings import CommonStrings

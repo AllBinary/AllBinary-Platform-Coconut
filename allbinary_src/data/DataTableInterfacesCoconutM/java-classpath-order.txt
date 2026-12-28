@@ -1,0 +1,6 @@
+# java module DataTableInterfaces
+J2MEUtilJavaLibrary
+Log
+CommonJavaLibrary
+BaseMathLibrary
+junit

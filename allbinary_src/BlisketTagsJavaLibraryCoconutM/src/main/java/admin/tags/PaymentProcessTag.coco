@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from tags.StoreValidationTransformTag import StoreValidationTransformTag
 
 
@@ -62,9 +63,9 @@ class PaymentProcessTag(StoreValidationTransformTag):
         from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
         from org.allbinary.globals.GLOBALS2 import GLOBALS2
         try:
-            if self.getCommand().compareTo(GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 or self.getCommand().compareTo(GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 or self.getCommand().compareTo(GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0:
-                self.pageContext.getOut().print_(\str(self.process()) + "<br />")
-                if self.getCommand().compareTo(GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0:
+            if java_compare_to(self.getCommand(), GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 or java_compare_to(self.getCommand(), GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 or java_compare_to(self.getCommand(), GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0:
+                self.pageContext.getOut().print_((_js if (_js := self.process()) is not None else "null") + "<br />")
+                if java_compare_to(self.getCommand(), GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0:
                     return self.SKIP_BODY
                 else:
                     return self.EVAL_BODY_INCLUDE

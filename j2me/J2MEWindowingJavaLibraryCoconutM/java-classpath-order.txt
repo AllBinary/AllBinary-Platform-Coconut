@@ -1,0 +1,5 @@
+# java module J2MEWindowingJavaLibrary
+junit
+LoggingJ2MEAll
+Log
+CommonJavaLibrary

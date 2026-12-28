@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -133,32 +135,32 @@ class DisplayInfoSingleton:
         if java_predicate(operatingSystemInterface, "isScalable"):
             if self.isPortraitWH(aLastWidth, aLastHeight):
                 if \float(aLastHeight) > self.scaleLargestTo:
-                    self.displayRatio = self.scaleLargestTo / \float(aLastHeight)
-                    self.ratio = \float(aLastHeight) / self.scaleLargestTo
+                    self.displayRatio = (self.scaleLargestTo / \float(aLastHeight) if \float(aLastHeight) else java_fdiv(self.scaleLargestTo, \float(aLastHeight)))
+                    self.ratio = (\float(aLastHeight) / self.scaleLargestTo if self.scaleLargestTo else java_fdiv(\float(aLastHeight), self.scaleLargestTo))
                     stringMaker.delete(0, stringMaker.length())
                     self.logUtil.putF(\str(stringMaker.append(self.ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(self.displayRatio)), self, self.SET_LAST_SIZE_METHOD_NAME)
-                    aLastWidth = \int((\float(aLastWidth) * self.displayRatio))
-                    aLastHeight = \int((\float(aLastHeight) * self.displayRatio))
+                    aLastWidth = java_d2i((\float(aLastWidth) * self.displayRatio))
+                    aLastHeight = java_d2i((\float(aLastHeight) * self.displayRatio))
                     self.scalableListener.scale(self.ratio)
                 else:
                     self.ratio = 1.0
                     self.scalableListener.scale(self.ratio)
             else:
                 if \float(aLastWidth) > self.scaleLargestTo:
-                    self.displayRatio = self.scaleLargestTo / \float(aLastWidth)
-                    self.ratio = \float(aLastWidth) / self.scaleLargestTo
+                    self.displayRatio = (self.scaleLargestTo / \float(aLastWidth) if \float(aLastWidth) else java_fdiv(self.scaleLargestTo, \float(aLastWidth)))
+                    self.ratio = (\float(aLastWidth) / self.scaleLargestTo if self.scaleLargestTo else java_fdiv(\float(aLastWidth), self.scaleLargestTo))
                     stringMaker.delete(0, stringMaker.length())
                     self.logUtil.putF(\str(stringMaker.append(self.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(self.displayRatio)), self, self.SET_LAST_SIZE_METHOD_NAME)
-                    aLastWidth = \int((\float(aLastWidth) * self.displayRatio))
-                    aLastHeight = \int((\float(aLastHeight) * self.displayRatio))
+                    aLastWidth = java_d2i((\float(aLastWidth) * self.displayRatio))
+                    aLastHeight = java_d2i((\float(aLastHeight) * self.displayRatio))
                     self.scalableListener.scale(self.ratio)
                 else:
                     self.ratio = 1.0
                     self.scalableListener.scale(self.ratio)
         stringMaker.delete(0, stringMaker.length())
         self.logUtil.putF(\str(stringMaker.append(self.LAST_WIDTH).appendint(aLastWidth).append(self.LAST_HEIGHT).appendint(aLastHeight)), self, self.SET_LAST_SIZE_METHOD_NAME)
-        self.xOffset = aFullWidth - aLastWidth
-        self.yOffset = aFullHeight - aLastHeight
+        self.xOffset = (_jw if (_jw := aFullWidth - aLastWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.yOffset = (_jw if (_jw := aFullHeight - aLastHeight) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.left = self.scalableListener.getLeft(self.xOffset)
         self.top = self.scalableListener.getTop(self.yOffset)
         self.full[self.WIDTH] = aFullWidth
@@ -244,32 +246,32 @@ class DisplayInfoSingleton:
                 if java_predicate(operatingSystemInterface, "isScalable"):
                     if self.isPortraitWH(aLastWidth, aLastHeight):
                         if \float(aLastHeight) > self.scaleLargestTo:
-                            self.displayRatio = self.scaleLargestTo / \float(aLastHeight)
-                            self.ratio = \float(aLastHeight) / self.scaleLargestTo
+                            self.displayRatio = (self.scaleLargestTo / \float(aLastHeight) if \float(aLastHeight) else java_fdiv(self.scaleLargestTo, \float(aLastHeight)))
+                            self.ratio = (\float(aLastHeight) / self.scaleLargestTo if self.scaleLargestTo else java_fdiv(\float(aLastHeight), self.scaleLargestTo))
                             stringMaker.delete(0, stringMaker.length())
                             self.logUtil.putF(\str(stringMaker.append(self.ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(self.displayRatio)), self, self.commonStrings.UPDATE)
-                            aLastWidth = \int((\float(aLastWidth) * self.displayRatio))
-                            aLastHeight = \int((\float(aLastHeight) * self.displayRatio))
+                            aLastWidth = java_d2i((\float(aLastWidth) * self.displayRatio))
+                            aLastHeight = java_d2i((\float(aLastHeight) * self.displayRatio))
                             self.scalableListener.scale(self.ratio)
                         else:
                             self.ratio = 1.0
                             self.scalableListener.scale(self.ratio)
                     else:
                         if \float(aLastWidth) > self.scaleLargestTo:
-                            self.displayRatio = self.scaleLargestTo / \float(aLastWidth)
-                            self.ratio = \float(aLastWidth) / self.scaleLargestTo
+                            self.displayRatio = (self.scaleLargestTo / \float(aLastWidth) if \float(aLastWidth) else java_fdiv(self.scaleLargestTo, \float(aLastWidth)))
+                            self.ratio = (\float(aLastWidth) / self.scaleLargestTo if self.scaleLargestTo else java_fdiv(\float(aLastWidth), self.scaleLargestTo))
                             stringMaker.delete(0, stringMaker.length())
                             self.logUtil.putF(\str(stringMaker.append(self.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(self.displayRatio)), self, self.commonStrings.UPDATE)
-                            aLastWidth = \int((\float(aLastWidth) * self.displayRatio))
-                            aLastHeight = \int((\float(aLastHeight) * self.displayRatio))
+                            aLastWidth = java_d2i((\float(aLastWidth) * self.displayRatio))
+                            aLastHeight = java_d2i((\float(aLastHeight) * self.displayRatio))
                             self.scalableListener.scale(self.ratio)
                         else:
                             self.ratio = 1.0
                             self.scalableListener.scale(self.ratio)
                 stringMaker.delete(0, stringMaker.length())
                 self.logUtil.putF(\str(stringMaker.append(self.UPDATE_FROM_ORIENTATION_CHANGE).append(self.LAST_WIDTH).appendint(aLastWidth).append(self.LAST_HEIGHT).appendint(aLastHeight)), self, self.commonStrings.UPDATE)
-                self.xOffset = aFullWidth - aLastWidth
-                self.yOffset = aFullHeight - aLastHeight
+                self.xOffset = (_jw if (_jw := aFullWidth - aLastWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                self.yOffset = (_jw if (_jw := aFullHeight - aLastHeight) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 self.left = self.scalableListener.getLeft(self.xOffset)
                 self.top = self.scalableListener.getTop(self.yOffset)
                 self.full[self.WIDTH] = aFullWidth

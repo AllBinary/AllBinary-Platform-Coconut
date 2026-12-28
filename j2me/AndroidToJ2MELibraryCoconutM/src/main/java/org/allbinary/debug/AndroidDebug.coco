@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import time
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from org.allbinary.debug.DebugInterface import DebugInterface
 
 
@@ -48,7 +49,7 @@ class AndroidDebug(DebugInterface):
         return 120000
 
 
-    def setStartTime(self, startTime: \int) -> None:
+    def setStartTime(self, startTime: \long) -> None:
         self.startTime = startTime
 
 

@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.graphics.color.ColorChangeListener import ColorChangeListener
 from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
@@ -77,30 +78,30 @@ class HighScoresPaintable(*java_bases(Paintable, ColorChangeListener, UpdateMyFo
         heading: \str = self.highScores.getHeading()
         topScoresWidth: \int = (\graphics.getFont().stringWidth(heading) >> 1)
         charHeight: \int = self.charHeight
-        \graphics.drawString(heading, (\int(width) >> (\int(1) & 31)) - topScoresWidth, charHeight, self.anchor)
-        \graphics.drawString(self.highScores.getColumnOneHeading(), 10, charHeight * 3, self.anchor)
+        \graphics.drawString(heading, (_jw if (_jw := (\int(width) >> (\int(1) & 31)) - topScoresWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), charHeight, self.anchor)
+        \graphics.drawString(self.highScores.getColumnOneHeading(), 10, (_jw if (_jw := charHeight * 3) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
         columnTwoHeading: \str = self.highScores.getColumnTwoHeading()
         columnTwoHeadingWidth: \int = \graphics.getFont().stringWidth(columnTwoHeading)
-        \graphics.drawString(columnTwoHeading, width - 10 - columnTwoHeadingWidth, charHeight * 3, self.anchor)
+        \graphics.drawString(columnTwoHeading, (_jw if (_jw := width - 10 - columnTwoHeadingWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := charHeight * 3) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
         index: \int = 4
         largestSecondColumnWidth: \int = columnTwoHeadingWidth
         list_: \BasicArrayList = self.highScores.getList()
         size: \int = list_.size()
         vectorIndex: \int = 0
         highScore: \HighScore = None
-        while vectorIndex < size and charHeight * index < height - (charHeight * 2):
+        while vectorIndex < size and (_jw if (_jw := charHeight * index) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < (_jw if (_jw := height - (charHeight * 2)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             highScore = list_.objectArray[vectorIndex]
             nextScoreWidth: \int = \graphics.getFont().stringWidth(highScore.getScoreString())
             if nextScoreWidth > largestSecondColumnWidth:
                 largestSecondColumnWidth = nextScoreWidth
-            vectorIndex += 1
+            vectorIndex = vectorIndex + 1 if vectorIndex != 2147483647 else -2147483648
         vectorIndex = 0
-        while vectorIndex < size and charHeight * index < height - (charHeight * 2):
+        while vectorIndex < size and (_jw if (_jw := charHeight * index) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < (_jw if (_jw := height - (charHeight * 2)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
             highScore = list_.objectArray[vectorIndex]
-            \graphics.drawString(highScore.getName(), 10, charHeight * index, self.anchor)
-            \graphics.drawString(highScore.getScoreString(), width - 10 - largestSecondColumnWidth, charHeight * index, self.anchor)
-            index += 1
-            vectorIndex += 1
+            \graphics.drawString(highScore.getName(), 10, (_jw if (_jw := charHeight * index) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
+            \graphics.drawString(highScore.getScoreString(), (_jw if (_jw := width - 10 - largestSecondColumnWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := charHeight * index) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
+            index = index + 1 if index != 2147483647 else -2147483648
+            vectorIndex = vectorIndex + 1 if vectorIndex != 2147483647 else -2147483648
 
 
     def setBasicColorP(self, basicColor: \BasicColor) -> None:

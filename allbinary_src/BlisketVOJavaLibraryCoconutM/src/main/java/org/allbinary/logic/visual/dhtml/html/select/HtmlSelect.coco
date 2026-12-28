@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from org.allbinary.logic.visual.dhtml.html.HtmlTag import HtmlTag
 
 
@@ -106,11 +107,11 @@ class HtmlSelect(HtmlTag):
         optionsSize: \int = len(optionsArray)
         for i in range(0, optionsSize):
             value: \str = optionsArray[i]
-            if value is not None and value.compareTo(stringUtil.EMPTY_STRING) != 0:
-                result += \str(self.STARTOPTION)
-                result += \str(self.END)
-                result += \str(value)
-                result += \str(self.ENDOPTION)
+            if value is not None and java_compare_to(value, stringUtil.EMPTY_STRING) != 0:
+                result = result if result is not None else "null"; result += java_str(self.STARTOPTION)
+                result = result if result is not None else "null"; result += java_str(self.END)
+                result = result if result is not None else "null"; result += java_str(value)
+                result = result if result is not None else "null"; result += java_str(self.ENDOPTION)
         return result
 
 
@@ -121,27 +122,27 @@ class HtmlSelect(HtmlTag):
         attributeKeys: list[object] = self.otherAttributes.keySet().toArray()
         attributeSize: \int = len(attributeKeys)
         result = self.before
-        result += \str(self.STARTSELECT)
-        result += \str(self.NAME)
-        result += \str(self.name)
-        result += "\" "
-        result += \str(self.SIZE)
-        result += \str(self.size)
-        result += "\" "
+        result = result if result is not None else "null"; result += java_str(self.STARTSELECT)
+        result = result if result is not None else "null"; result += java_str(self.NAME)
+        result = result if result is not None else "null"; result += java_str(self.name)
+        result = result if result is not None else "null"; result += "\" "
+        result = result if result is not None else "null"; result += java_str(self.SIZE)
+        result = result if result is not None else "null"; result += java_str(self.size)
+        result = result if result is not None else "null"; result += "\" "
         for i in range(0, attributeSize):
             key: \str = attributeKeys[i]
             value: \str = self.otherAttributes.get(key)
-            if value is not None and value.compareTo(stringUtil.EMPTY_STRING) != 0:
-                result += \str(key)
-                result += "=\""
-                result += \str(value)
-                result += "\" "
+            if value is not None and java_compare_to(value, stringUtil.EMPTY_STRING) != 0:
+                result = result if result is not None else "null"; result += java_str(key)
+                result = result if result is not None else "null"; result += "=\""
+                result = result if result is not None else "null"; result += java_str(value)
+                result = result if result is not None else "null"; result += "\" "
         if java_predicate(self, "isMultiple"):
-            result += " " + self.multiple + " "
-        result += \str(self.END)
-        result += \str(self.getOptions())
-        result += \str(self.ENDSELECT)
-        result += \str(self.after)
+            result += " " + (self.multiple if self.multiple is not None else "null") + " "
+        result = result if result is not None else "null"; result += java_str(self.END)
+        result = result if result is not None else "null"; result += java_str(self.getOptions())
+        result = result if result is not None else "null"; result += java_str(self.ENDSELECT)
+        result = result if result is not None else "null"; result += java_str(self.after)
         return result
 
     def __str__(self) -> \str:

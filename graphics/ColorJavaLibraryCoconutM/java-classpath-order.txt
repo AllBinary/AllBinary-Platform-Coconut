@@ -1,0 +1,9 @@
+# java module ColorJavaLibrary
+junit
+LoggingJ2MEAll
+Log
+CommonJavaLibrary
+AllBinaryCacheLibrary
+BaseCacheJavaLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary

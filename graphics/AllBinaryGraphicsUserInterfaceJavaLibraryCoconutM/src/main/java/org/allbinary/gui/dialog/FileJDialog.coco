@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 # from javax.swing.JDialog import JDialog
 
 
@@ -60,27 +61,28 @@ class FileJDialog(JDialog):
 
 
     def initComponents(self) -> None:
+        from org.jdesktop.layout.GroupLayout import GroupLayout
         self.jFileChooser1 = JFileChooser()
         self.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE)
         _java_listener_owner = self
-        class _JavaListenerN66294(ActionListener):
+        class _JavaListenerN66319(ActionListener):
 
 
 
             def actionPerformed(self, evt: \ActionEvent) -> None:
                 (self if hasattr(self, "jFileChooser1ActionPerformed") else _java_listener_owner).jFileChooser1ActionPerformed(evt)
-        self.jFileChooser1.addActionListener(_JavaListenerN66294()
+        self.jFileChooser1.addActionListener(_JavaListenerN66319()
             )
-        layout: \GroupLayout = GroupLayout(self.getContentPane())
-        self.getContentPane().setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(__import__("org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING).add(__import__("org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.TRAILING, layout.createSequentialGroup().addContainerGap(__import__("org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).add(self.jFileChooser1, __import__("org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE, __import__("org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, __import__("org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE).addContainerGap()))
-        layout.setVerticalGroup(layout.createParallelGroup(__import__("org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.LEADING).add(layout.createSequentialGroup().addContainerGap().add(self.jFileChooser1, __import__("org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE, 357, __import__("org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.PREFERRED_SIZE).addContainerGap(__import__("org.jdesktop.layout.GroupLayout", fromlist=["GroupLayout"]).GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+        \layout: \GroupLayout = \GroupLayout(self.getContentPane())
+        self.getContentPane().setLayout(\layout)
+        \layout.setHorizontalGroup(\layout.createParallelGroup(\GroupLayout.LEADING).add(\GroupLayout.TRAILING, \layout.createSequentialGroup().addContainerGap(\GroupLayout.DEFAULT_SIZE, 32767).add(self.jFileChooser1, \GroupLayout.PREFERRED_SIZE, \GroupLayout.DEFAULT_SIZE, \GroupLayout.PREFERRED_SIZE).addContainerGap()))
+        \layout.setVerticalGroup(\layout.createParallelGroup(\GroupLayout.LEADING).add(\layout.createSequentialGroup().addContainerGap().add(self.jFileChooser1, \GroupLayout.PREFERRED_SIZE, 357, \GroupLayout.PREFERRED_SIZE).addContainerGap(\GroupLayout.DEFAULT_SIZE, 32767)))
         self.pack()
 
 
     def jFileChooser1ActionPerformed(self, evt: \ActionEvent) -> None:
         from java.io.File import File
-        self.logUtil.putF("Starting Action Command: " + str(evt.getActionCommand()), self, "ActionPerformed")
+        self.logUtil.putF("Starting Action Command: " + java_str(evt.getActionCommand()), self, "ActionPerformed")
         files: list[\File] = self.getJFileChooser1().getSelectedFiles()
         if evt.getActionCommand() == self.getJFileChooser1().CANCEL_SELECTION:
             self.setVisible(False)
@@ -92,13 +94,13 @@ class FileJDialog(JDialog):
     @staticmethod
     def main(args: list[str]) -> None:
         from org.allbinary.thread.ARunnable import ARunnable
-        class _JavaListenerN67615(ARunnable):
+        class _JavaListenerN67352(ARunnable):
 
 
 
             def run(self) -> None:
                 FileJDialog(JFrame(), True).setVisible(True)
-        EventQueue.invokeLater(_JavaListenerN67615()
+        EventQueue.invokeLater(_JavaListenerN67352()
             )
 
 
@@ -118,4 +120,5 @@ class FileJDialog(JDialog):
 # from javax.swing.JFileChooser import JFileChooser
 # from javax.swing.JFrame import JFrame
 # from javax.swing.WindowConstants import WindowConstants
+# from org.jdesktop.layout.GroupLayout import GroupLayout
 

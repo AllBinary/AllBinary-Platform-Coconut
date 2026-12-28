@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from org.allbinary.game.input.PlayerGameInput import PlayerGameInput
 
 
@@ -75,7 +77,7 @@ class RTSPlayerGameInput(PlayerGameInput):
         self.towerInfoPaintable = towerInfoPaintable
         self.rtsPlayerLayerInterface = rtsPlayerLayerInterface
         self.selectedRTSLayerPlayerGameInput = SelectedRTSLayersPlayerGameInput(self.getRTSLayerInfoPaintable(), self.getRtsPlayerLayerInterface(), self.inputList, playerInputId, selectRTSLayerVisitorFactoryInterface)
-        if self.rtsPlayerLayerInterface != NullRTSLayer.NULL_RTS_LAYER:
+        if self.rtsPlayerLayerInterface is not NullRTSLayer.NULL_RTS_LAYER:
             self.setSelectedRtsFormInput(self.rtsPlayerLayerInterface.getRTSFormInput())
         geographicMapCompositeInterface: \GeographicMapCompositeInterface = self.gameCanvas.getLayerManager()
         geographicMapInterface: \BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
@@ -88,7 +90,7 @@ class RTSPlayerGameInput(PlayerGameInput):
         from org.allbinary.game.input.form.NullRTSFormInputFactory import \NullRTSFormInputFactory
         from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
         self.selectedRTSLayerPlayerGameInput.setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        if self.selectedRtsFormInput != NullRTSFormInputFactory.getInstance():
+        if self.selectedRtsFormInput is not NullRTSFormInputFactory.getInstance():
             self.selectedRtsFormInput.setAllBinaryGameLayerManager(allBinaryGameLayerManager)
 
 
@@ -120,11 +122,11 @@ class RTSPlayerGameInput(PlayerGameInput):
         from org.allbinary.game.input.GameInputProcessorUtil import GameInputProcessorUtil
         from org.allbinary.game.input.GameInputProcessorUtil import \GameInputProcessorUtil
         from javax.microedition.lcdui.Canvas import \Canvas
-        self.inputProcessorArray[Canvas.LEFT] = RTSPlayerLeftGameInputProcessor(self)
+        self.inputProcessorArray.__setitem__(Canvas.LEFT, RTSPlayerLeftGameInputProcessor(self))
         self.inputProcessorArray[Canvas.KEY_NUM0] = self.inputProcessorArray[Canvas.LEFT]
-        self.inputProcessorArray[Canvas.RIGHT] = RTSPlayerRightGameInputProcessor(self)
+        self.inputProcessorArray.__setitem__(Canvas.RIGHT, RTSPlayerRightGameInputProcessor(self))
         self.inputProcessorArray[Canvas.KEY_POUND] = self.inputProcessorArray[Canvas.RIGHT]
-        self.removeInputProcessorArray[Canvas.KEY_NUM1] = RTSPlayerFireGameInputProcessor(self)
+        self.removeInputProcessorArray.__setitem__(Canvas.KEY_NUM1, RTSPlayerFireGameInputProcessor(self))
         self.removeInputProcessorArray[Canvas.KEY_NUM3] = self.removeInputProcessorArray[Canvas.KEY_NUM1]
         self.removeInputProcessorArray[Canvas.KEY_NUM3] = self.removeInputProcessorArray[Canvas.KEY_NUM1]
         self.removeInputProcessorArray[Canvas.LEFT] = self.removeInputProcessorArray[Canvas.KEY_NUM1]
@@ -186,10 +188,10 @@ class RTSPlayerGameInput(PlayerGameInput):
         x: \int = point.getX() + allBinaryTiledLayer.getXP()
         y: \int = point.getY() + allBinaryTiledLayer.getYP()
         geographicMapCellPosition: \GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(x, y)
-        if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
+        if geographicMapCellPosition is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
             SecondaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance())
             \layer: \AllBinaryLayer = self.layerPositionFinderInterface.getLayerInterface(geographicMapCellPosition)
-            if \layer == \AllBinaryLayer.NULL_ALLBINARY_LAYER:
+            if \layer is \AllBinaryLayer.NULL_ALLBINARY_LAYER:
                 \layer = \CollidableDestroyableDamageableLayer.getNullInstance()
             else:
                 geographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(\layer.getXP(), \layer.getYP())
@@ -227,12 +229,12 @@ class RTSPlayerGameInput(PlayerGameInput):
         width: \int = 0
         height: \int = 0
         if list_.size() > 0:
-            for index in range(list_.size() - 1, 0 - 1, -1):
+            for index in range((_jw if (_jw := list_.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                 rtsLayer: \RTSLayer = list_.get(index)
                 width = rtsLayer.getWidth()
                 height = rtsLayer.getHeight()
                 \graphics.drawRect(rtsLayer.getXP() - allBinaryTiledLayer.getXP(), rtsLayer.getYP() - allBinaryTiledLayer.getYP(), width, height)
-        elif geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
+        elif geographicMapCellPosition is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
             point: \GPoint = geographicMapCellPosition.getPoint()
             width = allBinaryTiledLayer.getCellWidth()
             height = allBinaryTiledLayer.getCellHeight()

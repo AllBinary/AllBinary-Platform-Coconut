@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 
 
 class LicenseServerInitFileUtil:
@@ -68,8 +69,8 @@ class LicenseServerInitFileUtil:
                 b = inputStream.read()
                 if b == -1:
                     break
-                fileOutputStream.write(b)
-                index += 1
+                (getattr(fileOutputStream, "write_j1_1", fileOutputStream.write) if \type(fileOutputStream).__name__ == "OutputStream" else fileOutputStream.write)(b)
+                index = index + 1 if index != 2147483647 else -2147483648
             self.logUtil.putF("Wrote Bytes: " + \str(index), self, self.commonStrings.INIT)
             fileOutputStream.flush()
         except Exception as e:

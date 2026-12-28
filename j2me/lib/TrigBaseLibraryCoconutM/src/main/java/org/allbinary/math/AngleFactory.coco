@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -60,19 +62,19 @@ class AngleFactory:
         self.UP = \NamedAngle(((\int(0) + 32768) % 65536 - 32768), commonPhoneStrings.UP)
         self.angleArray[0] = self.UP
         for index in range(1, 90):
-            self.angleArray[index] = Angle(((\int(index) + 32768) % 65536 - 32768))
+            self.angleArray.__setitem__(index, Angle(((\int(index) + 32768) % 65536 - 32768)))
         self.RIGHT = \NamedAngle(((\int(90) + 32768) % 65536 - 32768), commonPhoneStrings.RIGHT)
         self.angleArray[90] = self.RIGHT
         for index in range(91, 180):
-            self.angleArray[index] = Angle(((\int(index) + 32768) % 65536 - 32768))
+            self.angleArray.__setitem__(index, Angle(((\int(index) + 32768) % 65536 - 32768)))
         self.DOWN = \NamedAngle(((\int(180) + 32768) % 65536 - 32768), commonPhoneStrings.DOWN)
         self.angleArray[180] = self.DOWN
         for index in range(181, 270):
-            self.angleArray[index] = Angle(((\int(index) + 32768) % 65536 - 32768))
+            self.angleArray.__setitem__(index, Angle(((\int(index) + 32768) % 65536 - 32768)))
         self.LEFT = \NamedAngle(((\int(270) + 32768) % 65536 - 32768), commonPhoneStrings.LEFT)
         self.angleArray[270] = self.LEFT
         for index in range(271, total):
-            self.angleArray[index] = Angle(((\int(index) + 32768) % 65536 - 32768))
+            self.angleArray.__setitem__(index, Angle(((\int(index) + 32768) % 65536 - 32768)))
 
 
     def getAt(self, index: \int) -> \Angle:

@@ -18,6 +18,7 @@ from __future__ import annotations
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from org.allbinary.animation.image.ImageBaseRotationAnimation import ImageBaseRotationAnimation
 
 
@@ -37,12 +38,12 @@ class AllBinaryHTMLImageRotationAnimation(ImageBaseRotationAnimation):
         from javax.microedition.lcdui.Image import Image
         from org.allbinary.media.image.ImageModifierUtil import ImageModifierUtil
         from org.allbinary.media.image.ImageRotationUtil import ImageRotationUtil
-        from playn.core.Canvas import Canvas
+        from playn.core.CoreCanvas import CoreCanvas
         self.imageRotationUtil: \ImageRotationUtil = \ImageRotationUtil.getInstance()
         self.imageModifierUtil: \ImageModifierUtil = \ImageModifierUtil.getInstanceOrCreate()
         if "originalImage" not in vars(self): self.originalImage: \Image = None
         self.twoImages: list[\Image] = [None] * (2)
-        self.canvasSurfaceArray: list[\Canvas] = [None] * (2)
+        self.canvasSurfaceArray: list[\CoreCanvas] = [None] * (2)
         if "imageToShow" not in vars(self): self.imageToShow: \Image = None
         if "bufferedImageIndex" not in vars(self): self.bufferedImageIndex: int = 0
         self.alphaProcessor: \AlphaBaseProcessor = \AlphaBaseProcessor.getInstance()
@@ -59,15 +60,15 @@ class AllBinaryHTMLImageRotationAnimation(ImageBaseRotationAnimation):
         self.originalImage = originalImage
         self.imageToShow = \image
         self.twoImages[0] = \image
-        self.twoImages[1] = ImageCopyUtil.getInstance().createImage(\image)
-        self.canvasSurfaceArray[0] = self.getCanvasSurface(self.twoImages[0])
-        self.canvasSurfaceArray[1] = self.getCanvasSurface(self.twoImages[1])
+        self.twoImages.__setitem__(1, ImageCopyUtil.getInstance().createImage(\image))
+        self.canvasSurfaceArray.__setitem__(0, self.getCanvasSurface(self.twoImages[0]))
+        self.canvasSurfaceArray.__setitem__(1, self.getCanvasSurface(self.twoImages[1]))
 
 
-    def getCanvasSurface(self, \image: \Image) -> \Canvas:
+    def getCanvasSurface(self, \image: \Image) -> \CoreCanvas:
         from javax.microedition.lcdui.Image import \Image
         from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
-        from playn.core.Canvas import \Canvas
+        from playn.core.CoreCanvas import \CoreCanvas
         from playn.core.ImageImpl import ImageImpl
         from playn.core.PlayN import PlayN
         from playn.html.HtmlGraphics import HtmlGraphics
@@ -76,7 +77,7 @@ class AllBinaryHTMLImageRotationAnimation(ImageBaseRotationAnimation):
         canvasImage: \ImageImpl = htmlImage.getImage()
         playN: \PlayN = \PlayN.getInstance()
         htmlGraphics: \HtmlGraphics = playN.graphics()
-        canvas: \Canvas = htmlGraphics.get(canvasImage)
+        canvas: \CoreCanvas = htmlGraphics.get(canvasImage)
         canvas.translate(java_divide(self.originalImage.getWidth(), 2), java_divide(self.originalImage.getHeight(), 2))
         return canvas
 
@@ -113,8 +114,8 @@ class AllBinaryHTMLImageRotationAnimation(ImageBaseRotationAnimation):
 
 
     def updateImage(self) -> None:
-        from playn.core.Canvas import \Canvas
-        canvasSurface: \Canvas = self.canvasSurfaceArray[self.bufferedImageIndex]
+        from playn.core.CoreCanvas import \CoreCanvas
+        canvasSurface: \CoreCanvas = self.canvasSurfaceArray[self.bufferedImageIndex]
         canvasSurface.save()
         self.imageRotationUtil.rotateImageCanvasSurfaceClear(self.originalImage, self.twoImages[self.bufferedImageIndex], canvasSurface, self.angleInfo.getAngle() + 90)
         self.alphaProcessor.setAlpha(self.imageModifierUtil, self.originalImage, self.twoImages[self.bufferedImageIndex], self.alphaP)
@@ -148,7 +149,7 @@ class AllBinaryHTMLImageRotationAnimation(ImageBaseRotationAnimation):
 # from org.allbinary.media.image.ImageModifierUtil import ImageModifierUtil
 # from org.allbinary.media.image.ImageRotationUtil import ImageRotationUtil
 # from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
-# from playn.core.Canvas import Canvas
+# from playn.core.CoreCanvas import CoreCanvas
 # from playn.core.ImageImpl import ImageImpl
 # from playn.core.PlayN import PlayN
 # from playn.html.HtmlGraphics import HtmlGraphics

@@ -1,0 +1,13 @@
+# java module LogAndroidJavaLibrary
+junit
+CommonJavaLibrary
+J2MEExceptionLibrary
+android
+commons-logging
+httpclient
+httpcore
+commons-codec
+opengl-api-gl1.1-android
+xmlParserAPIs
+xpp3
+android

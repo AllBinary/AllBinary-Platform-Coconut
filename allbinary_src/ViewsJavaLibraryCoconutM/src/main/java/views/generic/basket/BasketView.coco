@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
@@ -70,26 +72,26 @@ class BasketView(*java_bases(HttpStoreComponentView, DomNodeInterface)):
             productArray: list[object] = items.toArray()
             size: \int = len(productArray)
             for index in range(0, size):
-                product: \str = \str(productArray[index])
+                product: \str = java_new_string(productArray[index])
                 itemInterface: \ItemInterface = inventoryEntity.getItem(product)
                 if itemInterface is not None:
                     basicItemView: \BasicItemView = \BasicItemView(itemInterface, BasicArrayListD())
                     node: \Node = basicItemView.toXmlNode(document)
                     numberInBasket: \str = \str(basketInterface.getNumberOf(product))
-                    node.appendChild(ModDomHelper.createNameValueNodes(document, BasketData.ITEMTOTALINBASKET, numberInBasket))
+                    node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, BasketData.ITEMTOTALINBASKET, numberInBasket))
                     itemPrice: \Money = itemInterface.getPrice()
                     itemTotal: \Money = \Money(itemPrice)
-                    itemTotal.multiply(\int(basketInterface.getNumberOf(product)))
-                    node.appendChild(ModDomHelper.createNameValueNodes(document, BasketData.ITEMTOTAL, \str(itemTotal)))
+                    (getattr(itemTotal, "multiply_j1_2", itemTotal.multiply) if \type(itemTotal).__name__ == "Money" else itemTotal.multiply)(\int(basketInterface.getNumberOf(product)))
+                    node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, BasketData.ITEMTOTAL, \str(itemTotal)))
                     basketNode.appendChild(node)
                 else:
-                    self.logUtil.putF("Product Failed: " + product, self, "toXmlNode")
-                numberOfResults += 1
+                    self.logUtil.putF("Product Failed: " + (product if product is not None else "null"), self, "toXmlNode")
+                numberOfResults = numberOfResults + 1 if numberOfResults != 2147483647 else -2147483648
             totalNumberNode: \Node = document.createElement(SearchData.TOTAL_NUMBER_ITEMS)
             totalNumberTextNode: \Node = document.createTextNode(\str(basketInterface.getNumberOfItems()))
             totalNumberNode.appendChild(totalNumberTextNode)
             totalWeightNode: \Node = document.createElement(BasketData.TOTALWEIGHT)
-            totalWeightTextNode: \Node = document.createTextNode(\str(basketInterface.getTotalWeight()))
+            totalWeightTextNode: \Node = document.createTextNode(basketInterface.getTotalWeight())
             totalWeightNode.appendChild(totalWeightTextNode)
             subTotalNode: \Node = document.createElement(BasketData.SUBTOTAL)
             subTotalTextNode: \Node = document.createTextNode(\str(basketInterface.getSubTotal()))

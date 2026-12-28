@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig import TransformInfoObjectConfig
 
 
@@ -77,19 +79,19 @@ class NoTemplateTransformInfoObjectConfig(TransformInfoObjectConfig):
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         docString: \str = XmlDocumentHelper.toString(objectConfigDocument)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Initial ObjectConfig: " + docString, self, "generate()")
+            self.logUtil.putF("Initial ObjectConfig: " + (docString if docString is not None else "null"), self, "generate()")
         storeName: \str = self.getTransformInfoInterface().getStoreName()
         viewName: \str = self.getTransformInfoInterface().getName()
         hashMap: \HashMap = StdUtil.getInstance().createHashMap()
         VARKEY: \str = TransformInfoObjectConfigData.getInstance().VARKEY
-        hashMap.put(VARKEY + \str(StoreFrontData.getInstance().NAME), storeName)
-        hashMap.put(VARKEY + \str(TransformInfoData.getInstance().OWNER), viewName)
+        hashMap.put((VARKEY if VARKEY is not None else "null") + (_js if (_js := StoreFrontData.getInstance().NAME) is not None else "null"), storeName)
+        hashMap.put((VARKEY if VARKEY is not None else "null") + (_js if (_js := TransformInfoData.getInstance().OWNER) is not None else "null"), viewName)
         pageName: \str = TransformTemplateCustomizerUtil.getInstance().getPageNameHack(self.getTransformInfoInterface().getName(), self.getTransformInfoInterface().getStoreName())
-        hashMap.put(VARKEY + \str(TransformInfoData.getInstance().PARTIAL), pageName)
+        hashMap.put((VARKEY if VARKEY is not None else "null") + (_js if (_js := TransformInfoData.getInstance().PARTIAL) is not None else "null"), pageName)
         \replace: \Replace = \Replace(hashMap)
-        newObjectConfigDocument: \Document = DomDocumentHelper.create(\replace.all(docString))
+        newObjectConfigDocument: \Document = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(\replace.all(docString))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Final ObjectConfig: " + XmlDocumentHelper.toString(newObjectConfigDocument), self, "generate()")
+            self.logUtil.putF("Final ObjectConfig: " + (_js if (_js := XmlDocumentHelper.toString(newObjectConfigDocument)) is not None else "null"), self, "generate()")
         return newObjectConfigDocument
 # from java.util.HashMap import HashMap
 # from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData

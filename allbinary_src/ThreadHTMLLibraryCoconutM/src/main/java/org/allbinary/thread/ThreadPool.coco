@@ -15,7 +15,10 @@
 
 from __future__ import annotations
 
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int  # NOQA
 import threading
 
 
@@ -27,6 +30,7 @@ class ThreadPool:
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
         from org.allbinary.string.CommonStrings import CommonStrings
         from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        self.lockObject: \object = \object()
         self.logUtil: \LogUtil = \LogUtil.getInstance()
         self.commonStrings: \CommonStrings = \CommonStrings.getInstance()
         self.NULL_RUNNABLE: \NullRunnable = \NullRunnable.getInstance()
@@ -49,10 +53,10 @@ class ThreadPool:
             self.currentPriorityRunnable.run()
         else:
             runnable: \object = self.getTask()
-            if runnable == self.NULL_RUNNABLE:
+            if runnable is self.NULL_RUNNABLE:
                 return
             self.currentPriorityRunnable = runnable
-            if not (self.currentPriorityRunnable == self.threadObjectUtil.NULL_PRIORITY_RUNNABLE):
+            if not (self.currentPriorityRunnable is self.threadObjectUtil.NULL_PRIORITY_RUNNABLE):
                 self.currentPriorityRunnable.reset()
                 self.currentPriorityRunnable.run()
 
@@ -72,67 +76,52 @@ class ThreadPool:
 
 
     def runTaskWithPriority(self, task: \PriorityRunnable) -> None:
-        with self._lock:
-            return \__class__.__dict__["_runTaskWithPriority_unlocked"].__get__(self, \__class__)(task)
-
-    def _runTaskWithPriority_unlocked(self, task: \PriorityRunnable) -> None:
-        if not (self.isAlive):
-            self.init()
-        if task is not None:
-            size: \int = self.taskQueue.size()
-            runnable: \PriorityRunnable = None
-            lowerPriorityRunnable: \PriorityRunnable = self.threadObjectUtil.NULL_PRIORITY_RUNNABLE
-            for index in range(0, size):
-                runnable = self.taskQueue.get(index)
-                if runnable.getPriority() > task.getPriority():
-                    lowerPriorityRunnable = runnable
-                    break
-            if lowerPriorityRunnable == self.threadObjectUtil.NULL_PRIORITY_RUNNABLE:
-                self.taskQueue.add(task)
-            else:
-                index: \int = self.taskQueue.indexOf(lowerPriorityRunnable)
-                self.taskQueue.addAt(index, task)
+        with java_monitor(self.lockObject):
+            if not (self.isAlive):
+                self.init()
+            if task is not None:
+                size: \int = self.taskQueue.size()
+                runnable: \PriorityRunnable = None
+                lowerPriorityRunnable: \PriorityRunnable = self.threadObjectUtil.NULL_PRIORITY_RUNNABLE
+                for index in range(0, size):
+                    runnable = self.taskQueue.get(index)
+                    if runnable.getPriority() > task.getPriority():
+                        lowerPriorityRunnable = runnable
+                        break
+                if lowerPriorityRunnable is self.threadObjectUtil.NULL_PRIORITY_RUNNABLE:
+                    self.taskQueue.add(task)
+                else:
+                    index: \int = self.taskQueue.indexOf(lowerPriorityRunnable)
+                    self.taskQueue.addAt(index, task)
 
 
     def runTask(self, task: \object) -> None:
-        with self._lock:
-            return \__class__.__dict__["_runTask_unlocked"].__get__(self, \__class__)(task)
-
-    def _runTask_unlocked(self, task: \object) -> None:
-        if not (self.isAlive):
-            self.init()
-        if task is not None:
-            self.taskQueue.add(task)
+        with java_monitor(self.lockObject):
+            if not (self.isAlive):
+                self.init()
+            if task is not None:
+                self.taskQueue.add(task)
 
 
     # throws InterruptedException
     def getTask(self) -> \object:
-        with self._lock:
-            return \__class__.__dict__["_getTask_unlocked"].__get__(self, \__class__)()
-
-    def _getTask_unlocked(self) -> \object:
-        if java_predicate(self.taskQueue, "isEmpty"):
-            return self.NULL_RUNNABLE
-        return self.taskQueue.removeAt(0)
+        with java_monitor(self.lockObject):
+            if java_predicate(self.taskQueue, "isEmpty"):
+                return self.NULL_RUNNABLE
+            return self.taskQueue.removeAt(0)
 
 
     def clear(self) -> None:
-        with self._lock:
-            return \__class__.__dict__["_clear_unlocked"].__get__(self, \__class__)()
-
-    def _clear_unlocked(self) -> None:
-        self.taskQueue.clear()
+        with java_monitor(self.lockObject):
+            self.taskQueue.clear()
 
 
     def close(self) -> None:
-        with self._lock:
-            return \__class__.__dict__["_close_unlocked"].__get__(self, \__class__)()
-
-    def _close_unlocked(self) -> None:
-        if self.isAlive:
-            self.isAlive = False
-            self.taskQueue.clear()
-            self.currentPriorityRunnable = self.threadObjectUtil.NULL_PRIORITY_RUNNABLE
+        with java_monitor(self.lockObject):
+            if self.isAlive:
+                self.isAlive = False
+                self.taskQueue.clear()
+                self.currentPriorityRunnable = self.threadObjectUtil.NULL_PRIORITY_RUNNABLE
 
 
     def join(self) -> None:

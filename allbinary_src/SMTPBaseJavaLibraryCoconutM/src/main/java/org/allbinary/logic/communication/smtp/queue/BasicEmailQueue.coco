@@ -15,7 +15,9 @@
 
 from __future__ import annotations
 
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 from java.lang.JavaRuntimeStatic import java_bases
@@ -25,6 +27,7 @@ from org.allbinary.logic.communication.smtp.queue.EmailQueueInterface import Ema
 
 @java_inherited_overloads
 class BasicEmailQueue(*java_bases(BasicQueue, EmailQueueInterface)):
+    CLASS_LOCK_OBJECT: \SynchObject = None
     instance: \BasicEmailQueue = None
     basicEmailQueue: \BasicEmailQueue = None
     _lock = threading.RLock()
@@ -44,44 +47,31 @@ class BasicEmailQueue(*java_bases(BasicQueue, EmailQueueInterface)):
 
     @staticmethod
     def getInstance() -> \BasicEmailQueue:
-        with BasicEmailQueue._lock:
-            return BasicEmailQueue._getInstance_unlocked()
-
-    @staticmethod
-    def _getInstance_unlocked() -> \BasicEmailQueue:
-        if BasicEmailQueue.basicEmailQueue is None:
-            BasicEmailQueue.basicEmailQueue = BasicEmailQueue()
-        return BasicEmailQueue.basicEmailQueue
+        with java_monitor(BasicEmailQueue.CLASS_LOCK_OBJECT):
+            if BasicEmailQueue.basicEmailQueue is None:
+                BasicEmailQueue.basicEmailQueue = BasicEmailQueue()
+            return BasicEmailQueue.basicEmailQueue
 
 
     # throws Exception
     def offer(self, emailInterface: \EmailInterface) -> bool:
-        with self._lock:
-            return \__class__.__dict__["_offer_unlocked"].__get__(self, \__class__)(emailInterface)
-
-    def _offer_unlocked(self, emailInterface: \EmailInterface) -> bool:
         from org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
-        self.offer(emailInterface)
-        self.post(emailInterface)
-        return True
+        with java_monitor(self.lockObject):
+            getattr(self, "offer_jsig_object", self.offer)(emailInterface)
+            self.post(emailInterface)
+            return True
 
 
     def remove_j1(self, emailInterface: \EmailInterface) -> None:
-        with self._lock:
-            return \__class__.__dict__["_remove_j1_unlocked"].__get__(self, \__class__)(emailInterface)
-
-    def _remove_j1_unlocked(self, emailInterface: \EmailInterface) -> None:
         from org.allbinary.logic.communication.smtp.EmailInterface import \EmailInterface
-        self.remove(emailInterface)
+        with java_monitor(self.lockObject):
+            self.remove(emailInterface)
 
 
     def remove_j0(self) -> \EmailInterface:
-        with self._lock:
-            return \__class__.__dict__["_remove_j0_unlocked"].__get__(self, \__class__)()
-
-    def _remove_j0_unlocked(self) -> \EmailInterface:
         from org.allbinary.logic.communication.smtp.EmailInterface import \EmailInterface
-        return None
+        with java_monitor(self.lockObject):
+            return None
 
     def remove(self, *args):
         implementation = \__class__.__dict__.get("remove_j" + str(len(args)))
@@ -91,56 +81,54 @@ class BasicEmailQueue(*java_bases(BasicQueue, EmailQueueInterface)):
 
     # throws Exception
     def post(self, emailInterface: \EmailInterface) -> None:
-        with self._lock:
-            return \__class__.__dict__["_post_unlocked"].__get__(self, \__class__)(emailInterface)
-
-    def _post_unlocked(self, emailInterface: \EmailInterface) -> None:
         from org.allbinary.logic.communication.smtp.EmailInterface import \EmailInterface
-        if self.send(emailInterface):
-            self.remove(emailInterface)
-            self.processAllUnsent()
+        with java_monitor(self.lockObject):
+            if self.send(emailInterface):
+                (getattr(self, "remove_j1", self.remove) if \type(self).__name__ == "BasicEmailQueue" else self.remove)(emailInterface)
+                self.processAllUnsent()
 
 
     # throws Exception
     def processAllUnsent(self) -> None:
-        with self._lock:
-            return \__class__.__dict__["_processAllUnsent_unlocked"].__get__(self, \__class__)()
-
-    def _processAllUnsent_unlocked(self) -> None:
         from org.allbinary.logic.communication.smtp.EmailInterface import \EmailInterface
-        size: \int = self.queueVector.size()
-        for index in range(0, size):
-            emailInterface: \EmailInterface = self.queueVector.get(index)
-            if self.send(emailInterface):
-                self.remove(emailInterface)
-                self.processAllUnsent()
+        with java_monitor(self.lockObject):
+            size: \int = self.queueVector.size()
+            for index in range(0, size):
+                emailInterface: \EmailInterface = self.queueVector.get(index)
+                if self.send(emailInterface):
+                    (getattr(self, "remove_j1", self.remove) if \type(self).__name__ == "BasicEmailQueue" else self.remove)(emailInterface)
+                    self.processAllUnsent()
 
 
     def send(self, emailInterface: \EmailInterface) -> bool:
-        with self._lock:
-            return \__class__.__dict__["_send_unlocked"].__get__(self, \__class__)(emailInterface)
-
-    def _send_unlocked(self, emailInterface: \EmailInterface) -> bool:
         from org.allbinary.logic.communication.smtp.EmailInterface import \EmailInterface
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        try:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
-                self.logUtil.putF("Sending: " + str(emailInterface.log()), self, "send")
-            Transport.send(emailInterface.getMimeMessage())
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
-                self.logUtil.putF("Email Send Debug: " + str(emailInterface.getDebugInfo()), self, "send")
-            return True
-        except Exception as e:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
-                self.logUtil.put("Failed Email Send Debug: " + str(emailInterface.getDebugInfo()), self, "send", e)
-            return False
+        with java_monitor(self.lockObject):
+            try:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+                    self.logUtil.putF("Sending: " + (_js if (_js := emailInterface.log()) is not None else "null"), self, "send")
+                Transport.send(emailInterface.getMimeMessage())
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+                    self.logUtil.putF("Email Send Debug: " + (_js if (_js := emailInterface.getDebugInfo()) is not None else "null"), self, "send")
+                return True
+            except Exception as e:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+                    self.logUtil.put("Failed Email Send Debug: " + (_js if (_js := emailInterface.getDebugInfo()) is not None else "null"), self, "send", e)
+                return False
 # from javax.mail.Transport import Transport
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+# from org.allbinary.thread.SynchObject import SynchObject
 
+
+def _BasicEmailQueue_CLASS_LOCK_OBJECT() -> object:
+    from org.allbinary.thread.SynchObject import SynchObject
+    return \SynchObject()
+
+lazy_static(BasicEmailQueue, "CLASS_LOCK_OBJECT", _BasicEmailQueue_CLASS_LOCK_OBJECT)
 
 def _BasicEmailQueue_instance() -> object:
     return BasicEmailQueue()

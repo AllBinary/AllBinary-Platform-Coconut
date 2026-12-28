@@ -1,0 +1,4 @@
+# java module OpenGLNoneJavaLibrary
+CommonJavaLibrary
+microemu-midp
+microemu-cldc

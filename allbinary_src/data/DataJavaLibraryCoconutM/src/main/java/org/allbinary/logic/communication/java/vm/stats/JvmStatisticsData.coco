@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -38,57 +39,57 @@ class JvmStatisticsData:
 
 
 def _JvmStatisticsData_NAME() -> object:
-    return \str(JvmStatisticsData.JVM_STATISTICS) + "NAME"
+    return (JvmStatisticsData.JVM_STATISTICS if JvmStatisticsData.JVM_STATISTICS is not None else "null") + "NAME"
 
 lazy_static(JvmStatisticsData, "NAME", _JvmStatisticsData_NAME)
 
 def _JvmStatisticsData_TOTAL_MEMORY_BYTES() -> object:
-    return \str(JvmStatisticsData.JVM_STATISTICS) + "TOTAL_MEMORY_BYTES"
+    return (JvmStatisticsData.JVM_STATISTICS if JvmStatisticsData.JVM_STATISTICS is not None else "null") + "TOTAL_MEMORY_BYTES"
 
 lazy_static(JvmStatisticsData, "TOTAL_MEMORY_BYTES", _JvmStatisticsData_TOTAL_MEMORY_BYTES)
 
 def _JvmStatisticsData_TOTAL_MEMORY_KILOBYTES() -> object:
-    return \str(JvmStatisticsData.JVM_STATISTICS) + "TOTAL_MEMORY_KILOBYTES"
+    return (JvmStatisticsData.JVM_STATISTICS if JvmStatisticsData.JVM_STATISTICS is not None else "null") + "TOTAL_MEMORY_KILOBYTES"
 
 lazy_static(JvmStatisticsData, "TOTAL_MEMORY_KILOBYTES", _JvmStatisticsData_TOTAL_MEMORY_KILOBYTES)
 
 def _JvmStatisticsData_TOTAL_MEMORY_MEGABYTES() -> object:
-    return \str(JvmStatisticsData.JVM_STATISTICS) + "TOTAL_MEMORY_MEGABYTES"
+    return (JvmStatisticsData.JVM_STATISTICS if JvmStatisticsData.JVM_STATISTICS is not None else "null") + "TOTAL_MEMORY_MEGABYTES"
 
 lazy_static(JvmStatisticsData, "TOTAL_MEMORY_MEGABYTES", _JvmStatisticsData_TOTAL_MEMORY_MEGABYTES)
 
 def _JvmStatisticsData_FREE_MEMORY_BYTES() -> object:
-    return \str(JvmStatisticsData.JVM_STATISTICS) + "FREE_MEMORY_BYTES"
+    return (JvmStatisticsData.JVM_STATISTICS if JvmStatisticsData.JVM_STATISTICS is not None else "null") + "FREE_MEMORY_BYTES"
 
 lazy_static(JvmStatisticsData, "FREE_MEMORY_BYTES", _JvmStatisticsData_FREE_MEMORY_BYTES)
 
 def _JvmStatisticsData_FREE_MEMORY_KILOBYTES() -> object:
-    return \str(JvmStatisticsData.JVM_STATISTICS) + "FREE_MEMORY_KILOBYTES"
+    return (JvmStatisticsData.JVM_STATISTICS if JvmStatisticsData.JVM_STATISTICS is not None else "null") + "FREE_MEMORY_KILOBYTES"
 
 lazy_static(JvmStatisticsData, "FREE_MEMORY_KILOBYTES", _JvmStatisticsData_FREE_MEMORY_KILOBYTES)
 
 def _JvmStatisticsData_FREE_MEMORY_MEGABYTES() -> object:
-    return \str(JvmStatisticsData.JVM_STATISTICS) + "FREE_MEMORY_MEGABYTES"
+    return (JvmStatisticsData.JVM_STATISTICS if JvmStatisticsData.JVM_STATISTICS is not None else "null") + "FREE_MEMORY_MEGABYTES"
 
 lazy_static(JvmStatisticsData, "FREE_MEMORY_MEGABYTES", _JvmStatisticsData_FREE_MEMORY_MEGABYTES)
 
 def _JvmStatisticsData_MAX_MEMORY_BYTES() -> object:
-    return \str(JvmStatisticsData.JVM_STATISTICS) + "MAX_MEMORY_BYTES"
+    return (JvmStatisticsData.JVM_STATISTICS if JvmStatisticsData.JVM_STATISTICS is not None else "null") + "MAX_MEMORY_BYTES"
 
 lazy_static(JvmStatisticsData, "MAX_MEMORY_BYTES", _JvmStatisticsData_MAX_MEMORY_BYTES)
 
 def _JvmStatisticsData_MAX_MEMORY_KILOBYTES() -> object:
-    return \str(JvmStatisticsData.JVM_STATISTICS) + "MAX_MEMORY_KILOBYTES"
+    return (JvmStatisticsData.JVM_STATISTICS if JvmStatisticsData.JVM_STATISTICS is not None else "null") + "MAX_MEMORY_KILOBYTES"
 
 lazy_static(JvmStatisticsData, "MAX_MEMORY_KILOBYTES", _JvmStatisticsData_MAX_MEMORY_KILOBYTES)
 
 def _JvmStatisticsData_MAX_MEMORY_MEGABYTES() -> object:
-    return \str(JvmStatisticsData.JVM_STATISTICS) + "MAX_MEMORY_MEGABYTES"
+    return (JvmStatisticsData.JVM_STATISTICS if JvmStatisticsData.JVM_STATISTICS is not None else "null") + "MAX_MEMORY_MEGABYTES"
 
 lazy_static(JvmStatisticsData, "MAX_MEMORY_MEGABYTES", _JvmStatisticsData_MAX_MEMORY_MEGABYTES)
 
 def _JvmStatisticsData_NUMBER_OF_THREADS() -> object:
-    return \str(JvmStatisticsData.JVM_STATISTICS) + "NUMBER_OF_THREADS"
+    return (JvmStatisticsData.JVM_STATISTICS if JvmStatisticsData.JVM_STATISTICS is not None else "null") + "NUMBER_OF_THREADS"
 
 lazy_static(JvmStatisticsData, "NUMBER_OF_THREADS", _JvmStatisticsData_NUMBER_OF_THREADS)
 

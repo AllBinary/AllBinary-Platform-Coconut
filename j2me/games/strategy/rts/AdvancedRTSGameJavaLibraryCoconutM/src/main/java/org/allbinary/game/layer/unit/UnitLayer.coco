@@ -20,6 +20,7 @@ from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
@@ -232,7 +233,7 @@ class UnitLayer(*java_bases(\AdvancedRTSGameLayer, BuildingEventListenerInterfac
             currentGeographicMapCellPosition: \GeographicMapCellPosition = self.getCurrentGeographicMapCellPosition()
             self.sensorGeographicMapCellPositionList.clear()
             self.sensorGeographicMapCellPositionList.add(currentGeographicMapCellPosition)
-            sensorRange: \int = self.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER
+            sensorRange: \int = (_jw if (_jw := self.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             geographicMapCompositeInterface: \GeographicMapCompositeInterface = self.allBinaryGameLayerManagerP
             geographicMapInterface: \BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
             tiledLayer: \AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
@@ -240,20 +241,20 @@ class UnitLayer(*java_bases(\AdvancedRTSGameLayer, BuildingEventListenerInterfac
             geographicMapCellPositionFactory: \BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
             column: \int = currentGeographicMapCellPosition.getColumn()
             row: \int = currentGeographicMapCellPosition.getRow()
-            lastColumn: \int = column + totalCells
-            lastRow: \int = row + totalCells
+            lastColumn: \int = (_jw if (_jw := column + totalCells) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            lastRow: \int = (_jw if (_jw := row + totalCells) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if lastColumn > tiledLayer.getColumns():
                 lastColumn = tiledLayer.getColumns()
             if lastRow > tiledLayer.getRows():
                 lastRow = tiledLayer.getRows()
-            firstColumn: \int = column - totalCells
-            firstRow: \int = row - totalCells
+            firstColumn: \int = (_jw if (_jw := column - totalCells) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            firstRow: \int = (_jw if (_jw := row - totalCells) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if firstColumn < 0:
                 firstColumn = 0
             if firstRow < 0:
                 firstRow = 0
-            for index in range(lastColumn - 1, firstColumn - 1, -1):
-                for index2 in range(lastRow - 1, firstRow - 1, -1):
+            for index in range((_jw if (_jw := lastColumn - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), firstColumn - 1, -1):
+                for index2 in range((_jw if (_jw := lastRow - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), firstRow - 1, -1):
                     geographicMapCellPosition: \GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(index, index2)
                     if not (self.sensorGeographicMapCellPositionList.contains(geographicMapCellPosition)):
                         self.sensorGeographicMapCellPositionList.add(geographicMapCellPosition)
@@ -299,9 +300,9 @@ class UnitLayer(*java_bases(\AdvancedRTSGameLayer, BuildingEventListenerInterfac
         closestIndex: \int = -1
         shortestDistance: \int = 2147483647
         currentDistance: \int = 2147483647
-        for index in range(pathsList.size() - 1, 0 - 1, -1):
+        for index in range((_jw if (_jw := pathsList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             geographicMapCellPositionBasicArrayList: \BasicArrayList = pathsList.get(index)
-            geographicMapCellPosition: \GeographicMapCellPosition = geographicMapCellPositionBasicArrayList.get(geographicMapCellPositionBasicArrayList.size() - 1)
+            geographicMapCellPosition: \GeographicMapCellPosition = geographicMapCellPositionBasicArrayList.get((_jw if (_jw := geographicMapCellPositionBasicArrayList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             currentDistance = self.layerDistanceUtil.getDistanceAt(self, geographicMapCellPosition.getMidPoint())
             if currentDistance < shortestDistance:
                 shortestDistance = currentDistance
@@ -346,10 +347,10 @@ class UnitLayer(*java_bases(\AdvancedRTSGameLayer, BuildingEventListenerInterfac
         weaponProperties: \WeaponProperties = basicWeaponPart.getWeaponProperties()
         self.weaponRange = weaponProperties.getRange()
         self.initRangeAnimation = AdjustedCircleAnimation.createW(self.weaponRange, self.weaponRange, self.getWidth(), self.basicColorFactory.GREEN)
-        sensorRange: \int = self.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER
+        sensorRange: \int = (_jw if (_jw := self.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.initSensorRangeAnimation = AdjustedCircleAnimation.createW(sensorRange, sensorRange, self.getWidth(), self.basicColorFactory.RED)
         self.getUnitWaypointBehavior().initRange(self.weaponRange)
-        self.fireTimeHelper.delay = (\int(weaponProperties.getReloadTime()))
+        setattr(self.fireTimeHelper, "delay", (\int(weaponProperties.getReloadTime())))
 
 
     # throws Exception
@@ -396,7 +397,7 @@ class UnitLayer(*java_bases(\AdvancedRTSGameLayer, BuildingEventListenerInterfac
         geographicMapCellPosition: \GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(self.x + self.getHalfWidth(), self.y + self.getHalfHeight())
         raceTrackGeographicMap: \RaceTrackGeographicMap = geographicMapInterface
         if not (raceTrackGeographicMap.isValid(geographicMapCellPosition)):
-            raise Exception("Position is not really on the map: " + \str(geographicMapCellPosition))
+            raise Exception("Position is not really on the map: " + java_str(geographicMapCellPosition))
         return geographicMapCellPosition
 
 
@@ -445,12 +446,12 @@ class UnitLayer(*java_bases(\AdvancedRTSGameLayer, BuildingEventListenerInterfac
         from org.allbinary.game.layer.special.SpecialLeftGameInputProcessor import SpecialLeftGameInputProcessor
         from org.allbinary.game.layer.special.SpecialRightGameInputProcessor import SpecialRightGameInputProcessor
         from org.allbinary.game.layer.special.SpecialUpGameInputProcessor import SpecialUpGameInputProcessor
-        self.inputProcessorArray[Canvas.RIGHT] = SpecialRightGameInputProcessor(self)
-        self.inputProcessorArray[Canvas.LEFT] = SpecialLeftGameInputProcessor(self)
-        self.inputProcessorArray[Canvas.KEY_NUM0] = SpecialFireGameInputProcessor(self)
+        self.inputProcessorArray.__setitem__(Canvas.RIGHT, SpecialRightGameInputProcessor(self))
+        self.inputProcessorArray.__setitem__(Canvas.LEFT, SpecialLeftGameInputProcessor(self))
+        self.inputProcessorArray.__setitem__(Canvas.KEY_NUM0, SpecialFireGameInputProcessor(self))
         self.inputProcessorArray[Canvas.KEY_POUND] = self.inputProcessorArray[Canvas.KEY_NUM0]
-        self.inputProcessorArray[Canvas.DOWN] = SpecialDownGameInputProcessor(self)
-        self.inputProcessorArray[Canvas.UP] = SpecialUpGameInputProcessor(self)
+        self.inputProcessorArray.__setitem__(Canvas.DOWN, SpecialDownGameInputProcessor(self))
+        self.inputProcessorArray.__setitem__(Canvas.UP, SpecialUpGameInputProcessor(self))
         java_super_call(super(), "initInputProcessors")
 
 
@@ -539,10 +540,10 @@ class UnitLayer(*java_bases(\AdvancedRTSGameLayer, BuildingEventListenerInterfac
         waypointBehaviorBase: \WaypointBehaviorBase = self.waypointBehaviorBase
         nextUnvisitedPathGeographicMapCellPosition: \GeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition()
         evading: \bool = False
-        if self.getUnitWaypointBehavior().getSensorAction() == SensorActionFactory.getInstance().EVADE:
+        if self.getUnitWaypointBehavior().getSensorAction() is SensorActionFactory.getInstance().EVADE:
             self.rtsLogHelper.evade(self)
             evading = True
-            targetAngle += 180
+            targetAngle = targetAngle + 180 if targetAngle <= 2147483467 else targetAngle - 4294967116
         angleInfo: \AngleInfo = self.rotationAnimationInterfaceP.getAngleInfoP()
         angle: \int = FrameUtil.getInstance().adjustAngleToFrameAngle(angleInfo.getAngle() - 270)
         self.rtsLogHelper.turnTo(self, dx, dy, angleInfo, angle, self.movementAngle, evading, targetAngle)
@@ -551,28 +552,28 @@ class UnitLayer(*java_bases(\AdvancedRTSGameLayer, BuildingEventListenerInterfac
             self.rtsLogHelper.doneMoving(self)
             return True
         elif (\int(self.movementAngle.getValue())) == angle:
-            if dx > 0 and self.movementAngle == self.angleFactory.LEFT:
+            if dx > 0 and self.movementAngle is self.angleFactory.LEFT:
                 self.rtsLogHelper.movingLeft(self)
                 return False
-            if dx < 0 and self.movementAngle == self.angleFactory.RIGHT:
+            if dx < 0 and self.movementAngle is self.angleFactory.RIGHT:
                 self.rtsLogHelper.movingRight(self)
                 return False
-            if dy > 0 and self.movementAngle == self.angleFactory.UP:
+            if dy > 0 and self.movementAngle is self.angleFactory.UP:
                 self.rtsLogHelper.movingUp(self)
                 return False
-            if dy < 0 and self.movementAngle == self.angleFactory.DOWN:
+            if dy < 0 and self.movementAngle is self.angleFactory.DOWN:
                 self.rtsLogHelper.movingDown(self)
                 return False
             self.rtsLogHelper.currentMoveEnded(self)
-            if self.movementAngle == self.angleFactory.LEFT or self.movementAngle == self.angleFactory.RIGHT:
+            if self.movementAngle is self.angleFactory.LEFT or self.movementAngle is self.angleFactory.RIGHT:
                 self.handleDeltalY(dx, dy)
-            elif self.movementAngle == self.angleFactory.UP or self.movementAngle == self.angleFactory.DOWN:
+            elif self.movementAngle is self.angleFactory.UP or self.movementAngle is self.angleFactory.DOWN:
                 self.handleDeltalX(dx, dy)
             return True
         else:
-            if nextUnvisitedPathGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
-                if self.steeringInsideGeographicMapCellPosition != nextUnvisitedPathGeographicMapCellPosition:
-                    if abs(dx) > abs(dy) and dy != 0:
+            if nextUnvisitedPathGeographicMapCellPosition is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
+                if self.steeringInsideGeographicMapCellPosition is not nextUnvisitedPathGeographicMapCellPosition:
+                    if (dx if dx == -2147483648 else abs(dx)) > (dy if dy == -2147483648 else abs(dy)) and dy != 0:
                         self.handleDeltalY(dx, dy)
                     elif dx != 0:
                         self.handleDeltalX(dx, dy)
@@ -625,7 +626,7 @@ class UnitLayer(*java_bases(\AdvancedRTSGameLayer, BuildingEventListenerInterfac
         from org.allbinary.util.BasicArrayList import \BasicArrayList
         list_: \BasicArrayList = self.getUnitWaypointBehavior().getSteeringVisitorList()
         if list_.size() > 0:
-            for index in range(list_.size() - 1, 0 - 1, -1):
+            for index in range((_jw if (_jw := list_.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                 steeringVisitor: \SteeringVisitor = list_.get(index)
                 anyType: \object = steeringVisitor.visit(self)
                 if anyType is None:
@@ -675,13 +676,13 @@ class UnitLayer(*java_bases(\AdvancedRTSGameLayer, BuildingEventListenerInterfac
                 self.getUnitWaypointBehavior().setMoving(True)
                 geographicMapCompositeInterface: \GeographicMapCompositeInterface = self.allBinaryGameLayerManagerP
                 geographicMapInterface: \BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-                self.layerPartialCellPositionsUtil.getAllDXY(geographicMapInterface, self, velocityXScaled, velocityYScaled, UnitLayer.getPartialpositionlist())
+                self.layerPartialCellPositionsUtil.getAllDXY(geographicMapInterface, self, (_jw if (_jw := velocityXScaled) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := velocityYScaled) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), UnitLayer.getPartialpositionlist())
                 cellPosition: \GeographicMapCellPosition = DropCellPositionHistory.getInstance().getCellPositionWithDrop(UnitLayer.getPartialpositionlist())
-                if cellPosition == self.cellPositionFactory.NONE:
+                if cellPosition is self.cellPositionFactory.NONE:
                     tiledLayer: \AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
                     tiledLayerUtil: \TiledLayerUtil = \TiledLayerUtil.getInstance()
-                    x: \int = self.x + velocityXScaled
-                    y: \int = self.y + velocityYScaled
+                    x: \int = (_jw if (_jw := self.x + (_jw if (_jw := velocityXScaled) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    y: \int = (_jw if (_jw := self.y + (_jw if (_jw := velocityYScaled) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     x = tiledLayerUtil.keepOnMapX(tiledLayer, x, self.getWidth())
                     y = tiledLayerUtil.keepOnMapY(tiledLayer, y, self.getHeight())
                     self.setPosition(x, y, self.z)
@@ -772,10 +773,10 @@ class UnitLayer(*java_bases(\AdvancedRTSGameLayer, BuildingEventListenerInterfac
                         self.vibration.vibrate(self.duration, 0, 0)
                     elif \damage < 1000:
                         self.shakeListener.onMediumShakeEvent()
-                        self.vibration.vibrate(self.duration * 2, 0, 0)
+                        self.vibration.vibrate((_jw if (_jw := self.duration * 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, 0)
                     elif \damage < 3000:
                         self.shakeListener.onLargeShakeEvent()
-                        self.vibration.vibrate(self.duration * 4, 0, 0)
+                        self.vibration.vibrate((_jw if (_jw := self.duration * 4) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, 0)
 
 
     def getLoad(self) -> \int:
@@ -799,7 +800,7 @@ class UnitLayer(*java_bases(\AdvancedRTSGameLayer, BuildingEventListenerInterfac
 
 
     def addLoad(self, resource: \int) -> None:
-        self.resourceLoad += resource
+        self.resourceLoad = (_jw if (_jw := self.resourceLoad + resource) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 
     # throws Exception

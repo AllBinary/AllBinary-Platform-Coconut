@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide  # NOQA
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 
 
 class ImageModifierUtil:
@@ -68,12 +70,13 @@ class ImageModifierUtil:
     def setAlpha2(self, originalImage: \Image, image: \Image, imageIndex: \int, alpha: \float) -> None:
         from javax.microedition.lcdui.Image import \Image
         from org.microemu.device.playn.PlaynImage import PlaynImage
-        from playn.core.Canvas import Canvas
+        from playn.core.CoreCanvas import CoreCanvas
         from playn.core.CanvasImage import CanvasImage
+        from playn.core.CoreImage import CoreImage
         htmlImage: \PlaynImage = image
         canvasImage: \CanvasImage = htmlImage.getImage()
-        originalPlaynImage: \Image = (originalImage).getImage()
-        canvas: \Canvas = canvasImage.canvas()
+        originalPlaynImage: \CoreImage = (originalImage).getImage()
+        canvas: \CoreCanvas = canvasImage.canvas()
         canvas.clear()
         canvas.setAlpha(alpha)
         canvas.drawImage(originalPlaynImage, 0, 0)
@@ -82,13 +85,13 @@ class ImageModifierUtil:
     def setAlpha3(self, image: \Image, alpha: \float) -> None:
         from javax.microedition.lcdui.Image import \Image
         from org.microemu.device.playn.PlaynImage import \PlaynImage
-        from playn.core.Canvas import \Canvas
+        from playn.core.CoreCanvas import \CoreCanvas
         from playn.core.CanvasImage import \CanvasImage
         alphaF: \float = alpha
         alphaFloat: \float = alphaF / 255.0
         htmlImage: \PlaynImage = image
         canvasImage: \CanvasImage = htmlImage.getImage()
-        canvas: \Canvas = canvasImage.canvas()
+        canvas: \CoreCanvas = canvasImage.canvas()
         canvas.setAlpha(alphaFloat)
 
 
@@ -109,20 +112,21 @@ class ImageModifierUtil:
         from org.allbinary.logic.string.StringMaker import StringMaker
         from org.microemu.device.playn.PlaynImage import \PlaynImage
         from playn.core.util.Callback import Callback
-        image3: \Image = (image).getImage()
+        from playn.core.CoreImage import \CoreImage
+        image3: \CoreImage = (image).getImage()
         if image3 is not None:
             if java_predicate(image3, "isReady") or image3.width() + image3.height() <= 0 or image.getName() == self.resourceCallbackStrings.FROM_DATA:
                 self.copy(imageArray, index, image, image3)
             else:
                 _java_listener_owner = self
-                class _JavaListenerN68494(\Callback):
+                class _JavaListenerN68450(\Callback):
 
 
 
                     def onSuccess(self, resource: object) -> None:
                         from org.allbinary.logic.communication.log.LogUtil import \LogUtil
                         logUtil: \LogUtil = \LogUtil.getInstance()
-                        logUtil.putF(str(_java_listener_owner.resourceCallbackStrings.DONE) + image.getName(), self, _java_listener_owner.resourceCallbackStrings.HANDLE_IMAGE)
+                        logUtil.putF((_java_listener_owner.resourceCallbackStrings.DONE if _java_listener_owner.resourceCallbackStrings.DONE is not None else "null") + (_js if (_js := image.getName()) is not None else "null"), self, _java_listener_owner.resourceCallbackStrings.HANDLE_IMAGE)
                         (self if hasattr(self, "copy") else _java_listener_owner).copy(imageArray, index, image, image3)
 
 
@@ -131,24 +135,25 @@ class ImageModifierUtil:
                         from org.allbinary.logic.string.StringMaker import \StringMaker
                         logUtil: \LogUtil = \LogUtil.getInstance()
                         logUtil.putF(str(StringMaker().append(_java_listener_owner.commonStrings.EXCEPTION_LABEL).append(_java_listener_owner.resourceCallbackStrings.ERROR).append(image.getName())), self, _java_listener_owner.resourceCallbackStrings.HANDLE_IMAGE)
-                callback: \Callback = _JavaListenerN68494()
+                callback: \Callback = _JavaListenerN68450()
 
                 image3.addCallback(callback)
         else:
-            self.logUtil.putF(self.resourceCallbackStrings.NULL + java_predicate(image, "isMutable"), self, self.resourceCallbackStrings.HANDLE_IMAGE)
+            self.logUtil.putF((self.resourceCallbackStrings.NULL if self.resourceCallbackStrings.NULL is not None else "null") + java_str(java_predicate(image, "isMutable")), self, self.resourceCallbackStrings.HANDLE_IMAGE)
 
 
-    def copy(self, imageArray: list[\Image], index: \int, image: \Image, image3: \Image) -> None:
+    def copy(self, imageArray: list[\Image], index: \int, image: \Image, image3: \CoreImage) -> None:
         from javax.microedition.lcdui.Graphics import Graphics
         from javax.microedition.lcdui.Image import \Image
         from org.allbinary.graphics.Anchor import Anchor
+        from playn.core.CoreImage import \CoreImage
         try:
             image2: \Image = \Image.createImage(image3.width(), image3.height())
             \graphics: \Graphics = image2.getGraphics()
             \graphics.drawImage(image, 0, 0, Anchor.TOP_LEFT)
             imageArray[index] = image2
         except Exception as e:
-            self.logUtil.putF(self.commonStrings.EXCEPTION_LABEL + self.resourceCallbackStrings.DONE, self, self.resourceCallbackStrings.HANDLE_IMAGE)
+            self.logUtil.putF((self.commonStrings.EXCEPTION_LABEL if self.commonStrings.EXCEPTION_LABEL is not None else "null") + (self.resourceCallbackStrings.DONE if self.resourceCallbackStrings.DONE is not None else "null"), self, self.resourceCallbackStrings.HANDLE_IMAGE)
 
 
     def reset(self) -> None:
@@ -164,7 +169,8 @@ class ImageModifierUtil:
 # from org.allbinary.logic.string.StringMaker import StringMaker
 # from org.microemu.device.playn.PlaynImage import PlaynImage
 # from org.microemu.device.ResourceCallbackStrings import ResourceCallbackStrings
-# from playn.core.Canvas import Canvas
+# from playn.core.CoreCanvas import CoreCanvas
 # from playn.core.CanvasImage import CanvasImage
 # from playn.core.util.Callback import Callback
+# from playn.core.CoreImage import CoreImage
 

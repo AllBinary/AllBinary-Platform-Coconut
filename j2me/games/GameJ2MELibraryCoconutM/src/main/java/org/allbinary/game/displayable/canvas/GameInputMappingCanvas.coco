@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.game.input.mapping.InputMappingInterface import InputMappingInterface
@@ -117,7 +119,7 @@ class GameInputMappingCanvas(*java_bases(GameCommandCanvas, InputMappingInterfac
         from org.allbinary.game.input.Input import Input
         from org.allbinary.logic.string.StringMaker import StringMaker
         try:
-            self.logUtil.putF(\str(\StringMaker().append("Raw Device Key Code: ").append(format(keyCode, "x"))), self, self.gameInputStrings.ADD_KEY_EVENT)
+            self.logUtil.putF(\str(\StringMaker().append("Raw Device Key Code: ").append(format((keyCode) & 0xFFFFFFFF, "x"))), self, self.gameInputStrings.ADD_KEY_EVENT)
             gameKey: \GameKey = self.inputToGameKeyMapping.getInstanceForCanvas(self, keyCode)
             \input: \Input = self.inputFactory.getInstanceById(keyCode)
             self.processInputMapping(gameKey, \input)
@@ -136,7 +138,7 @@ class GameInputMappingCanvas(*java_bases(GameCommandCanvas, InputMappingInterfac
         stringBuffer.append(" Input: ")
         stringBuffer.append(self.stringUtil.toString(\input))
         self.logUtil.putF(\str(stringBuffer), self, self.commonStrings.PROCESS)
-        if self.selectedGameKey != self.NONE:
+        if self.selectedGameKey is not self.NONE:
             self.gameActionCrud(gameKey, \input)
         else:
             self.setSelectedAction(gameKey)
@@ -164,7 +166,7 @@ class GameInputMappingCanvas(*java_bases(GameCommandCanvas, InputMappingInterfac
         stringBuffer.append(" Input: ")
         stringBuffer.append(self.stringUtil.toString(self.selectedInput))
         self.logUtil.putF(\str(stringBuffer), self, "gameActionCrud")
-        if self.selectedInput == self.NONE:
+        if self.selectedInput is self.NONE:
             list_: \BasicArrayList = self.inputMapping.getInputMapping().getMappedInput(self.selectedGameKey)
             isInputAlreadyMappedToSelectedAction: \bool = list_.contains(\input)
             if isInputAlreadyMappedToSelectedAction:

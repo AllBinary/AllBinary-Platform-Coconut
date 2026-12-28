@@ -15,11 +15,15 @@
 
 from __future__ import annotations
 
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 import threading
+from java.lang.JavaRuntimeStatic import lazy_static
 
 
 #NotDeviceSpecificNoMediaMIDP1Library
 class AllBinaryMediaManager:
+    CLASS_LOCK_OBJECT: \SynchObject = None
     THIS: \str = "AllBinaryMediaManagerNoMediaMIDP1"
     _lock = threading.RLock()
 
@@ -95,12 +99,8 @@ class AllBinaryMediaManager:
 
     @staticmethod
     def playTone(frequency: int, time: int, volume: int) -> None:
-        with AllBinaryMediaManager._lock:
-            return AllBinaryMediaManager._playTone_unlocked(frequency, time, volume)
-
-    @staticmethod
-    def _playTone_unlocked(frequency: int, time: int, volume: int) -> None:
-        pass
+        with java_monitor(AllBinaryMediaManager.CLASS_LOCK_OBJECT):
+            pass
 
 
     @staticmethod
@@ -120,4 +120,12 @@ class AllBinaryMediaManager:
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.logic.string.StringUtil import StringUtil
 # from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.thread.SynchObject import SynchObject
+
+
+def _AllBinaryMediaManager_CLASS_LOCK_OBJECT() -> object:
+    from org.allbinary.thread.SynchObject import SynchObject
+    return \SynchObject()
+
+lazy_static(AllBinaryMediaManager, "CLASS_LOCK_OBJECT", _AllBinaryMediaManager_CLASS_LOCK_OBJECT)
 

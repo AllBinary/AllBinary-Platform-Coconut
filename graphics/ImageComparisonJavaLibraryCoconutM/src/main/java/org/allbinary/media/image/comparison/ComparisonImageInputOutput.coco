@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from org.allbinary.media.image.io.ImageIOInterface import ImageIOInterface
 
 
@@ -42,9 +44,9 @@ class ComparisonImageInputOutput(ImageIOInterface):
                 imageComparisonResult: \ImageComparisonResult = imageComparisonResultFrameCacheable.getImageComparisonResult()
                 self.save(imageComparisonResult, imageComparisonResultFrameCacheable.getFrame())
             else:
-                self.logUtil.putF("Comparison Results Not Available for Output: " + \str(frame), self, commonStrings.SAVE)
+                self.logUtil.putF("Comparison Results Not Available for Output: " + java_str(frame), self, commonStrings.SAVE)
         else:
-            self.logUtil.putF("No Comparison Results: for first frame: " + \str(frame), self, commonStrings.SAVE)
+            self.logUtil.putF("No Comparison Results: for first frame: " + java_str(frame), self, commonStrings.SAVE)
 
 
     # throws Exception
@@ -73,14 +75,14 @@ class ComparisonImageInputOutput(ImageIOInterface):
         filePathStringBuffer2.append(MediaDataFactory.getInstance().JPG.getExtension())
         filePath2: \str = \str(filePathStringBuffer2)
         bufferedImageCacheables: list[\BufferedImageCacheable] = ChangedPixelsUtil.generateBufferedImageChacheables(imageComparisonResult)
-        self.logUtil.putF("Comparison Image File Path 1: " + filePath1, self, commonStrings.SAVE)
-        self.logUtil.putF("Comparison Image File Path 2: " + filePath2, self, commonStrings.SAVE)
+        self.logUtil.putF("Comparison Image File Path 1: " + (filePath1 if filePath1 is not None else "null"), self, commonStrings.SAVE)
+        self.logUtil.putF("Comparison Image File Path 2: " + (filePath2 if filePath2 is not None else "null"), self, commonStrings.SAVE)
         bufferedImageArray: list[\BufferedImage] = [None] * (2)
         bufferedImageArray[0] = bufferedImageCacheables[0].getBufferedImage()
         bufferedImageArray[1] = bufferedImageCacheables[1].getBufferedImage()
         imagePersistanceUtil: \ImagePersistanceUtil = \ImagePersistanceUtil.getInstance()
-        imagePersistanceUtil.saveWithImageIO(filePath1, bufferedImageArray[0])
-        imagePersistanceUtil.saveWithImageIO(filePath2, bufferedImageArray[1])
+        (getattr(imagePersistanceUtil, "saveWithImageIO_j2_1", imagePersistanceUtil.saveWithImageIO) if \type(imagePersistanceUtil).__name__ == "ImagePersistanceUtil" else imagePersistanceUtil.saveWithImageIO)(filePath1, bufferedImageArray[0])
+        (getattr(imagePersistanceUtil, "saveWithImageIO_j2_1", imagePersistanceUtil.saveWithImageIO) if \type(imagePersistanceUtil).__name__ == "ImagePersistanceUtil" else imagePersistanceUtil.saveWithImageIO)(filePath2, bufferedImageArray[1])
 
     def save(self, *args):
         implementation = \__class__.__dict__.get("save_j" + \str(len(args)))

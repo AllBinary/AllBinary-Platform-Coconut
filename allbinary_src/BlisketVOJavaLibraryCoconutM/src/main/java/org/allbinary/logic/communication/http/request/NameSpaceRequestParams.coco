@@ -16,6 +16,9 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
+from java.lang.JavaRuntimeStatic import java_index_of, java_trim, \java_new_string, java_string_call, java_parse_int  # NOQA
 from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
 
 
@@ -102,15 +105,15 @@ class NameSpaceRequestParams(RequestParams):
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import \LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
         beginIndex: \int = packageName.find('[')
-        indexValue: \str = packageName[beginIndex + 1:len(packageName) - 1]
-        multiElementPackage: \str = packageName[0:beginIndex]
+        indexValue: \str = java_substring(packageName, (_jw if (_jw := beginIndex + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := len(packageName) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        multiElementPackage: \str = java_substring(packageName, 0, beginIndex)
         selectedValue: \str = nameSpaceRequestParam.getValue()
         propertyValue: \str = packagePropertiesHashMap.get(DomData.VALUE)
-        if ((propertyValue > NameSpaceRequestParamData.VALUE) - (propertyValue < NameSpaceRequestParamData.VALUE)) != 0:
+        if java_compare_to(propertyValue, NameSpaceRequestParamData.VALUE) != 0:
             selectedValue = propertyValue
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
-            self.logUtil.putF("\nAppending Multinode Element: " + multiElementPackage + "[" + indexValue + "] " + selectedValue, self, "createPackageMultiNode")
-        nextNode: \Node = ModDomHelper.createNameValueNodes(\document, multiElementPackage, selectedValue)
+            self.logUtil.putF("\nAppending Multinode Element: " + (multiElementPackage if multiElementPackage is not None else "null") + "[" + (indexValue if indexValue is not None else "null") + "] " + (selectedValue if selectedValue is not None else "null"), self, "createPackageMultiNode")
+        nextNode: \Node = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(\document, multiElementPackage, selectedValue)
         indexNode: \Node = ModDomHelper.createTextNode(\document, DomData.INDEX, indexValue)
         nextNode.appendChild(indexNode)
         return nextNode
@@ -128,11 +131,11 @@ class NameSpaceRequestParams(RequestParams):
         rootNode: \Node = DomSearchHelper.getNodeNoThrow(rootElementPackage, \document.getChildNodes())
         if rootNode is None:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
-                self.logUtil.putF("\nAppending Document Root: " + "\nElementName: " + rootElementPackage + "\nProperties: " + \str(packagePropertiesHashMap), self, "getRootNode")
+                self.logUtil.putF("\nAppending Document Root: " + "\nElementName: " + (rootElementPackage if rootElementPackage is not None else "null") + "\nProperties: " + (_js if (_js := \str(packagePropertiesHashMap)) is not None else "null"), self, "getRootNode")
             node: \Node = self.createPackageNode(\document, rootElementPackage, packagePropertiesHashMap)
             \document.appendChild(node)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
-                self.logUtil.putF("\nAppended Document Created: " + XmlDocumentHelper.toString(\document), self, "getRootNode")
+                self.logUtil.putF("\nAppended Document Created: " + (_js if (_js := XmlDocumentHelper.toString(\document)) is not None else "null"), self, "getRootNode")
             return node
         else:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
@@ -165,14 +168,14 @@ class NameSpaceRequestParams(RequestParams):
             if valueNode is not None:
                 existingElementNodeTextNodeValue: \str = DomNodeHelper.getTextNodeValue(valueNode)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
-                    self.logUtil.putF("\nIf property: \"" + nextPropertyName + " is the same as:\n" + "Node: " + \str(node.getNodeName()) + " then: " + propertyValue + "==" + existingElementNodeTextNodeValue, self, "addNewProperties")
-                if ((propertyValue > existingElementNodeTextNodeValue) - (propertyValue < existingElementNodeTextNodeValue)) != 0:
+                    self.logUtil.putF("\nIf property: \"" + (nextPropertyName if nextPropertyName is not None else "null") + " is the same as:\n" + "Node: " + (_js if (_js := node.getNodeName()) is not None else "null") + " then: " + (propertyValue if propertyValue is not None else "null") + "==" + (existingElementNodeTextNodeValue if existingElementNodeTextNodeValue is not None else "null"), self, "addNewProperties")
+                if java_compare_to(propertyValue, existingElementNodeTextNodeValue) != 0:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
                         self.logUtil.putF("At least one Property from NameSpaceRequest Package was different from Node", self, "addNewProperties")
                     raise Exception("Property Modifications Should Not Occur")
             else:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
-                    self.logUtil.putF("Adding a new Property: " + nextPropertyName + "=" + propertyValue, self, "addNewProperties")
+                    self.logUtil.putF("Adding a new Property: " + (nextPropertyName if nextPropertyName is not None else "null") + "=" + (propertyValue if propertyValue is not None else "null"), self, "addNewProperties")
                 newPropertyNode: \Node = ModDomHelper.createTextNode(\document, nextPropertyName, propertyValue)
                 node.appendChild(newPropertyNode)
         return node
@@ -188,12 +191,12 @@ class NameSpaceRequestParams(RequestParams):
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import \LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
-            self.logUtil.putF("\nComparing the value property in: " + \str(nextPackagePropertiesHashMap) + "\nto node child leaves of node: " + \str(node.getNodeName()), self, "isElementValueTextNodeEqual")
+            self.logUtil.putF("\nComparing the value property in: " + (_js if (_js := \str(nextPackagePropertiesHashMap)) is not None else "null") + "\nto node child leaves of node: " + (_js if (_js := node.getNodeName()) is not None else "null"), self, "isElementValueTextNodeEqual")
         propertyValue: \str = nextPackagePropertiesHashMap.get(DomData.VALUE)
         valueNode: \Node = DomSearchHelper.getNodeNoThrow(DomData.VALUE, node.getChildNodes())
         if valueNode is not None:
             existingElementNodeTextNodeValue: \str = DomNodeHelper.getTextNodeValue(valueNode)
-            if ((propertyValue > existingElementNodeTextNodeValue) - (propertyValue < existingElementNodeTextNodeValue)) == 0:
+            if java_compare_to(propertyValue, existingElementNodeTextNodeValue) == 0:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
                     self.logUtil.putF("Value Node is the same", self, "isElementValueTextNodeEqual")
                 return True
@@ -248,8 +251,8 @@ class NameSpaceRequestParams(RequestParams):
                 node.appendChild(nextNode)
                 node = nextNode
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
-                    self.logUtil.putF("\nAppended Package: " + \str(node.getNodeName()), self, "addChildren")
-                    self.logUtil.putF("\nAppended Document Created: " + XmlDocumentHelper.toString(\document), self, "addChildren")
+                    self.logUtil.putF("\nAppended Package: " + (_js if (_js := node.getNodeName()) is not None else "null"), self, "addChildren")
+                    self.logUtil.putF("\nAppended Document Created: " + (_js if (_js := XmlDocumentHelper.toString(\document)) is not None else "null"), self, "addChildren")
             elif nextPackageName.endswith(CommonSeps.getInstance().BRACKET_CLOSE):
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
                     self.logUtil.putF("Package is MultiNode: just append", self, "addChildren")
@@ -257,7 +260,7 @@ class NameSpaceRequestParams(RequestParams):
                 node.appendChild(nextNode)
                 node = nextNode
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
-                    self.logUtil.putF("\nAppended Multinode Element: " + XmlDocumentHelper.toString(\document), self, "addChildren")
+                    self.logUtil.putF("\nAppended Multinode Element: " + (_js if (_js := XmlDocumentHelper.toString(\document)) is not None else "null"), self, "addChildren")
             else:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
                     self.logUtil.putF("Value Node already exists: Now compare (properties to leaf nodes)", self, "addChildren")
@@ -287,7 +290,7 @@ class NameSpaceRequestParams(RequestParams):
             packageName: \str = packageVector.get(index)
             packagePropertiesHashMap: \HashMap = nameSpaceRequestParam.getPackageProperties(packageVector.indexOf(packageName))
             rootNode: \Node = self.getRootNode(packageName, packagePropertiesHashMap, \document)
-            if index < size - 1:
+            if index < (_jw if (_jw := size - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                 return self.addChildren(\document, rootNode, nameSpaceRequestParam)
         return \document
 
@@ -317,25 +320,25 @@ class NameSpaceRequestParams(RequestParams):
             anyType: \object = self.getMap().get(key)
             className: \str = __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(\type(anyType))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
-                self.logUtil.putF("Request Param Class: " + className, self, "toHashMap")
+                self.logUtil.putF("Request Param Class: " + (className if className is not None else "null"), self, "toHashMap")
             if isinstance(self.getMap().get(key), \str):
                 value: \str = self.getMap().get(key)
                 if key.find(NameSpaceRequestParamData.NAME) < 0:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
-                        self.logUtil.putF("Not NameSpace key: " + key + " Value: " + value, self, "toHashMap()")
-                    hashMap.put(\str(key), \str(value))
+                        self.logUtil.putF("Not NameSpace key: " + (key if key is not None else "null") + " Value: " + (value if value is not None else "null"), self, "toHashMap()")
+                    hashMap.put(java_new_string(key), java_new_string(value))
                 else:
-                    \document = self.addNameSpace(\str(key), \str(value), \document)
-            elif isinstance(self.getMap().get(key), list):
+                    \document = self.addNameSpace(java_new_string(key), java_new_string(value), \document)
+            elif (\type(self.getMap().get(key)) is list):
                 values: list[\str] = self.getMap().get(key)
                 if key.find(NameSpaceRequestParamData.NAME) < 0:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
-                        self.logUtil.putF("Not NameSpace key: " + key + " Value: " + \str(values[0]), self, "toHashMap()")
-                    hashMap.put(\str(key), \str(values[0]))
+                        self.logUtil.putF("Not NameSpace key: " + (key if key is not None else "null") + " Value: " + (values[0] if values[0] is not None else "null"), self, "toHashMap()")
+                    hashMap.put(java_new_string(key), java_new_string(values[0]))
                 else:
-                    \document = self.addNameSpace(\str(key), \str(values[0]), \document)
+                    \document = self.addNameSpace(java_new_string(key), java_new_string(values[0]), \document)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
-            self.logUtil.putF("NameSpaceRequestParams: " + \str(self.getMap()) + "\ntoHashMap(): " + \str(hashMap) + "\nDocument Created: " + XmlDocumentHelper.toString(\document), self, "toHashMap()")
+            self.logUtil.putF("NameSpaceRequestParams: " + (_js if (_js := \str(self.getMap())) is not None else "null") + "\ntoHashMap(): " + (_js if (_js := \str(hashMap)) is not None else "null") + "\nDocument Created: " + (_js if (_js := XmlDocumentHelper.toString(\document)) is not None else "null"), self, "toHashMap()")
         hashMap.put(NameSpaceRequestParamData.DOCUMENT, \document)
         return hashMap
 # from java.util.HashMap import HashMap

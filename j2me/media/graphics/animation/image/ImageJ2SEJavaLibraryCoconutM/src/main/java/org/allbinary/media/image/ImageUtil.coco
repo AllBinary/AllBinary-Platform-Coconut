@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -103,8 +105,8 @@ class ImageUtil:
         height: \float = bufferedImage.getHeight()
         d_newWidth: \float = \float(newWidth)
         d_newHeight: \float = \float(newHeight)
-        widthRatio: \float = d_newWidth / width
-        heightRatio: \float = d_newHeight / height
+        widthRatio: \float = (d_newWidth / width if width else java_fdiv(d_newWidth, width))
+        heightRatio: \float = (d_newHeight / height if height else java_fdiv(d_newHeight, height))
         ratioX: \float = 1.0
         ratioY: \float = 1.0
         if scale:
@@ -127,14 +129,14 @@ class ImageUtil:
         height: \float = bufferedImage.getHeight()
         d_newWidth: \float = \float(newWidth)
         d_newHeight: \float = \float(newHeight)
-        widthRatio: \float = d_newWidth / width
-        heightRatio: \float = d_newHeight / height
-        dx2: \int = \int((\float(newWidth) - width))
-        dy2: \int = \int((\float(newHeight) - height))
-        dx: \int = \int(dx2 / 2)
-        dy: \int = \int(dy2 / 2)
-        dx4: \int = \int(dx2 / 4)
-        dy4: \int = \int(dy2 / 4)
+        widthRatio: \float = (d_newWidth / width if width else java_fdiv(d_newWidth, width))
+        heightRatio: \float = (d_newHeight / height if height else java_fdiv(d_newHeight, height))
+        dx2: \int = java_d2i((\float(newWidth) - width))
+        dy2: \int = java_d2i((\float(newHeight) - height))
+        dx: \int = java_idiv(dx2, 2)
+        dy: \int = java_idiv(dy2, 2)
+        dx4: \int = java_idiv(dx2, 4)
+        dy4: \int = java_idiv(dy2, 4)
         newBufferedImage: \BufferedImage = BufferedImage(newWidth, newHeight, BufferedImage.TYPE_INT_ARGB_PRE)
         graphics: \Graphics2D = newBufferedImage.createGraphics()
         graphics.drawImage(bufferedImage, dx4, dy4, None)

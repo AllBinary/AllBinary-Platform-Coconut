@@ -1,0 +1,27 @@
+# java module AndroidSystemJavaLibrary
+junit
+LoggingJ2MEAll
+Log
+LogJ2MEJavaLibrary
+CommonJavaLibrary
+J2MEExceptionLibrary
+J2MEOnlyJavaLibrary
+AndroidResourceLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+DebugJavaLibrary
+BaseSystemJavaLibrary
+BaseHardwareJavaLibrary
+BasePreloaderJ2MEJavaLibrary
+allbinary_src_designpatterns_src
+BaseOperatingSystemJavaLibrary
+FileJavaLibrary
+android
+commons-logging
+httpclient
+httpcore
+commons-codec
+opengl-api-gl1.1-android
+xmlParserAPIs
+xpp3
+android

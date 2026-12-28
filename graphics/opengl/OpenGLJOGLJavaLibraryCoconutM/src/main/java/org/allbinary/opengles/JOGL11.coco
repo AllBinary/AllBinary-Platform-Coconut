@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from javax.microedition.khronos.opengles.GL11 import GL11
 from org.allbinary.opengles.JOGL10 import JOGL10
@@ -83,7 +84,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glColorPointer(self, size: int, type_: int, stride: int, offset: int) -> None:
-        self.gl11.glColorPointer(size, type_, stride, offset)
+        (getattr(self.gl11, "glColorPointer_j4_2", self.gl11.glColorPointer) if \type(self.gl11).__name__ == "GL2" else self.gl11.glColorPointer)(size, type_, stride, offset)
 
 
     def glDeleteBuffers_j3(self, n: int, buffers: list[int], offset: int) -> None:
@@ -100,7 +101,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glDrawElements(self, mode: int, \count: int, type_: int, offset: int) -> None:
-        self.gl11.glDrawElements(mode, \count, type_, offset)
+        getattr(self.gl11, "glDrawElements_jsig_int_int_int_long", self.gl11.glDrawElements)(mode, \count, type_, offset)
 
 
     def glGenBuffers_j3(self, n: int, buffers: list[int], offset: int) -> None:
@@ -233,7 +234,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glNormalPointer(self, type_: int, stride: int, offset: int) -> None:
-        self.gl11.glNormalPointer(type_, stride, offset)
+        (getattr(self.gl11, "glNormalPointer_j3_2", self.gl11.glNormalPointer) if \type(self.gl11).__name__ == "GL2" else self.gl11.glNormalPointer)(type_, stride, offset)
 
 
     def glPointParameterf(self, pname: int, param: float) -> None:
@@ -254,7 +255,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glTexCoordPointer(self, size: int, type_: int, stride: int, offset: int) -> None:
-        self.gl11.glTexCoordPointer(size, type_, stride, offset)
+        (getattr(self.gl11, "glTexCoordPointer_j4_2", self.gl11.glTexCoordPointer) if \type(self.gl11).__name__ == "GL2" else self.gl11.glTexCoordPointer)(size, type_, stride, offset)
 
 
     def glTexEnvi(self, target: int, pname: int, param: int) -> None:
@@ -309,7 +310,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glVertexPointer(self, size: int, type_: int, stride: int, offset: int) -> None:
-        self.gl11.glVertexPointer(size, type_, stride, offset)
+        (getattr(self.gl11, "glVertexPointer_j4_2", self.gl11.glVertexPointer) if \type(self.gl11).__name__ == "GL2" else self.gl11.glVertexPointer)(size, type_, stride, offset)
 # from com.jogamp.opengl.GL import GL
 # from com.jogamp.opengl.GL2 import GL2
 # from java.nio.Buffer import Buffer

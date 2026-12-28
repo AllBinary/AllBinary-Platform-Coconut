@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -42,17 +43,17 @@ class LogUtil:
 
     def putF(self, specialMessage: \str, anyType: \object, functionName: \str) -> None:
         from org.allbinary.log.FileLog import FileLog
-        FileLog.put(specialMessage, anyType, functionName)
+        getattr(FileLog, "put_j3_1", FileLog.put)(specialMessage, anyType, functionName)
 
 
     def putFS(self, specialMessage: \str, className: \str, functionName: \str) -> None:
         from org.allbinary.log.FileLog import \FileLog
-        FileLog.put(specialMessage, className, functionName)
+        getattr(FileLog, "put_j3_2", FileLog.put)(specialMessage, className, functionName)
 
 
     def put(self, specialMessage: \str, anyType: \object, functionName: \str, exception: \object) -> None:
         from org.allbinary.log.FileLog import \FileLog
-        FileLog.put(specialMessage, anyType, functionName, exception)
+        getattr(FileLog, "put_j4_1", FileLog.put)(specialMessage, anyType, functionName, exception)
 # from org.allbinary.log.FileLog import FileLog
 # from org.allbinary.string.CommonSeps import CommonSeps
 # from org.allbinary.string.CommonStrings import CommonStrings

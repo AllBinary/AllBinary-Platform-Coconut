@@ -15,8 +15,11 @@
 
 from __future__ import annotations
 
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 import threading
 from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
 
@@ -58,13 +61,10 @@ class DownKeyEventHandlerBase(BasicEventHandler):
 
 
     def removeListener(self, eventListenerInterface: \EventListenerInterface) -> None:
-        with self._lock:
-            return \__class__.__dict__["_removeListener_unlocked"].__get__(self, \__class__)(eventListenerInterface)
-
-    def _removeListener_unlocked(self, eventListenerInterface: \EventListenerInterface) -> None:
         from org.allbinary.logic.util.event.EventListenerInterface import \EventListenerInterface
-        self.list_.remove(eventListenerInterface)
-        java_super_call(super(), "removeListener", eventListenerInterface)
+        with java_monitor(self.lockObject):
+            self.list_.remove(eventListenerInterface)
+            java_super_call(super(), "removeListener", eventListenerInterface)
 
 
     # throws Exception
@@ -73,7 +73,7 @@ class DownKeyEventHandlerBase(BasicEventHandler):
         from org.allbinary.logic.util.event.EventListenerInterface import \EventListenerInterface
         from org.allbinary.logic.util.event.EventStrings import EventStrings
         index = self.list_.size()
-        while (index := index - 1) >= 0:
+        while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
             try:
                 playerGameInput: \PlayerGameInput = self.list_.objectArray[index]
                 playerGameInput.onDownKey(eventObject)
@@ -87,7 +87,7 @@ class DownKeyEventHandlerBase(BasicEventHandler):
                 self.processI(eventObject, eventListenerInterface)
             except Exception as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
-            index += 1
+            index = index + 1 if index != 2147483647 else -2147483648
 
 
     # throws Exception
@@ -97,7 +97,7 @@ class DownKeyEventHandlerBase(BasicEventHandler):
         from org.allbinary.logic.util.event.EventStrings import \EventStrings
         size: \int = self.list_.size()
         index = size
-        while (index := index - 1) >= 0:
+        while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
             try:
                 playerGameInput: \PlayerGameInput = self.list_.objectArray[index]
                 playerGameInput.onDownKeyEvent(eventObject)
@@ -111,7 +111,7 @@ class DownKeyEventHandlerBase(BasicEventHandler):
                 self.processEvent(eventObject, eventListenerInterface)
             except Exception as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
-            index += 1
+            index = index + 1 if index != 2147483647 else -2147483648
 
 
     # throws Exception
@@ -136,13 +136,15 @@ class DownKeyEventHandlerBase(BasicEventHandler):
         stringBuffer.append(DownKeyEventHandlerBase.TOTAL_LISTENERS)
         stringBuffer.appendint(self.list_.size())
         eventListenerInterface: \EventListenerInterface = None
-        for index in range(0, self.list_.size()):
+        index = 0
+        while index < self.list_.size():
             try:
                 eventListenerInterface = self.list_.get(index)
                 stringBuffer.append(DownKeyEventHandlerBase.LISTENER_LABEL)
                 stringBuffer.append(\str(eventListenerInterface))
             except Exception as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.TOSTRING, e)
+            index += 1
         return \str(stringBuffer)
 
     def __str__(self) -> \str:

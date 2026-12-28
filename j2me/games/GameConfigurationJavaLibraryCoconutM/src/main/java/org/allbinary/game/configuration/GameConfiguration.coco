@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -50,10 +52,10 @@ class GameConfiguration:
         from org.allbinary.game.configuration.event.GameFeatureEvent import GameFeatureEvent
         from org.allbinary.game.configuration.event.GameFeatureEventHandler import GameFeatureEventHandler
         from org.allbinary.logic.string.StringMaker import StringMaker
-        if self.value != value:
+        if not java_box_same(self.value, value):
             oldValue: \int = self.value
             self.value = value
-            GameFeatureEventHandler.getInstance().fireEvent(GameFeatureEvent(self, \str(\StringMaker().append(self.name).append(" value: from: ").appendint(\int(\int(oldValue))).append(" to ").appendint(\int(\int(self.value))))))
+            GameFeatureEventHandler.getInstance().fireEvent(GameFeatureEvent(self, \str(\StringMaker().append(self.name).append(" value: from: ").appendint(\int(oldValue)).append(" to ").appendint(\int(self.value)))))
 
 
     def getValue(self) -> \int:
@@ -103,13 +105,13 @@ class GameConfiguration:
         stringBuffer.append("Name: ")
         stringBuffer.append(self.name)
         stringBuffer.append(" Min: ")
-        stringBuffer.appendint(\int(\int(self.getMinValue())))
+        stringBuffer.appendint(\int(self.getMinValue()))
         stringBuffer.append(" Max: ")
-        stringBuffer.appendint(\int(\int(self.getMaxValue())))
+        stringBuffer.appendint(\int(self.getMaxValue()))
         stringBuffer.append(" Value: ")
-        stringBuffer.appendint(\int(\int(self.getValue())))
+        stringBuffer.appendint(\int(self.getValue()))
         stringBuffer.append(" Default: ")
-        stringBuffer.appendint(\int(\int(self.getDefaultValue())))
+        stringBuffer.appendint(\int(self.getDefaultValue()))
         stringBuffer.append(" Modifiable: ")
         stringBuffer.appendboolean(java_predicate(self, "isModifiable"))
         return \str(stringBuffer)

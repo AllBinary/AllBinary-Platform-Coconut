@@ -15,7 +15,8 @@
 
 from __future__ import annotations
 
-import math
+import math  # NOQA
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -29,7 +30,7 @@ class J2SEMath:
 
 
     def \round(self, value: float) -> int:
-        return int(math.floor(value + 0.5))
+        return java_round(value, 32)
 
 
     def \abs(self, value: float) -> float:

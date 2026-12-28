@@ -18,6 +18,7 @@ from __future__ import annotations
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 from org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackDropCellPositionGenerator import RaceTrackDropCellPositionGenerator
 
@@ -38,7 +39,7 @@ class RaceTrackRandomDropCellPositionGenerator(RaceTrackDropCellPositionGenerato
         from org.allbinary.game.rand.MyRandomFactory import MyRandomFactory
         self.myRandomFactory: \MyRandomFactory = \MyRandomFactory.getInstance()
         self.cellsPerRowOrColumn: \int = 3
-        self.totalCells: \int = self.cellsPerRowOrColumn * self.cellsPerRowOrColumn
+        self.totalCells: \int = ((((self.cellsPerRowOrColumn * self.cellsPerRowOrColumn) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.rowArray: list[\int] = [0, 1, 2, 0, 1, 2, 0, 1, 2]
         self.columnArray: list[\int] = [0, 0, 0, 1, 1, 1, 2, 2, 2]
         if "cellWidth" not in vars(self): self.cellWidth: \int = 0
@@ -82,8 +83,8 @@ class RaceTrackRandomDropCellPositionGenerator(RaceTrackDropCellPositionGenerato
         randomCell: \int = self.myRandomFactory.getAbsoluteNextInt(self.totalCells)
         row: \int = self.rowArray[randomCell]
         column: \int = self.columnArray[randomCell]
-        x: \int = point.getX() + (row * self.cellWidth)
-        y: \int = point.getY() + (column * self.cellHeight)
+        x: \int = point.getX() + ((_jw if (_jw := row * self.cellWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        y: \int = point.getY() + ((_jw if (_jw := column * self.cellHeight) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         pickedUpLayerInterfaceFactory: \PickedUpLayerInterfaceFactoryInterface = DropLayerFactory.getInstance().getRandomInstance()
         tiledLayer: \AllBinaryTiledLayer = self.raceTrackGeographicMap.getAllBinaryTiledLayer()
         pickupLayer: \RaceTrackPickupLayer = PickupLayerCircularStaticPool.getInstance().getInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, tiledLayer.getZP() + 3)

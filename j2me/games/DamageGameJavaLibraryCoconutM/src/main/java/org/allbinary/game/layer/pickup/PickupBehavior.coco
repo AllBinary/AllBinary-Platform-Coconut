@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 from org.allbinary.game.layer.pickup.PickupBehaviorInterface import PickupBehaviorInterface
 
@@ -34,7 +35,7 @@ class PickupBehavior(PickupBehaviorInterface):
     def getNullInstance() -> \PickupBehavior:
         from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
         from org.allbinary.logic.NullUtil import NullUtil
-        if PickupBehavior.NULL_PICKUP_BEHAVIOR == NullUtil.getInstance().NULL_OBJECT:
+        if PickupBehavior.NULL_PICKUP_BEHAVIOR is NullUtil.getInstance().NULL_OBJECT:
             PickupBehavior.NULL_PICKUP_BEHAVIOR = PickupBehavior(CollidableCompositeLayer.getNullInstance(), 0)
         return PickupBehavior.NULL_PICKUP_BEHAVIOR
 
@@ -67,12 +68,12 @@ class PickupBehavior(PickupBehaviorInterface):
             pickedUpLayerInterfaceFactoryInterface: \PickedUpLayerInterfaceFactoryInterface = pickupLayerInterface.getPickedUpLayerInterfaceFactoryInterface()
             pickedUpLayerType: \PickedUpLayerType = pickedUpLayerInterfaceFactoryInterface.getPickedUpLayerType()
             pickedUpLayerTypeFactory: \PickedUpLayerTypeFactory = \PickedUpLayerTypeFactory.getInstance()
-            if pickedUpLayerType == pickedUpLayerTypeFactory.BEAM or pickedUpLayerType == pickedUpLayerTypeFactory.MINE or pickedUpLayerType == pickedUpLayerTypeFactory.PROJECTILE or pickedUpLayerType == pickedUpLayerTypeFactory.ENHANCEMENT:
+            if pickedUpLayerType is pickedUpLayerTypeFactory.BEAM or pickedUpLayerType is pickedUpLayerTypeFactory.MINE or pickedUpLayerType is pickedUpLayerTypeFactory.PROJECTILE or pickedUpLayerType is pickedUpLayerTypeFactory.ENHANCEMENT:
                 self.add(pickedUpLayerInterfaceFactoryInterface)
-            elif pickedUpLayerInterfaceFactoryInterface.getPickedUpLayerType() == pickedUpLayerTypeFactory.PART:
+            elif pickedUpLayerInterfaceFactoryInterface.getPickedUpLayerType() is pickedUpLayerTypeFactory.PART:
                 collidableDestroyableDamageableLayer: \CollidableDestroyableDamageableLayer = self.ownerLayerInterface
                 collidableDestroyableDamageableLayer.addPart(pickedUpLayerInterfaceFactoryInterface)
-            elif pickedUpLayerType == pickedUpLayerTypeFactory.NONE:
+            elif pickedUpLayerType is pickedUpLayerTypeFactory.NONE:
                 pass
             else:
                 pickupProcessorInterface: \PickupProcessorInterface = pickedUpLayerInterfaceFactoryInterface
@@ -109,8 +110,8 @@ class PickupBehavior(PickupBehaviorInterface):
             nextCountedLayerInterfaceFactory = collidableDestroyableDamageableLayer.getPartInterfaceArray()[index]
             countedPickedUpLayerInterfaceFactory = nextCountedLayerInterfaceFactory.getCountedPickedUpLayerInterfaceFactory()
             index2 = len(pickedUpLayerTypeArray)
-            while (index2 := index2 - 1) >= 0:
-                if countedPickedUpLayerInterfaceFactory.getPickedUpLayerType() == pickedUpLayerTypeArray[index2]:
+            while (index2 := index2 - 1 if index2 > -1073741823 else (index2 - 1 if index2 != -2147483648 else 2147483647)) >= 0:
+                if countedPickedUpLayerInterfaceFactory.getPickedUpLayerType() is pickedUpLayerTypeArray[index2]:
                     if nextCountedLayerInterfaceFactory.getTotal() > 0:
                         return nextCountedLayerInterfaceFactory
         return \CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY
@@ -132,7 +133,7 @@ class PickupBehavior(PickupBehaviorInterface):
                 if currentSlot == slotIndex:
                     return nextCountedLayerInterfaceFactory
                 else:
-                    currentSlot += 1
+                    currentSlot = currentSlot + 1 if currentSlot != 2147483647 else -2147483648
         return \CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY
 
 

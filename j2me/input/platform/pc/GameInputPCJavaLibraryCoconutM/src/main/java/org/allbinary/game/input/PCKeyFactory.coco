@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -117,49 +118,49 @@ class PCKeyFactory:
 
 
     def isSubmission(self, \input: \Input) -> bool:
-        if \input == self.ENTER:
+        if \input is self.ENTER:
             return True
         return False
 
 
     def isDelete(self, \input: \Input) -> bool:
-        if \input == self.DEL:
+        if \input is self.DEL:
             return True
         return False
 
 
     def isBackSpace(self, \input: \Input) -> bool:
-        if \input == self.BACK_SPACE:
+        if \input is self.BACK_SPACE:
             return True
         return False
 
 
     def isUp(self, \input: \Input) -> bool:
-        if \input == self.DPAD_UP or \input == self.DPAD_UP2:
+        if \input is self.DPAD_UP or \input is self.DPAD_UP2:
             return True
         return False
 
 
     def isDown(self, \input: \Input) -> bool:
-        if \input == self.DPAD_DOWN or \input == self.DPAD_DOWN2:
+        if \input is self.DPAD_DOWN or \input is self.DPAD_DOWN2:
             return True
         return False
 
 
     def isLeft(self, \input: \Input) -> bool:
-        if \input == self.DPAD_LEFT or \input == self.DPAD_LEFT2:
+        if \input is self.DPAD_LEFT or \input is self.DPAD_LEFT2:
             return True
         return False
 
 
     def isRight(self, \input: \Input) -> bool:
-        if \input == self.DPAD_RIGHT or \input == self.DPAD_RIGHT2:
+        if \input is self.DPAD_RIGHT or \input is self.DPAD_RIGHT2:
             return True
         return False
 
 
     def isEnter(self, \input: \Input) -> bool:
-        if \input == self.ENTER:
+        if \input is self.ENTER:
             return True
         return False
 # from org.allbinary.math.PositionStrings import PositionStrings

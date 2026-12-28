@@ -1,0 +1,2 @@
+# java module CommonJavaLibrary
+J2MEJsInteropCompatibilityJavaLibrary

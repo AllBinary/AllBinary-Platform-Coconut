@@ -18,6 +18,7 @@ from __future__ import annotations
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.game.layer.building.event.BuildingEventListenerInterface import BuildingEventListenerInterface
 from org.allbinary.game.layer.waypoint.WaypointBase import WaypointBase
@@ -62,10 +63,10 @@ class Waypoint(*java_bases(WaypointBase, BuildingEventListenerInterface)):
         geographicMapCompositeInterface: \GeographicMapCompositeInterface = allBinaryGameLayerManager
         geographicMapInterface: \BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
         tiledLayer: \AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        if self.paths != self.basicArrayListUtil.NULL_ARRAY_OF_ARRAY:
+        if self.paths is not self.basicArrayListUtil.NULL_ARRAY_OF_ARRAY:
             raise RuntimeError()
         self.endList = self.ownerLayer.getEndGeographicMapCellPositionList()
-        self.paths = [[None] * (tiledLayer.getRows()) for _ in range(tiledLayer.getColumns())]
+        self.paths = (( _jd1, _jd2) => [[None] * _jd2 for _ in range(_jd1)])(tiledLayer.getColumns(), tiledLayer.getRows())
         self.clearPaths()
 
 
@@ -73,11 +74,11 @@ class Waypoint(*java_bases(WaypointBase, BuildingEventListenerInterface)):
         from org.allbinary.media.graphics.geography.pathfinding.BasicGeographicMapExtractedPathsCacheFactory import BasicGeographicMapExtractedPathsCacheFactory
         from org.allbinary.util.BasicArrayList import \BasicArrayList
         columnIndex = len(self.paths)
-        while (columnIndex := columnIndex - 1) >= 0:
+        while (columnIndex := columnIndex - 1 if columnIndex > -1073741823 else (columnIndex - 1 if columnIndex != -2147483648 else 2147483647)) >= 0:
             rowIndex = len(self.paths)
-            while (rowIndex := rowIndex - 1) >= 0:
+            while (rowIndex := rowIndex - 1 if rowIndex > -1073741823 else (rowIndex - 1 if rowIndex != -2147483648 else 2147483647)) >= 0:
                 pathsList: \BasicArrayList = self.paths[columnIndex][rowIndex]
-                if pathsList != self.basicArrayListUtil.getImmutableInstance():
+                if pathsList is not self.basicArrayListUtil.getImmutableInstance():
                     BasicGeographicMapExtractedPathsCacheFactory.getInstance().release(pathsList)
 
 
@@ -93,7 +94,7 @@ class Waypoint(*java_bases(WaypointBase, BuildingEventListenerInterface)):
         from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import \GeographicMapCellPosition
         from org.allbinary.util.BasicArrayList import \BasicArrayList
         pathsList: \BasicArrayList = self.paths[geographicMapCellPosition.getColumn()][geographicMapCellPosition.getRow()]
-        if pathsList == self.basicArrayListUtil.getImmutableInstance():
+        if pathsList is self.basicArrayListUtil.getImmutableInstance():
             pathsList = self.createPaths(geographicMapCellPosition)
             self.paths[geographicMapCellPosition.getColumn()][geographicMapCellPosition.getRow()] = pathsList
         return pathsList
@@ -102,10 +103,10 @@ class Waypoint(*java_bases(WaypointBase, BuildingEventListenerInterface)):
     def getEndGeographicMapCellPosition(self, startGeographicMapCellPosition: \GeographicMapCellPosition) -> \GeographicMapCellPosition:
         from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import \GeographicMapCellPosition
         endGeographicMapCellPosition: \GeographicMapCellPosition = self.basicArrayListUtil.getRandom(self.endList)
-        if startGeographicMapCellPosition == endGeographicMapCellPosition:
-            for index in range(self.endList.size() - 1, 0 - 1, -1):
+        if startGeographicMapCellPosition is endGeographicMapCellPosition:
+            for index in range((_jw if (_jw := self.endList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                 endGeographicMapCellPosition = self.endList.get(index)
-                if startGeographicMapCellPosition != endGeographicMapCellPosition:
+                if startGeographicMapCellPosition is not endGeographicMapCellPosition:
                     break
         return endGeographicMapCellPosition
 
@@ -127,7 +128,7 @@ class Waypoint(*java_bases(WaypointBase, BuildingEventListenerInterface)):
         endGeographicMapCellPosition: \GeographicMapCellPosition = self.getEndGeographicMapCellPosition(startGeographicMapCellPosition)
         if endGeographicMapCellPosition is None:
             return self.basicArrayListUtil.getImmutableInstance()
-        if startGeographicMapCellPosition == endGeographicMapCellPosition:
+        if startGeographicMapCellPosition is endGeographicMapCellPosition:
             if self.ownerLayer.shouldHandleStartSameAsEnd():
                 return self.basicArrayListUtil.getImmutableInstance()
             else:
@@ -139,8 +140,8 @@ class Waypoint(*java_bases(WaypointBase, BuildingEventListenerInterface)):
         customMapGenerator: \CustomMapGenerator = raceTrackGeographicMap.getCustomMapGenerator()
         customMapGenerator.copyMapIntoCustomMap()
         customMapArray: list[list[\int]] = customMapGenerator.getCustomMapArray()
-        customMapArray[startGeographicMapCellPosition.getRow()][startGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getStartType()
-        customMapArray[endGeographicMapCellPosition.getRow()][endGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getEndType()
+        customMapArray[startGeographicMapCellPosition.getRow()].__setitem__(startGeographicMapCellPosition.getColumn(), raceTrackGeographicMapCellTypeFactory.getStartType())
+        customMapArray[endGeographicMapCellPosition.getRow()].__setitem__(endGeographicMapCellPosition.getColumn(), raceTrackGeographicMapCellTypeFactory.getEndType())
         pathFindingInfo: \PathFindingInfo = PathFindingInfoFactory.getInstance().getInstancePathFindingInfo(raceTrackGeographicMap, customMapArray)
         list_: \BasicArrayList = PathGenerator.getInstance().getInstanceNoCache(geographicMapInterface, pathFindingInfo, 2)
         if list_.size() < 1:
@@ -163,10 +164,10 @@ class Waypoint(*java_bases(WaypointBase, BuildingEventListenerInterface)):
 
     def clearPaths(self) -> None:
         columnIndex = len(self.paths)
-        while (columnIndex := columnIndex - 1) >= 0:
+        while (columnIndex := columnIndex - 1 if columnIndex > -1073741823 else (columnIndex - 1 if columnIndex != -2147483648 else 2147483647)) >= 0:
             rowIndex = len(self.paths)
-            while (rowIndex := rowIndex - 1) >= 0:
-                self.paths[columnIndex][rowIndex] = self.basicArrayListUtil.getImmutableInstance()
+            while (rowIndex := rowIndex - 1 if rowIndex > -1073741823 else (rowIndex - 1 if rowIndex != -2147483648 else 2147483647)) >= 0:
+                self.paths[columnIndex].__setitem__(rowIndex, self.basicArrayListUtil.getImmutableInstance())
 
 
     def reset(self) -> None:

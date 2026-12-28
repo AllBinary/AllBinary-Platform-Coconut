@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.input.automation.AbstractInputRobot import AbstractInputRobot
 from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
@@ -54,23 +55,23 @@ class NullInputRobot(*java_bases(AbstractInputRobot, InputRobotInterface)):
 
 
     def keyPress(self, keycode: int) -> None:
-        self.logUtil.putF("KeyCode: " + \str(keycode), self, "keyPress")
+        self.logUtil.putF("KeyCode: " + java_str(keycode), self, "keyPress")
 
 
     def keyRelease(self, keycode: int) -> None:
-        self.logUtil.putF("KeyCode: " + \str(keycode), self, "keyRelease")
+        self.logUtil.putF("KeyCode: " + java_str(keycode), self, "keyRelease")
 
 
     def mouseMove_j2(self, x: int, y: int) -> None:
-        self.logUtil.putF("X: " + \str(x) + " Y: " + \str(y), self, "mouseMove")
+        self.logUtil.putF("X: " + java_str(x) + " Y: " + java_str(y), self, "mouseMove")
 
 
     def mousePress(self, buttons: int) -> None:
-        self.logUtil.putF("Buttons: " + \str(buttons), self, "mousePress")
+        self.logUtil.putF("Buttons: " + java_str(buttons), self, "mousePress")
 
 
     def mouseRelease(self, buttons: int) -> None:
-        self.logUtil.putF("Buttons: " + \str(buttons), self, "mouseRelease")
+        self.logUtil.putF("Buttons: " + java_str(buttons), self, "mouseRelease")
 
 
     def createScreenCapture(self, screenRect: \Rectangle) -> \BufferedImage:

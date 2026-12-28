@@ -18,6 +18,8 @@ from __future__ import annotations
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.input.motion.gesture.observer.BaseMotionGestureEventListener import BaseMotionGestureEventListener
 from org.allbinary.game.input.RTSPlayerGameInput import RTSPlayerGameInput
@@ -110,14 +112,14 @@ class HumanRTSPlayerGameInput(*java_bases(RTSPlayerGameInput, BaseMotionGestureE
         from org.allbinary.input.motion.gesture.MotionGestureInput import MotionGestureInput
         from org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
         from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        motionGestureEvent: \MotionGestureEvent = self.getMotionGestureInputList().get(self.getMotionGestureInputList().size() - 1)
+        motionGestureEvent: \MotionGestureEvent = self.getMotionGestureInputList().get((_jw if (_jw := self.getMotionGestureInputList().size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         motionGestureInput: \MotionGestureInput = motionGestureEvent.getMotionGesture()
         rtsFormInput: \RTSFormInput = self.getSelectedRtsFormInput()
-        if motionGestureInput == self.PRESSED:
+        if motionGestureInput is self.PRESSED:
             point: \GPoint = motionGestureEvent.getCurrentPoint()
             if self.getRtsPlayerLayerInterface().getCurrentScrollSelectionForm().isInForm(point):
                 self.isDragging = rtsFormInput.processSticky(self.getSelectedRtsLayer(), self.getRtsPlayerLayerInterface(), layerManager, point)
-        elif motionGestureInput == self.RELEASED:
+        elif motionGestureInput is self.RELEASED:
             point: \GPoint = motionGestureEvent.getCurrentPoint()
             if self.getRtsPlayerLayerInterface().getCurrentScrollSelectionForm().isInForm(point):
                 rtsFormInput.processAtPoint(self.getSelectedRtsLayer(), self.getRtsPlayerLayerInterface(), layerManager, point)
@@ -165,7 +167,7 @@ class HumanRTSPlayerGameInput(*java_bases(RTSPlayerGameInput, BaseMotionGestureE
         stringBuffer.appendint(rectY2)
         self.logUtil.putF(\str(stringBuffer), self, self.METHOD)
         rtsLayer: \RTSLayer = None
-        for index in range(rtsLayerList.size() - 1, 0 - 1, -1):
+        for index in range((_jw if (_jw := rtsLayerList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             rtsLayer = rtsLayerList.get(index)
             stringBuffer.delete(0, stringBuffer.length())
             viewPosition: \ViewPositionBase = rtsLayer.getViewPosition()
@@ -182,9 +184,9 @@ class HumanRTSPlayerGameInput(*java_bases(RTSPlayerGameInput, BaseMotionGestureE
                 rtsLayer.select()
                 self.getSelectedBuildingPlayerGameInput().addSelectedRTSLayer(rtsLayer)
         gameLayer: \CollidableDestroyableDamageableLayer = self.getSelectedBuildingPlayerGameInput().getLastSelectedRtsLayer()
-        if gameLayer != \CollidableDestroyableDamageableLayer.getNullInstance():
+        if gameLayer is not \CollidableDestroyableDamageableLayer.getNullInstance():
             lastRTSLayer: \RTSLayer = gameLayer
-            if lastRTSLayer.getScrollSelectionForm() != \ScrollSelectionForm.getNullScrollSelectionForm():
+            if lastRTSLayer.getScrollSelectionForm() is not \ScrollSelectionForm.getNullScrollSelectionForm():
                 self.updateForm(lastRTSLayer.getScrollSelectionForm(), lastRTSLayer.getRTSFormInput())
                 self.setSelectedRtsLayer(lastRTSLayer)
         self.updatePaintable()
@@ -197,14 +199,14 @@ class HumanRTSPlayerGameInput(*java_bases(RTSPlayerGameInput, BaseMotionGestureE
         from org.allbinary.input.motion.gesture.MotionGestureInput import \MotionGestureInput
         from org.allbinary.input.motion.gesture.observer.MotionGestureEvent import \MotionGestureEvent
         from org.allbinary.layer.AllBinaryLayerManager import \AllBinaryLayerManager
-        for index in range(self.getMotionGestureInputList().size() - 1, 0 - 1, -1):
+        for index in range((_jw if (_jw := self.getMotionGestureInputList().size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             motionGestureEvent: \MotionGestureEvent = self.getMotionGestureInputList().get(index)
             motionGestureInput: \MotionGestureInput = motionGestureEvent.getMotionGesture()
             point: \GPoint = motionGestureEvent.getCurrentPoint()
-            if motionGestureInput == self.touchMotionGestureFactory.PRESSED:
+            if motionGestureInput is self.touchMotionGestureFactory.PRESSED:
                 self.startPoint = point
                 self.endPoint = point
-            elif motionGestureInput == self.touchMotionGestureFactory.RELEASED:
+            elif motionGestureInput is self.touchMotionGestureFactory.RELEASED:
                 self.endPoint = point
                 self.makeSelection()
                 self.startPoint = PointFactory.getInstance().ZERO_ZERO
@@ -243,7 +245,7 @@ class HumanRTSPlayerGameInput(*java_bases(RTSPlayerGameInput, BaseMotionGestureE
         from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import \CollidableDestroyableDamageableLayer
         from org.allbinary.graphics.form.ScrollSelectionForm import \ScrollSelectionForm
         scrollSelectionForm: \ScrollSelectionForm = rtsLayer.getScrollSelectionForm()
-        if scrollSelectionForm != \ScrollSelectionForm.getNullScrollSelectionForm() and self.getRtsPlayerLayerInterface().getGroupInterface()[0] == rtsLayer.getGroupInterface()[0]:
+        if scrollSelectionForm is not \ScrollSelectionForm.getNullScrollSelectionForm() and self.getRtsPlayerLayerInterface().getGroupInterface()[0] == rtsLayer.getGroupInterface()[0]:
             self.updateForm(scrollSelectionForm, rtsLayer.getRTSFormInput())
             self.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(\CollidableDestroyableDamageableLayer.getNullInstance())
             self.setSelectedRtsLayer(rtsLayer)
@@ -273,17 +275,17 @@ class HumanRTSPlayerGameInput(*java_bases(RTSPlayerGameInput, BaseMotionGestureE
         from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import \CollidableDestroyableDamageableLayer
         from org.allbinary.media.audio.ErrorSound import ErrorSound
         from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        if rtSLayer != \CollidableDestroyableDamageableLayer.getNullInstance() and self.getRtsPlayerLayerInterface().getGroupInterface()[0] != rtSLayer.getGroupInterface()[0]:
+        if rtSLayer is not \CollidableDestroyableDamageableLayer.getNullInstance() and self.getRtsPlayerLayerInterface().getGroupInterface()[0] != rtSLayer.getGroupInterface()[0]:
             self.getRtsPlayerLayerInterface().add(ErrorSound.getInstance())
             GameNotificationEventHandler.getInstance().fireEvent(self.notYoursGameNotificationEvent)
             return
         gameCanvas: \AllBinaryGameCanvas = self.getGameCanvas()
-        if rtSLayer != \CollidableDestroyableDamageableLayer.getNullInstance():
+        if rtSLayer is not \CollidableDestroyableDamageableLayer.getNullInstance():
             self.getRtsPlayerLayerInterface().add(SelectBuildingSound.getInstance())
             rtsLayer: \RTSLayer = rtSLayer
             rtsLayer.select()
             self.updateFormForLayer(rtsLayer)
-            if gameCanvas.getGameState() == self.gameStateFactory.PLAYING_GAME_STATE:
+            if gameCanvas.getGameState() is self.gameStateFactory.PLAYING_GAME_STATE:
                 if java_predicate(rtsLayer, "isSelfUpgradeable"):
                     gameCanvas.updateCurrentTouchInputFactory(RTSTouchButtonsBuilder())
                 else:
@@ -298,7 +300,7 @@ class HumanRTSPlayerGameInput(*java_bases(RTSPlayerGameInput, BaseMotionGestureE
             self.getRtsPlayerLayerInterface().setCurrentScrollSelectionForm(self.getRtsPlayerLayerInterface().getBuildingScrollSelectionForm())
             self.setSelectedRtsFormInput(self.getRtsPlayerLayerInterface().getRTSFormInput())
             self.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(\CollidableDestroyableDamageableLayer.getNullInstance())
-            if gameCanvas.getGameState() == self.gameStateFactory.PLAYING_GAME_STATE:
+            if gameCanvas.getGameState() is self.gameStateFactory.PLAYING_GAME_STATE:
                 gameCanvas.updateCurrentTouchInputFactory(NoBuildingSelectedTouchButtonsBuilder())
             else:
                 endLevelNoBuildingSelectedTouchButtonsBuilder: \EndLevelNoBuildingSelectedTouchButtonsBuilder = \EndLevelNoBuildingSelectedTouchButtonsBuilder()
@@ -335,7 +337,7 @@ class HumanRTSPlayerGameInput(*java_bases(RTSPlayerGameInput, BaseMotionGestureE
         from org.allbinary.graphics.PointFactory import \PointFactory
         from org.allbinary.graphics.color.BasicColorFactory import \BasicColorFactory
         java_super_call(super(), "paint", \graphics)
-        if self.startPoint != PointFactory.getInstance().ZERO_ZERO and self.endPoint != PointFactory.getInstance().ZERO_ZERO:
+        if self.startPoint is not PointFactory.getInstance().ZERO_ZERO and self.endPoint is not PointFactory.getInstance().ZERO_ZERO:
             \graphics.setColor(\int(\BasicColorFactory.getInstance().RED))
             rectX1: \int = self.startPoint.getX()
             rectY1: \int = self.startPoint.getY()
@@ -347,7 +349,7 @@ class HumanRTSPlayerGameInput(*java_bases(RTSPlayerGameInput, BaseMotionGestureE
             if rectY1 > rectY2:
                 rectY2 = rectY1
                 rectY1 = self.endPoint.getY()
-            \graphics.drawRect(rectX1, rectY1, rectX2 - rectX1, rectY2 - rectY1)
+            \graphics.drawRect(rectX1, rectY1, (_jw if (_jw := rectX2 - rectX1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := rectY2 - rectY1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 
     def onMotionGestureEvent(self, motionGestureEvent: \MotionGestureEvent) -> None:

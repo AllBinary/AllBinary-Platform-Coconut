@@ -15,7 +15,10 @@
 
 from __future__ import annotations
 
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 import threading
 from org.allbinary.game.score.remote.RemoteHighScoresSubmissionProcessorInterface import RemoteHighScoresSubmissionProcessorInterface
 
@@ -27,6 +30,8 @@ class RemoteHighScoresSubmissionProcessor(RemoteHighScoresSubmissionProcessorInt
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
         from org.allbinary.logic.system.security.crypt.jcehelper.NoCrypt import NoCrypt
         from org.allbinary.string.CommonStrings import CommonStrings
+        from org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject: \SynchObject = \SynchObject()
         self.logUtil: \LogUtil = \LogUtil.getInstance()
         self.commonStrings: \CommonStrings = \CommonStrings.getInstance()
         self.noCrypt: \NoCrypt = \NoCrypt()
@@ -37,10 +42,6 @@ class RemoteHighScoresSubmissionProcessor(RemoteHighScoresSubmissionProcessorInt
 
 
     def process(self, remoteHighScores: \RemoteHighScores, abeClientInformation: \AbeClientInformationInterface, highScore: \HighScore) -> None:
-        with self._lock:
-            return \__class__.__dict__["_process_unlocked"].__get__(self, \__class__)(remoteHighScores, abeClientInformation, highScore)
-
-    def _process_unlocked(self, remoteHighScores: \RemoteHighScores, abeClientInformation: \AbeClientInformationInterface, highScore: \HighScore) -> None:
         from org.allbinary.game.score.remote.RemoteHighScoresData import RemoteHighScoresData
         from org.allbinary.game.score.remote.RemoteHighScoresData import \RemoteHighScoresData
         from org.allbinary.game.score.remote.RemoteHighScoresData import \RemoteHighScoresData
@@ -55,24 +56,25 @@ class RemoteHighScoresSubmissionProcessor(RemoteHighScoresSubmissionProcessorInt
         from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         from org.allbinary.util.ABHashtable import ABHashtable
         from org.allbinary.util.HashtableUtil import HashtableUtil
-        try:
-            self.logUtil.putF("Begin Remote HighScores Submission", self, self.commonStrings.PROCESS)
-            gameInfoData: \GameInfoData = \GameInfoData.getInstance()
-            hashtable: \ABHashtable[object, object] = abeClientInformation.toHashtable()
-            HashtableUtil.getInstance().putAll(highScore.getGameInfo().toHashtable(), hashtable)
-            hashtable.put(RemoteHighScoresData.getInstance().CUSTOMER_USER_NAME, "None")
-            hashtable.put(RemoteHighScoresData.getInstance().DISPLAY_NAME, highScore.getName())
-            hashtable.put(gameInfoData.SOFTWARE_INFORMATION, str(remoteHighScores.getSoftwareInformation()))
-            hashtable.put(remoteHighScores.ASCENDING, str(remoteHighScores.getAscending()))
-            displayInfoSingleton: \DisplayInfoSingleton = \DisplayInfoSingleton.getInstance()
-            hashtable.put(displayInfoSingleton.ORIENTATION, BooleanFactory.getInstance().toStringb(java_predicate(displayInfoSingleton, "isPortrait")))
-            hashtable.put(RemoteHighScoresData.getInstance().GAME_CONFIGURATION, str(GameConfigurationCentral.getInstance()))
-            hashtable.put(RemoteHighScoresData.getInstance().SCORE, str(highScore.getScore()))
-            if XmlRpcAbeClient.isOnline:
-                resultHashtable: \ABHashtable[object, object] = XmlRpcRemoteHighScoresClient(abeClientInformation, "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process").get(hashtable, self.noCrypt)
-                remoteHighScores.update(resultHashtable)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
+        with java_monitor(self.lockObject):
+            try:
+                self.logUtil.putF("Begin Remote HighScores Submission", self, self.commonStrings.PROCESS)
+                gameInfoData: \GameInfoData = \GameInfoData.getInstance()
+                hashtable: \ABHashtable[object, object] = abeClientInformation.toHashtable()
+                HashtableUtil.getInstance().putAll(highScore.getGameInfo().toHashtable(), hashtable)
+                hashtable.put(RemoteHighScoresData.getInstance().CUSTOMER_USER_NAME, "None")
+                hashtable.put(RemoteHighScoresData.getInstance().DISPLAY_NAME, highScore.getName())
+                hashtable.put(gameInfoData.SOFTWARE_INFORMATION, str(remoteHighScores.getSoftwareInformation()))
+                hashtable.put(remoteHighScores.ASCENDING, str(remoteHighScores.getAscending()))
+                displayInfoSingleton: \DisplayInfoSingleton = \DisplayInfoSingleton.getInstance()
+                hashtable.put(displayInfoSingleton.ORIENTATION, BooleanFactory.getInstance().toStringb(java_predicate(displayInfoSingleton, "isPortrait")))
+                hashtable.put(RemoteHighScoresData.getInstance().GAME_CONFIGURATION, str(GameConfigurationCentral.getInstance()))
+                hashtable.put(RemoteHighScoresData.getInstance().SCORE, str(highScore.getScore()))
+                if XmlRpcAbeClient.isOnline:
+                    resultHashtable: \ABHashtable[object, object] = XmlRpcRemoteHighScoresClient(abeClientInformation, "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process").get(hashtable, self.noCrypt)
+                    remoteHighScores.update(resultHashtable)
+            except Exception as e:
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
 # from org.allbinary.game.GameInfoData import GameInfoData
 # from org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
 # from org.allbinary.game.score.HighScore import HighScore
@@ -83,6 +85,7 @@ class RemoteHighScoresSubmissionProcessor(RemoteHighScoresSubmissionProcessorInt
 # from org.allbinary.logic.system.security.crypt.jcehelper.NoCrypt import NoCrypt
 # from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
 # from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.thread.SynchObject import SynchObject
 # from org.allbinary.util.ABHashtable import ABHashtable
 # from org.allbinary.util.HashtableUtil import HashtableUtil
 

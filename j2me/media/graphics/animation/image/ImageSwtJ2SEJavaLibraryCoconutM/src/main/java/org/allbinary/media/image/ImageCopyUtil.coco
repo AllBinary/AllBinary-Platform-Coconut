@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -124,7 +126,7 @@ class ImageCopyUtil:
             if originalMutableImage.getImage() is not None:
                 imageData2: \ImageData = originalMutableImage.image.getImageData()
                 imageData: \ImageData = imageData2.scaledTo(width, height)
-                \image = \SwtMutableImage(SwtDeviceComponent.createImage(imageData))
+                \image = \SwtMutableImage(getattr(SwtDeviceComponent, "createImage_j1_2", SwtDeviceComponent.createImage)(imageData))
             else:
                 \image = \SwtMutableImage(originalMutableImage.getName(), PostLoadSwtMutableImageProcessor(originalMutableImage))
         else:
@@ -133,7 +135,7 @@ class ImageCopyUtil:
                 imageData2: \ImageData = originalImmutableImage.image.getImageData()
                 if width > 0 and height > 0:
                     imageData: \ImageData = imageData2.scaledTo(width, height)
-                    \image = \SwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData))
+                    \image = \SwtImmutableImage(originalImage.getName(), getattr(SwtDeviceComponent, "createImage_j1_2", SwtDeviceComponent.createImage)(imageData))
                 else:
                     self.logUtil.putF(self.UNABLE, self, self.commonStrings.CONSTRUCTOR)
                     \image = \SwtImmutableImage(originalImmutableImage.getName(), PostLoadSwtImmutableImageProcessor(originalImmutableImage))
@@ -174,39 +176,35 @@ class ImageCopyUtil:
                 openGLESImageProperties: \OpenGLESImageProperties = openGLESImage.openGLESImageProperties
                 openGLWidth: \int = openGLESImage.openGLBitmap.getWidth()
                 openGLHeight: \int = openGLESImage.openGLBitmap.getHeight()
-                openGLESImageProperties.scaleX2 = ((float(width)) / float(openGLWidth))
-                openGLESImageProperties.scaleX = openGLESImageProperties.scaleX2
-                openGLESImageProperties.scaleY2 = ((float(height)) / float(openGLHeight))
-                openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2
+                setattr(openGLESImageProperties, "scaleX", (setattr(openGLESImageProperties, "scaleX2", (_jv1 := (((float(width)) / float(openGLWidth) if float(openGLWidth) else java_fdiv((float(width)), float(openGLWidth)))))) or _jv1))
+                setattr(openGLESImageProperties, "scaleY", (setattr(openGLESImageProperties, "scaleY2", (_jv1 := (((float(height)) / float(openGLHeight) if float(openGLHeight) else java_fdiv((float(height)), float(openGLHeight)))))) or _jv1))
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75
                 if originalImage.getHeight() % 2 != 0:
-                    openGLESImageProperties.scaleX2 += 1.0 / float(openGLWidth)
-                    openGLESImageProperties.scaleY2 += 1.0 / float(openGLHeight)
+                    openGLESImageProperties.scaleX2 += (1.0 / float(openGLWidth) if float(openGLWidth) else java_fdiv(1.0, float(openGLWidth)))
+                    openGLESImageProperties.scaleY2 += (1.0 / float(openGLHeight) if float(openGLHeight) else java_fdiv(1.0, float(openGLHeight)))
                 \image = SwtOpenGLESImageBridge.asImage(openGLESImage)
             else:
                 \image = originalImage
                 openGLESImage: \OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(SwtOpenGLESImageBridge.addImage(self.openGLUtil, \image))
                 openGLESImageProperties: \OpenGLESImageProperties = openGLESImage.openGLESImageProperties
-                openGLESImageProperties.scaleX2 = float(((float(width)) / openGLESImage.getWidth()))
-                openGLESImageProperties.scaleX = openGLESImageProperties.scaleX2
-                openGLESImageProperties.scaleY2 = float(((float(height)) / openGLESImage.getHeight()))
-                openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2
-                if \image.getName().startsWith(self.INFORMATION):
+                setattr(openGLESImageProperties, "scaleX", (setattr(openGLESImageProperties, "scaleX2", (_jv1 := float((java_fdiv((float(width)), openGLESImage.getWidth()))))) or _jv1))
+                setattr(openGLESImageProperties, "scaleY", (setattr(openGLESImageProperties, "scaleY2", (_jv1 := float((java_fdiv((float(height)), openGLESImage.getHeight()))))) or _jv1))
+                if \image.getName().startswith(self.INFORMATION):
                     openGLESImage.openGLESImageTranslate = \OpenGLESDeviceImageTranslate()
                     openGLESDeviceImageTranslate: \OpenGLESDeviceImageTranslate = openGLESImage.openGLESImageTranslate
-                    openGLESDeviceImageTranslate.translateX = java_divide(displayInfoSingleton.getLastWidth() / 1.4, openGLESImageProperties.scaleX)
-                    openGLESDeviceImageTranslate.translateY = java_divide(java_divide(displayInfoSingleton.getLastHeight(), 4), openGLESImageProperties.scaleY)
+                    openGLESDeviceImageTranslate.translateX = java_fdiv(java_fdiv(displayInfoSingleton.getLastWidth(), 1.4), openGLESImageProperties.scaleX)
+                    openGLESDeviceImageTranslate.translateY = java_fdiv(java_divide(displayInfoSingleton.getLastHeight(), 4), openGLESImageProperties.scaleY)
                     openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.25
                     openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.25
                 else:
                     openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75
                     openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75
-                    if \image.getName().startsWith(self.LEADERBOARD):
+                    if \image.getName().startswith(self.LEADERBOARD):
                         openGLESImage.openGLESImageTranslate = \OpenGLESDeviceImageTranslate()
                         openGLESDeviceImageTranslate: \OpenGLESDeviceImageTranslate = openGLESImage.openGLESImageTranslate
-                        openGLESDeviceImageTranslate.translateX = java_divide(java_divide(-displayInfoSingleton.getLastWidth(), 40), openGLESImageProperties.scaleX)
-                    if \image.getName().startsWith(self.LEADERBOARD):
+                        openGLESDeviceImageTranslate.translateX = java_fdiv(java_divide(-displayInfoSingleton.getLastWidth(), 40), openGLESImageProperties.scaleX)
+                    if \image.getName().startswith(self.LEADERBOARD):
                         pass
                     else:
                         openGLESImageProperties.scaleX = 1.0
@@ -218,7 +216,7 @@ class ImageCopyUtil:
                 if originalMutableImage.getImage() is not None:
                     imageData2: \ImageData = originalMutableImage.image.getImageData()
                     imageData: \ImageData = imageData2.scaledTo(width, height)
-                    \image = \SwtMutableImage(SwtDeviceComponent.createImage(imageData))
+                    \image = \SwtMutableImage(getattr(SwtDeviceComponent, "createImage_j1_2", SwtDeviceComponent.createImage)(imageData))
                 else:
                     \image = \SwtMutableImage(originalMutableImage.getName(), PostLoadSwtMutableImageProcessor(originalMutableImage))
             else:
@@ -226,7 +224,7 @@ class ImageCopyUtil:
                 if originalImmutableImage.getImage() is not None:
                     imageData2: \ImageData = originalImmutableImage.image.getImageData()
                     imageData: \ImageData = imageData2.scaledTo(width, height)
-                    \image = \SwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData))
+                    \image = \SwtImmutableImage(originalImage.getName(), getattr(SwtDeviceComponent, "createImage_j1_2", SwtDeviceComponent.createImage)(imageData))
                 else:
                     \image = \SwtImmutableImage(originalImmutableImage.getName(), PostLoadSwtImmutableImageProcessor(originalImmutableImage))
             \image = SwtOpenGLESImageBridge.addImage(self.openGLUtil, \image)
@@ -260,11 +258,11 @@ class ImageCopyUtil:
             width: \int = originalImage.getWidth()
             height: \int = originalImage.getHeight()
             for i in range(0, height):
-                originalImageData.getPixels(0, i, width, originalPixelArray, (i * width))
+                getattr(originalImageData, "getPixels_j5_2", originalImageData.getPixels)(0, i, width, originalPixelArray, ((_jw if (_jw := i * width) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
             for index in range(halfWidthDelta, width):
                 for index2 in range(halfHeightDelta, height):
                     newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)]
-            (mutableImage2.getImage()).getImageData().setPixels(0, 0, \image.getWidth(), newPixelArray, 0)
+            (( _jvr) => getattr(_jvr, "setPixels_j5_2", _jvr.setPixels) if \type(_jvr).__name__ == "ImageData" else _jvr.setPixels)((mutableImage2.getImage()).getImageData())(0, 0, \image.getWidth(), newPixelArray, 0)
             return \image
         else:
             originalImmutableImage: \SwtImmutableImage = \image
@@ -276,11 +274,11 @@ class ImageCopyUtil:
             width: \int = originalImage.getWidth()
             height: \int = originalImage.getHeight()
             for i in range(0, height):
-                originalImageData.getPixels(0, i, width, originalPixelArray, (i * width))
+                getattr(originalImageData, "getPixels_j5_2", originalImageData.getPixels)(0, i, width, originalPixelArray, ((_jw if (_jw := i * width) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
             for index in range(halfWidthDelta, width):
                 for index2 in range(halfHeightDelta, height):
                     newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)]
-            (originalImmutableImage.getImage()).getImageData().setPixels(0, 0, \image.getWidth(), newPixelArray, 0)
+            (( _jvr) => getattr(_jvr, "setPixels_j5_2", _jvr.setPixels) if \type(_jvr).__name__ == "ImageData" else _jvr.setPixels)((originalImmutableImage.getImage()).getImageData())(0, 0, \image.getWidth(), newPixelArray, 0)
             return \image
 # from javax.microedition.lcdui.Image import Image
 # from org.allbinary.game.configuration.feature.Features import Features

@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from org.allbinary.osgi.OSGIServiceVisitorInterface import OSGIServiceVisitorInterface
 
 
@@ -34,7 +35,7 @@ class InputAutomationRobotOSGIServiceVisitor(OSGIServiceVisitorInterface):
     # Java overloaded method with the same parameter count: Python keeps the last definition
     def visit_j1_1(self, anyType: object) -> object:
         from org.allbinary.osgi.OSGIServiceInterface import OSGIServiceInterface
-        return self.visit(anyType)
+        return (getattr(self, "visit_j1_2", self.visit) if \type(self).__name__ == "InputAutomationRobotOSGIServiceVisitor" else self.visit)(anyType)
 
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
@@ -48,7 +49,7 @@ class InputAutomationRobotOSGIServiceVisitor(OSGIServiceVisitorInterface):
             inputAutomationRobotServiceInterface: \InputAutomationRobotServiceInterface = osgiServiceInterface
             inputRobotInterfaceArray: list[\InputRobotInterface] = inputAutomationRobotServiceInterface.getInputRobotInterfaceArray()
             for index in range(0, len(inputRobotInterfaceArray)):
-                self.logUtil.putF("Adding: " + inputRobotInterfaceArray[index].getName(), self, "visit")
+                self.logUtil.putF("Adding: " + (_js if (_js := inputRobotInterfaceArray[index].getName()) is not None else "null"), self, "visit")
                 InputRobotFactory.getInstance().add(inputRobotInterfaceArray[index])
             return True
         except Exception as e:
@@ -56,10 +57,10 @@ class InputAutomationRobotOSGIServiceVisitor(OSGIServiceVisitorInterface):
             return False
 
     def visit(self, *args):
-        if len(args) == 1 and True:
-            return \__class__.__dict__["visit_j1_1"].__get__(self, \__class__)(*args)
-        if len(args) == 1:
+        if len(args) == 1 and True and (args[0] is None or any(base.__name__ == "OSGIServiceInterface" for base in \type(args[0]).__mro__)):
             return \__class__.__dict__["visit_j1_2"].__get__(self, \__class__)(*args)
+        if len(args) == 1:
+            return \__class__.__dict__["visit_j1_1"].__get__(self, \__class__)(*args)
         implementation = \__class__.__dict__.get("visit_j" + str(len(args)))
         if implementation is not None: return implementation.__get__(self, \__class__)(*args)
         return super().visit(*args)

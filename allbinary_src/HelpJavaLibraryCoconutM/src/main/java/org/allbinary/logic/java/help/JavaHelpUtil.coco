@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -47,7 +48,7 @@ class JavaHelpUtil:
         try:
             helpSetURI: \URI = File(filePath).toURI()
             helpSetURL: \URL = helpSetURI.toURL()
-            return self.getHelpSet(helpSetURL)
+            return (getattr(self, "getHelpSet_j1_2", self.getHelpSet) if \type(self).__name__ == "JavaHelpUtil" else self.getHelpSet)(helpSetURL)
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, JavaHelpUtil.getInstance(), "set", e)
             return None
@@ -77,7 +78,7 @@ class JavaHelpUtil:
             helpBroker: \HelpBroker = helpSet.createHelpBroker()
             helpBroker.setLocation(self.point)
             helpBroker.setSize(self.dimension)
-            DisplayHelpFromSource(helpBroker).actionPerformed(self.contextSensitiveHelpActionEvent)
+            CSH.DisplayHelpFromSource(helpBroker).actionPerformed(self.contextSensitiveHelpActionEvent)
             self.logUtil.putF("CSH Action", JavaHelpUtil.getInstance(), "show")
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, JavaHelpUtil.getInstance(), "show", e)
@@ -87,7 +88,7 @@ class JavaHelpUtil:
     def main(args: list[str]) -> None:
         try:
             javaHelpUtil: \JavaHelpUtil = JavaHelpUtil.getInstance()
-            javaHelpUtil.show(javaHelpUtil.getHelpSet("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"))
+            javaHelpUtil.show((getattr(javaHelpUtil, "getHelpSet_j1_1", javaHelpUtil.getHelpSet) if \type(javaHelpUtil).__name__ == "JavaHelpUtil" else javaHelpUtil.getHelpSet)("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"))
         except Exception as e:
             pass
 # from java.awt.Point import Point

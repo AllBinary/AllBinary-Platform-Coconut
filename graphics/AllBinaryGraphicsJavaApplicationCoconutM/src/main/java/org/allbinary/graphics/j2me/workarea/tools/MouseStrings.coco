@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -28,11 +29,11 @@ class MouseStrings:
         self.MOUSE_CLICKED: \str = "mouseClicked"
         self.MOUSE_DRAGGED: \str = "mouseDragged"
         self.MOUSE_MOVED: \str = "mouseMoved"
-        self.MOUSE_PRESSED_LABEL: \str = "MousePressed" + \str(CommonSeps.getInstance().COLON_SEP)
-        self.MOUSE_RELEASED_LABEL: \str = "MouseReleased" + \str(CommonSeps.getInstance().COLON_SEP)
-        self.MOUSE_CLICKED_LABEL: \str = "MouseClicked" + \str(CommonSeps.getInstance().COLON_SEP)
-        self.MOUSE_DRAGGED_LABEL: \str = "MouseDragged" + \str(CommonSeps.getInstance().COLON_SEP)
-        self.MOUSE_MOVED_LABEL: \str = "MouseMoved" + \str(CommonSeps.getInstance().COLON_SEP)
+        self.MOUSE_PRESSED_LABEL: \str = "MousePressed" + java_str(CommonSeps.getInstance().COLON_SEP)
+        self.MOUSE_RELEASED_LABEL: \str = "MouseReleased" + java_str(CommonSeps.getInstance().COLON_SEP)
+        self.MOUSE_CLICKED_LABEL: \str = "MouseClicked" + java_str(CommonSeps.getInstance().COLON_SEP)
+        self.MOUSE_DRAGGED_LABEL: \str = "MouseDragged" + java_str(CommonSeps.getInstance().COLON_SEP)
+        self.MOUSE_MOVED_LABEL: \str = "MouseMoved" + java_str(CommonSeps.getInstance().COLON_SEP)
 
     def __init__(self) -> None:
         \__class__._init_fields(self)

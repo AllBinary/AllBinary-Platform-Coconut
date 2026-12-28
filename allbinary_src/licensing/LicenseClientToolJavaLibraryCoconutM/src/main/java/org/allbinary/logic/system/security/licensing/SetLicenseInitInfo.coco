@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.System import System
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 import traceback
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -32,7 +33,7 @@ class SetLicenseInitInfo:
         from org.allbinary.business.init.LicenseInitInfoUtil import LicenseInitInfoUtil
         from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
         \__class__._init_fields(self)
-        \LicenseInitInfoUtil.getInstance().setFilePath(PrintLicenseInitInfo.PATH + PATH_GLOBALS.getInstance().INIT_PATH)
+        \LicenseInitInfoUtil.getInstance().setFilePath((PrintLicenseInitInfo.PATH if PrintLicenseInitInfo.PATH is not None else "null") + (_js if (_js := PATH_GLOBALS.getInstance().INIT_PATH) is not None else "null"))
         for index in range(1, len(options)):
             self.vector.add(options[index])
 
@@ -61,7 +62,7 @@ class SetLicenseInitInfo:
             licenseInitInfo: \LicenseInitInfo = self.getLicenseInitInfo()
             print("License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php")
             licenseInitInfo.clearServers()
-            \file: \File = \File(str(PrintLicenseInitInfo.PATH) + "licenseservers.txt")
+            \file: \File = \File((PrintLicenseInitInfo.PATH if PrintLicenseInitInfo.PATH is not None else "null") + "licenseservers.txt")
             reader: \FileReader = \FileReader(\file)
             lineNumberReader: \LineNumberReader = LineNumberReader(reader)
             while lineNumberReader.ready():
@@ -69,7 +70,7 @@ class SetLicenseInitInfo:
             \LicenseInitInfoUtil.getInstance().write(licenseInitInfo)
             \LicenseInitInfoUtil.getInstance().read()
         except Exception as e:
-            print("Error: " + str(e), end="")
+            print("Error: " + java_str(e), end="")
             traceback.print_exception(e)
 
 

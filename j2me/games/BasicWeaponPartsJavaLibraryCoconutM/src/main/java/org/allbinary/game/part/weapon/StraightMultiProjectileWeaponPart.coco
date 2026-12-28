@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from org.allbinary.game.part.weapon.BasicWeaponPart import BasicWeaponPart
 
 
@@ -76,16 +77,16 @@ class StraightMultiProjectileWeaponPart(BasicWeaponPart):
         cosine: \int = 0
         beamY: \int = 0
         weaponLayer: \WeaponLayer = None
-        increment: \int = \int(reducedWidth / (self.total - 1))
-        \next: \int = -halfWidth
+        increment: \int = java_idiv(reducedWidth, ((_jw if (_jw := self.total - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+        \next: \int = (_jw if (_jw := -halfWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         for index in range(0, self.total):
             sine = \int((\next * self.noDecimalTrigTable.sin(angle)))
-            beamX = \int((java_divide(sine, self.noDecimalTrigTable.SCALE)))
+            beamX = (_jw if (_jw := (java_ldiv(sine, self.noDecimalTrigTable.SCALE))) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             cosine = \int((\next * self.noDecimalTrigTable.cos(angle)))
-            beamY = -\int((java_divide(cosine, self.noDecimalTrigTable.SCALE)))
-            weaponLayer = self.weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, x + beamX, y + beamY, 0, angle, otherAngle, weaponProperties, scoreableInterface)
+            beamY = (_jw if (_jw := -(_jw if (_jw := (java_ldiv(cosine, self.noDecimalTrigTable.SCALE))) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            weaponLayer = self.weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, (_jw if (_jw := x + beamX) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := y + beamY) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, angle, otherAngle, weaponProperties, scoreableInterface)
             allbinaryLayerManager.append(weaponLayer)
-            \next += increment
+            \next = (_jw if (_jw := \next + increment) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 # from org.allbinary.animation.Animation import Animation
 # from org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
 # from org.allbinary.game.layer.weapon.WeaponLayer import WeaponLayer

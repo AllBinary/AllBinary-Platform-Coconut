@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -41,9 +42,9 @@ class ImagesRatioUtil:
         end: \int = totalImages
         if len(bufferedImageArray) < totalImages:
             end = len(bufferedImageArray)
-        ratio: \float = (\float(bufferedImageArray[0].getWidth()) / bufferedImageArray[0].getHeight())
+        ratio: \float = (java_fdiv(\float(bufferedImageArray[0].getWidth()), bufferedImageArray[0].getHeight()))
         for index in range(1, end):
-            if ratio != (\float(bufferedImageArray[index].getWidth()) / bufferedImageArray[index].getHeight()):
+            if ratio != (java_fdiv(\float(bufferedImageArray[index].getWidth()), bufferedImageArray[index].getHeight())):
                 return False
         return True
 
@@ -54,25 +55,25 @@ class ImagesRatioUtil:
         if len(bufferedImageArray) < totalImages:
             end = len(bufferedImageArray)
         for index in range(0, end):
-            ratio += (\float(bufferedImageArray[index].getWidth()) / bufferedImageArray[index].getHeight())
-        return (ratio / \float(end))
+            ratio += (java_fdiv(\float(bufferedImageArray[index].getWidth()), bufferedImageArray[index].getHeight()))
+        return ((ratio / \float(end) if \float(end) else java_fdiv(ratio, \float(end))))
 
 
     # throws Exception
     def fudge_j2(self, bufferedImage: \BufferedImage, ratio: \float) -> \BufferedImage:
         from org.allbinary.string.CommonLabels import CommonLabels
-        imageRatio: \float = (\float(bufferedImage.getWidth()) / bufferedImage.getHeight())
+        imageRatio: \float = (java_fdiv(\float(bufferedImage.getWidth()), bufferedImage.getHeight()))
         point: \Point = Point()
         newHeight: \int = bufferedImage.getHeight()
         newWidth: \int = bufferedImage.getWidth()
         if ratio > imageRatio:
-            newWidth = \int((\float(bufferedImage.getHeight()) * ratio))
+            newWidth = java_d2i((\float(bufferedImage.getHeight()) * ratio))
             point.x = java_divide((newWidth - bufferedImage.getWidth()), 2)
         else:
-            newHeight = \int((\float(bufferedImage.getWidth()) / ratio))
+            newHeight = java_d2i(((\float(bufferedImage.getWidth()) / ratio if ratio else java_fdiv(\float(bufferedImage.getWidth()), ratio))))
             point.y = java_divide((newHeight - bufferedImage.getHeight()), 2)
         commonLabels: \CommonLabels = \CommonLabels.getInstance()
-        self.logUtil.putF(str(commonLabels.WIDTH_LABEL + bufferedImage.getWidth()) + " newWidth: " + str(newWidth) + str(commonLabels.HEIGHT_LABEL) + str(bufferedImage.getHeight()) + " newHeight: " + str(newHeight) + " needed ratio: " + str((\float(newWidth) / \float(newHeight))), self, "fudge")
+        self.logUtil.putF((commonLabels.WIDTH_LABEL if commonLabels.WIDTH_LABEL is not None else "null") + java_str(bufferedImage.getWidth()) + " newWidth: " + str(newWidth) + (commonLabels.HEIGHT_LABEL if commonLabels.HEIGHT_LABEL is not None else "null") + java_str(bufferedImage.getHeight()) + " newHeight: " + str(newHeight) + " needed ratio: " + java_double_str(((\float(newWidth) / \float(newHeight) if \float(newHeight) else java_fdiv(\float(newWidth), \float(newHeight))))), self, "fudge")
         newBufferedImage: \BufferedImage = self.imageUtil.create(newWidth, newHeight)
         g: \Graphics2D = newBufferedImage.createGraphics()
         if point.x > 0:
@@ -81,14 +82,14 @@ class ImagesRatioUtil:
             self.logUtil.putF("Draw some columns to fill in gap", self, "fudge")
             for index in range(0, point.x):
                 g.drawImage(firstColumnBufferedImage, index, 0, None)
-                g.drawImage(lastColumnBufferedImage, newWidth - index, 0, None)
+                g.drawImage(lastColumnBufferedImage, (_jw if (_jw := newWidth - index) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, None)
         if point.y > 0:
             firstRowBufferedImage: \BufferedImage = bufferedImage.getSubimage(0, 0, bufferedImage.getWidth(), 1)
             lastRowBufferedImage: \BufferedImage = bufferedImage.getSubimage(0, bufferedImage.getHeight() - 1, bufferedImage.getWidth(), 1)
             self.logUtil.putF("Draw some rows to fill in gap", self, "fudge")
             for index in range(0, point.y):
                 g.drawImage(firstRowBufferedImage, 0, index, None)
-                g.drawImage(lastRowBufferedImage, 0, newHeight - index, None)
+                g.drawImage(lastRowBufferedImage, 0, (_jw if (_jw := newHeight - index) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), None)
         g.drawImage(bufferedImage, point.x, point.y, bufferedImage.getWidth(), bufferedImage.getHeight(), None)
         return newBufferedImage
 

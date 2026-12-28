@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -25,11 +27,11 @@ class FREEBLISKET_PATH_GLOBALS:
         from org.allbinary.logic.io.path.AbPathData import AbPathData
         if "INSTALLPATH" not in vars(self): self.INSTALLPATH: \str = None
         if "XSLPATH" not in vars(self): self.XSLPATH: \str = None
-        self.TEMPLATEPATH: \str = "template" + \str(AbPathData.getInstance().SEPARATOR)
-        self.STYLEPATH: \str = self.TEMPLATEPATH + "style" + \str(AbPathData.getInstance().SEPARATOR)
-        self.THEMEPATH: \str = self.STYLEPATH + "theme" + \str(AbPathData.getInstance().SEPARATOR)
-        self.DBINITPATH: \str = \str(PATH_GLOBALS.getInstance().INIT_PATH) + "db" + \str(AbPathData.getInstance().SEPARATOR)
-        self.LINEDATAPATH: \str = \str(PATH_GLOBALS.getInstance().INIT_PATH) + "lineData" + \str(AbPathData.getInstance().SEPARATOR)
+        self.TEMPLATEPATH: \str = "template" + java_str(AbPathData.getInstance().SEPARATOR)
+        self.STYLEPATH: \str = (self.TEMPLATEPATH if self.TEMPLATEPATH is not None else "null") + "style" + java_str(AbPathData.getInstance().SEPARATOR)
+        self.THEMEPATH: \str = (self.STYLEPATH if self.STYLEPATH is not None else "null") + "theme" + java_str(AbPathData.getInstance().SEPARATOR)
+        self.DBINITPATH: \str = java_str(PATH_GLOBALS.getInstance().INIT_PATH) + "db" + java_str(AbPathData.getInstance().SEPARATOR)
+        self.LINEDATAPATH: \str = java_str(PATH_GLOBALS.getInstance().INIT_PATH) + "lineData" + java_str(AbPathData.getInstance().SEPARATOR)
         if "CONFIGURATIONPATH" not in vars(self): self.CONFIGURATIONPATH: \str = None
         if "USERCONFIGURATIONPATH" not in vars(self): self.USERCONFIGURATIONPATH: \str = None
         if "CONTEXTCONFIGURATIONPATH" not in vars(self): self.CONTEXTCONFIGURATIONPATH: \str = None

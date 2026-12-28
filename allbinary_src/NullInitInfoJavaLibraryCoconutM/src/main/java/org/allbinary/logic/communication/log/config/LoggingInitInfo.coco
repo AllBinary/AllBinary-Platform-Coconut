@@ -15,11 +15,15 @@
 
 from __future__ import annotations
 
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 import threading
+from java.lang.JavaRuntimeStatic import lazy_static
 
 
 class LoggingInitInfo:
+    CLASS_LOCK_OBJECT: \object = None
     logConfigInfoList: \BasicArrayList = None
     hasRead: \bool = False
     _lock = threading.RLock()
@@ -32,54 +36,38 @@ class LoggingInitInfo:
     # throws Exception
     @staticmethod
     def write() -> None:
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._write_unlocked()
-
-    @staticmethod
-    def _write_unlocked() -> None:
-        try:
-            LoggingInitInfo.hasRead = False
-        except Exception as e:
-            raise e
+        with java_monitor(LoggingInitInfo.CLASS_LOCK_OBJECT):
+            try:
+                LoggingInitInfo.hasRead = False
+            except Exception as e:
+                raise e
 
 
     # throws Exception
     @staticmethod
     def read() -> None:
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._read_unlocked()
-
-    @staticmethod
-    def _read_unlocked() -> None:
-        try:
-            pass
-        except Exception as e:
-            raise e
+        with java_monitor(LoggingInitInfo.CLASS_LOCK_OBJECT):
+            try:
+                pass
+            except Exception as e:
+                raise e
 
 
     @staticmethod
     def setHasRead(value: \bool) -> None:
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._setHasRead_unlocked(value)
-
-    @staticmethod
-    def _setHasRead_unlocked(value: \bool) -> None:
-        LoggingInitInfo.hasRead = value
+        with java_monitor(LoggingInitInfo.CLASS_LOCK_OBJECT):
+            LoggingInitInfo.hasRead = value
 
 
     # throws Exception
     @staticmethod
     def updateIfNeeded() -> None:
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._updateIfNeeded_unlocked()
-
-    @staticmethod
-    def _updateIfNeeded_unlocked() -> None:
-        if not (LoggingInitInfo.hasRead):
-            LoggingInitInfo.read()
-            LoggingInitInfo.hasRead = True
-            if LoggingInitInfo.logConfigInfoList is None:
-                raise Exception("Read Failed")
+        with java_monitor(LoggingInitInfo.CLASS_LOCK_OBJECT):
+            if not (LoggingInitInfo.hasRead):
+                LoggingInitInfo.read()
+                LoggingInitInfo.hasRead = True
+                if LoggingInitInfo.logConfigInfoList is None:
+                    raise Exception("Read Failed")
 
 
     def isValid(self) -> \bool:
@@ -91,13 +79,9 @@ class LoggingInitInfo:
 
     @staticmethod
     def \set(logConfigInfoList: \BasicArrayList) -> None:
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._set_unlocked(logConfigInfoList)
-
-    @staticmethod
-    def _set_unlocked(logConfigInfoList: \BasicArrayList) -> None:
         from org.allbinary.util.BasicArrayList import BasicArrayList
-        LoggingInitInfo.logConfigInfoList = logConfigInfoList
+        with java_monitor(LoggingInitInfo.CLASS_LOCK_OBJECT):
+            LoggingInitInfo.logConfigInfoList = logConfigInfoList
 
 
     # throws Exception
@@ -139,4 +123,10 @@ class LoggingInitInfo:
         return self.toString()
 # from org.allbinary.util.BasicArrayList import BasicArrayList
 # from org.allbinary.util.BasicArrayListD import BasicArrayListD
+
+
+def _LoggingInitInfo_CLASS_LOCK_OBJECT() -> \object:
+    return \object()
+
+lazy_static(LoggingInitInfo, "CLASS_LOCK_OBJECT", _LoggingInitInfo_CLASS_LOCK_OBJECT)
 

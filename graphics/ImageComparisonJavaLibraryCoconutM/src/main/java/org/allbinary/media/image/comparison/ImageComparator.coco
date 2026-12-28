@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 import math  # NOQA
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int  # NOQA
 
 
 class ImageComparator:
@@ -36,24 +38,24 @@ class ImageComparator:
         from org.allbinary.graphics.color.ColorCacheable import ColorCacheable
         from org.allbinary.logic.util.cache.AutomaticCacheInterface import AutomaticCacheInterface
         from org.allbinary.media.image.comparison.pixel.PixelDeltaFactory import PixelDeltaFactory
-        isCollsionWithAvoidRectangles: \bool = self.imageComparatorConstraintsInterface.isCollisionWithAvoidRectangles(point)
+        isCollsionWithAvoidRectangles: \bool = (getattr(self.imageComparatorConstraintsInterface, "isCollisionWithAvoidRectangles_j1_2", self.imageComparatorConstraintsInterface.isCollisionWithAvoidRectangles) if \type(self.imageComparatorConstraintsInterface).__name__ == "ImageComparatorConstraintsInterface" else self.imageComparatorConstraintsInterface.isCollisionWithAvoidRectangles)(point)
         if not (isCollsionWithAvoidRectangles):
             rgb1: \int = imageComparisonInfo.getBufferedImages()[0].getRGB(point.getX(), point.getY())
             rgb2: \int = imageComparisonInfo.getBufferedImages()[1].getRGB(point.getX(), point.getY())
             automaticCacheInterface: \AutomaticCacheInterface = ColorCacheFactory.getInstance()
-            colorInteger: \int = str(rgb1)
+            colorInteger: \int = (rgb1)
             colorCacheable: \ColorCacheable = automaticCacheInterface.get(colorInteger)
             \color: \Color = colorCacheable.getColor()
-            colorInteger2: \int = str(rgb2)
+            colorInteger2: \int = (rgb2)
             colorCacheable2: \ColorCacheable = automaticCacheInterface.get(colorInteger)
             color2: \Color = colorCacheable.getColor()
             if self.imageComparatorConstraintsInterface.isColorAllowed(0, point, \color) or self.imageComparatorConstraintsInterface.isColorAllowed(1, point, color2):
-                if abs(rgb1 - rgb2) <= imageComparisonInfo.getTolerance():
-                    imageComparisonInfo.pixelsThatMatch += 1
+                if abs((_jw if (_jw := rgb1 - rgb2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) <= imageComparisonInfo.getTolerance():
+                    imageComparisonInfo.pixelsThatMatch = imageComparisonInfo.pixelsThatMatch + 1 if imageComparisonInfo.pixelsThatMatch != 2147483647 else -2147483648
                 else:
                     imageComparisonInfo.add(PixelDeltaFactory.getInstance(point.getX(), point.getY(), rgb1, rgb2))
         else:
-            imageComparisonInfo.pixelsIgnored += 1
+            imageComparisonInfo.pixelsIgnored = imageComparisonInfo.pixelsIgnored + 1 if imageComparisonInfo.pixelsIgnored != 2147483647 else -2147483648
 
 
     # throws Exception

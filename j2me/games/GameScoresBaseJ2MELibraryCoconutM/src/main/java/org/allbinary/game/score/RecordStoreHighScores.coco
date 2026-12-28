@@ -15,9 +15,12 @@
 
 from __future__ import annotations
 
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 from org.allbinary.game.score.HighScores import HighScores
@@ -25,9 +28,11 @@ from org.allbinary.game.score.HighScores import HighScores
 
 @java_inherited_overloads
 class RecordStoreHighScores(\HighScores):
+    CLASS_LOCK_OBJECT: \SynchObject = None
     hashTable: \ABHashtable[\object, \object] = None
     _lock = threading.RLock()
     def _java_defaults(self):
+        vars(self).setdefault("lockObject", None)
         vars(self).setdefault("logUtil", None)
         vars(self).setdefault("commonStrings", None)
         vars(self).setdefault("platformRecordIdUtil", None)
@@ -43,6 +48,8 @@ class RecordStoreHighScores(\HighScores):
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
         from org.allbinary.persistance.PlatformRecordIdUtil import PlatformRecordIdUtil
         from org.allbinary.string.CommonStrings import CommonStrings
+        from org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject: \SynchObject = \SynchObject()
         self.logUtil: \LogUtil = \LogUtil.getInstance()
         self.commonStrings: \CommonStrings = \CommonStrings.getInstance()
         self.platformRecordIdUtil: \PlatformRecordIdUtil = \PlatformRecordIdUtil.getInstance()
@@ -69,20 +76,16 @@ class RecordStoreHighScores(\HighScores):
 
     @staticmethod
     def getInstance(abeClientInformation: \AbeClientInformationInterface, gameInfo: \GameInfo, highScoreName: \str, heading: \str, columnTwoHeading: \str, recordComparatorInterface: \RecordComparator) -> \HighScores:
-        with RecordStoreHighScores._lock:
-            return RecordStoreHighScores._getInstance_unlocked(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface)
-
-    @staticmethod
-    def _getInstance_unlocked(abeClientInformation: \AbeClientInformationInterface, gameInfo: \GameInfo, highScoreName: \str, heading: \str, columnTwoHeading: \str, recordComparatorInterface: \RecordComparator) -> \HighScores:
         from javax.microedition.rms.RecordComparator import \RecordComparator
         from org.allbinary.game.GameInfo import \GameInfo
         from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import \AbeClientInformationInterface
-        highScoresCanBeNull: \object = RecordStoreHighScores.hashTable.get(highScoreName)
-        if highScoresCanBeNull is None:
-            highScores: \HighScores = RecordStoreHighScores(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface)
-            RecordStoreHighScores.hashTable.put(highScores.getName(), highScores)
-            return highScores
-        return highScoresCanBeNull
+        with java_monitor(RecordStoreHighScores.CLASS_LOCK_OBJECT):
+            highScoresCanBeNull: \object = RecordStoreHighScores.hashTable.get(highScoreName)
+            if highScoresCanBeNull is None:
+                highScores: \HighScores = RecordStoreHighScores(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface)
+                RecordStoreHighScores.hashTable.put(highScores.getName(), highScores)
+                return highScores
+            return highScoresCanBeNull
 
 
     def getRecordId(self, abeClientInformation: \AbeClientInformationInterface) -> \str:
@@ -93,38 +96,35 @@ class RecordStoreHighScores(\HighScores):
 
 
     def addHighScore(self, newHighScore: \HighScore) -> None:
-        with self._lock:
-            return \__class__.__dict__["_addHighScore_unlocked"].__get__(self, \__class__)(newHighScore)
-
-    def _addHighScore_unlocked(self, newHighScore: \HighScore) -> None:
         from javax.microedition.rms.RecordStore import RecordStore
         from javax.microedition.rms.RecordStoreException import RecordStoreException
         from org.allbinary.game.configuration.persistance.NullRecordStore import NullRecordStore
         from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         from org.allbinary.logic.string.StringMaker import \StringMaker
-        recordStore: \RecordStore = NullRecordStore.NULL_RECORD_STORE
-        try:
-            self.logUtil.putF(\str(\StringMaker().append("Adding HighScore: ").appendlong(\int(newHighScore.getScore()))), self, self.commonStrings.ADD)
-            if java_predicate(self, "isTooManyHighScores"):
-                self.logUtil.putF("Removing Lowest Score", self, self.commonStrings.ADD)
-                self.removeLowestHighScore()
-            recordStore = \RecordStore.openRecordStore(self.getRecordId(self.abeClientInformation), True)
-            highScoreBytes: list[\int] = newHighScore.getAsBytes()
-            recordId: \int = recordStore.addRecord(highScoreBytes, 0, len(highScoreBytes))
-            self.load()
-        except RecordStoreException as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
-        except OSError as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
-        finally:
+        with java_monitor(self.lockObject):
+            recordStore: \RecordStore = NullRecordStore.NULL_RECORD_STORE
             try:
-                if recordStore is not None:
-                    PreLogUtil.put("Closing RecordStore", self, self.commonStrings.ADD)
-                    recordStore.closeRecordStore()
+                self.logUtil.putF(\str(\StringMaker().append("Adding HighScore: ").appendlong(\int(newHighScore.getScore()))), self, self.commonStrings.ADD)
+                if java_predicate(self, "isTooManyHighScores"):
+                    self.logUtil.putF("Removing Lowest Score", self, self.commonStrings.ADD)
+                    self.removeLowestHighScore()
+                recordStore = \RecordStore.openRecordStore(self.getRecordId(self.abeClientInformation), True)
+                highScoreBytes: list[\int] = newHighScore.getAsBytes()
+                recordId: \int = recordStore.addRecord(highScoreBytes, 0, len(highScoreBytes))
+                self.load()
             except RecordStoreException as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
+            except OSError as e:
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
+            except Exception as e:
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
+            finally:
+                try:
+                    if recordStore is not None:
+                        PreLogUtil.put("Closing RecordStore", self, self.commonStrings.ADD)
+                        recordStore.closeRecordStore()
+                except RecordStoreException as e:
+                    self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
 
 
     def removeLowestHighScore(self) -> None:
@@ -252,29 +252,26 @@ class RecordStoreHighScores(\HighScores):
 
     # throws Exception
     def isBestScore(self, newHighScore: \HighScore) -> bool:
-        with self._lock:
-            return \__class__.__dict__["_isBestScore_unlocked"].__get__(self, \__class__)(newHighScore)
-
-    def _isBestScore_unlocked(self, newHighScore: \HighScore) -> bool:
         from javax.microedition.rms.RecordComparator import \RecordComparator
         from org.allbinary.util.BasicArrayList import \BasicArrayList
-        try:
-            if not (java_predicate(self, "isTooManyHighScores")):
-                self.logUtil.putF("Slot Available for a High Score", self, "isBestScore")
-                return True
-            else:
-                list_: \BasicArrayList = self.getList()
-                size: \int = list_.size()
-                for index in range(0, size):
-                    highScore: \HighScore = list_.objectArray[index]
-                    if self.recordComparatorInterface.compare(newHighScore.getAsBytes(), highScore.getAsBytes()) == RecordComparator.FOLLOWS:
-                        self.logUtil.putF("Obtained a High Score", self, "isBestScore")
-                        return True
-            self.logUtil.putF("Not a High Score", self, "isBestScore")
-            return False
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
-            raise e
+        with java_monitor(self.lockObject):
+            try:
+                if not (java_predicate(self, "isTooManyHighScores")):
+                    self.logUtil.putF("Slot Available for a High Score", self, "isBestScore")
+                    return True
+                else:
+                    list_: \BasicArrayList = self.getList()
+                    size: \int = list_.size()
+                    for index in range(0, size):
+                        highScore: \HighScore = list_.objectArray[index]
+                        if self.recordComparatorInterface.compare(newHighScore.getAsBytes(), highScore.getAsBytes()) == RecordComparator.FOLLOWS:
+                            self.logUtil.putF("Obtained a High Score", self, "isBestScore")
+                            return True
+                self.logUtil.putF("Not a High Score", self, "isBestScore")
+                return False
+            except Exception as e:
+                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
+                raise e
 
 
     def toString(self) -> \str:
@@ -315,10 +312,17 @@ class RecordStoreHighScores(\HighScores):
 # from org.allbinary.persistance.PlatformRecordIdUtil import PlatformRecordIdUtil
 # from org.allbinary.string.CommonSeps import CommonSeps
 # from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.thread.SynchObject import SynchObject
 # from org.allbinary.util.ABHashtable import ABHashtable
 # from org.allbinary.util.BasicArrayList import BasicArrayList
 # from org.allbinary.util.BasicArrayListD import BasicArrayListD
 
+
+def _RecordStoreHighScores_CLASS_LOCK_OBJECT() -> \object:
+    from org.allbinary.thread.SynchObject import \SynchObject
+    return \SynchObject()
+
+lazy_static(RecordStoreHighScores, "CLASS_LOCK_OBJECT", _RecordStoreHighScores_CLASS_LOCK_OBJECT)
 
 def _RecordStoreHighScores_hashTable() -> \object:
     from org.allbinary.logic.StdUtil import StdUtil

@@ -1,0 +1,5 @@
+# java module VectorJavaLibrary
+junit
+LoggingJ2MEAll
+Log
+CommonJavaLibrary

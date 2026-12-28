@@ -18,6 +18,8 @@ from __future__ import annotations
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 from org.allbinary.graphics.form.ScrollCurrentSelectionForm import ScrollCurrentSelectionForm
@@ -25,6 +27,7 @@ from org.allbinary.graphics.form.ScrollCurrentSelectionForm import ScrollCurrent
 
 @java_inherited_overloads
 class CommandCurrentSelectionForm(*java_bases(ScrollCurrentSelectionForm, UpdateMyFontInterface)):
+    BUTTON_GAP: \int = 3
     def _java_defaults(self):
         vars(self).setdefault("selectedAnimationArray", None)
         vars(self).setdefault("unSelectedAnimationArray", None)
@@ -35,11 +38,26 @@ class CommandCurrentSelectionForm(*java_bases(ScrollCurrentSelectionForm, Update
         self.unSelectedAnimationArray: list[\Animation] = [None] * (16)
 
 
+    def centeredLeft(self, width: \int) -> \int:
+        return java_divide((self.rectangle.getMaxX() - width), 2)
+
+
+    def getXVerticalForm(self, index: \int, \item: \ABCustomItem, dx: \int, dy: \int) -> \int:
+        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+        buttonWidth: \int = \item.getMinimumWidth() + self.border - CommandCurrentSelectionForm.BUTTON_GAP
+        return (_jw if (_jw := self.centeredLeft(buttonWidth) - dx + self.halfBorder + CommandCurrentSelectionForm.BUTTON_GAP) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+
+
+    def getSelectedIndexForPointVerticalDx(self, index: \int, \item: \ABCustomItem, dx: \int, dy: \int) -> \int:
+        from org.allbinary.graphics.form.item.ABCustomItem import \ABCustomItem
+        return self.centeredLeft(\item.getMinimumWidth() + self.border)
+
+
     def __init__(self, title: str, items: list[\ABCustomItem], border: \int, moveForSmallScreen: bool, backgroundBasicColor: \BasicColor, foregroundBasicColor: \BasicColor) -> None:
         \__class__._java_defaults(self)
         from org.allbinary.graphics.form.ItemPaintableFactory import ItemPaintableFactory
         from org.allbinary.graphics.color.BasicColor import BasicColor
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+        from org.allbinary.graphics.form.item.ABCustomItem import \ABCustomItem
         super().__init__(title, items, ItemPaintableFactory.getInstance(), border, -3, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor)
         \__class__._init_fields(self)
         self.initAnimations()
@@ -57,17 +75,17 @@ class CommandCurrentSelectionForm(*java_bases(ScrollCurrentSelectionForm, Update
         from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
         nullAnimation: \Animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
         index = len(self.selectedAnimationArray)
-        while (index := index - 1) >= 0:
+        while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
             self.selectedAnimationArray[index] = nullAnimation
         index = len(self.unSelectedAnimationArray)
-        while (index := index - 1) >= 0:
+        while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
             self.unSelectedAnimationArray[index] = nullAnimation
 
 
     def addAll(self, items: list[\ABCustomItem]) -> None:
         from org.allbinary.graphics.form.item.ABCustomItem import \ABCustomItem
         index = len(items)
-        while (index := index - 1) >= 0:
+        while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
             self.addAt(index, items[index])
 
 
@@ -83,26 +101,26 @@ class CommandCurrentSelectionForm(*java_bases(ScrollCurrentSelectionForm, Update
         selectedButtonColor: \BasicColor = basicColorFactory.TRANSPARENT_RED
         width: \int = \item.getMinimumWidth()
         height: \int = \item.getMinimumHeight()
-        adjustedBorder: \int = 3
-        offset: \int = -self.halfBorder + adjustedBorder
-        rectWidth: \int = width + self.border - adjustedBorder
-        rectHeight: \int = height + self.border - adjustedBorder
+        adjustedBorder: \int = CommandCurrentSelectionForm.BUTTON_GAP
+        offset: \int = (_jw if (_jw := -(_jw if (_jw := self.halfBorder + adjustedBorder) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        rectWidth: \int = (_jw if (_jw := width + self.border - adjustedBorder) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        rectHeight: \int = (_jw if (_jw := height + self.border - adjustedBorder) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if java_predicate(J2MEUtil, "isJ2ME") or java_predicate(J2MEUtil, "isHTML"):
-            self.selectedAnimationArray[index] = \RectangleAdjustedAnimation(rectWidth, rectHeight, offset, offset, selectedButtonColor)
+            self.selectedAnimationArray.__setitem__(index, \RectangleAdjustedAnimation(rectWidth, rectHeight, offset, offset, selectedButtonColor))
         else:
-            self.selectedAnimationArray[index] = \RectangleFilledAdjustedAnimation(rectWidth, rectHeight, offset, offset, selectedButtonColor)
+            self.selectedAnimationArray.__setitem__(index, \RectangleFilledAdjustedAnimation(rectWidth, rectHeight, offset, offset, selectedButtonColor))
         adjustedBorder = 4
         if java_predicate(J2MEUtil, "isJ2ME") or java_predicate(J2MEUtil, "isHTML"):
-            self.unSelectedAnimationArray[index] = \RectangleAdjustedAnimation(rectWidth, rectHeight, offset, offset, buttonColor)
+            self.unSelectedAnimationArray.__setitem__(index, \RectangleAdjustedAnimation(rectWidth, rectHeight, offset, offset, buttonColor))
         else:
-            self.unSelectedAnimationArray[index] = \RectangleFilledAdjustedAnimation(rectWidth, rectHeight, offset, offset, buttonColor)
+            self.unSelectedAnimationArray.__setitem__(index, \RectangleFilledAdjustedAnimation(rectWidth, rectHeight, offset, offset, buttonColor))
 
 
     def updateAll(self, \graphics: \Graphics, items: list[\ABCustomItem]) -> None:
         from javax.microedition.lcdui.Graphics import \Graphics
         from org.allbinary.graphics.form.item.ABCustomItem import \ABCustomItem
         index = len(items)
-        while (index := index - 1) >= 0:
+        while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
             items[index].preMeasurement(\graphics)
             self.updateAt(index, items[index])
 
@@ -119,10 +137,10 @@ class CommandCurrentSelectionForm(*java_bases(ScrollCurrentSelectionForm, Update
         selectedButtonColor: \BasicColor = basicColorFactory.TRANSPARENT_RED
         width: \int = \item.getMinimumWidth()
         height: \int = \item.getMinimumHeight()
-        adjustedBorder: \int = 3
-        offset: \int = -self.halfBorder + adjustedBorder
-        rectWidth: \int = width + self.border - adjustedBorder
-        rectHeight: \int = height + self.border - adjustedBorder
+        adjustedBorder: \int = CommandCurrentSelectionForm.BUTTON_GAP
+        offset: \int = (_jw if (_jw := -(_jw if (_jw := self.halfBorder + adjustedBorder) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        rectWidth: \int = (_jw if (_jw := width + self.border - adjustedBorder) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        rectHeight: \int = (_jw if (_jw := height + self.border - adjustedBorder) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if java_predicate(J2MEUtil, "isJ2ME") or java_predicate(J2MEUtil, "isHTML"):
             rectangleAdjustedAnimation: \RectangleAdjustedAnimation = self.selectedAnimationArray[index]
             rectangleAdjustedAnimation.setWidth(rectWidth)

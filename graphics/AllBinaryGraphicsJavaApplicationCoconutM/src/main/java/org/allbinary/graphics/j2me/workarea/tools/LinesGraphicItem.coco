@@ -16,8 +16,11 @@
 from __future__ import annotations
 
 import math
+from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 import threading
 from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
 
@@ -37,6 +40,8 @@ class LinesGraphicItem(GraphicItemInterface):
         from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
         from org.allbinary.string.CommonStrings import CommonStrings
+        from org.allbinary.thread.SynchObject import SynchObject
+        self.lockObject: \SynchObject = \SynchObject()
         self.logUtil: \LogUtil = \LogUtil.getInstance()
         self.commonStrings: \CommonStrings = \CommonStrings.getInstance()
         self.gameInputStrings: \GameInputStrings = \GameInputStrings.getInstance()
@@ -85,10 +90,10 @@ class LinesGraphicItem(GraphicItemInterface):
             lineNode: \Node = lineNodes.get(index)
             pointNodes: \BasicArrayList = DomHelper.getInstance().getWithoutTextNodes(lineNode.getChildNodes())
             pointOneNode: \Node = DomHelper.getInstance().searchNodeList(PointsDomUtil.getInstance().POINTONE, pointNodes)
-            self.addPoint(pointOneNode.getChildNodes())
-            if index == numberOfLines - 1:
+            (getattr(self, "addPoint_j1_1", self.addPoint) if \type(self).__name__ == "LinesGraphicItem" else self.addPoint)(pointOneNode.getChildNodes())
+            if index == (_jw if (_jw := numberOfLines - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                 pointTwoNode: \Node = DomHelper.getInstance().searchNodeList(PointsDomUtil.getInstance().POINTTWO, pointNodes)
-                self.addPoint(pointTwoNode.getChildNodes())
+                (getattr(self, "addPoint_j1_1", self.addPoint) if \type(self).__name__ == "LinesGraphicItem" else self.addPoint)(pointTwoNode.getChildNodes())
         if numberOfLines == 0:
             raise Exception("Lines node does not contain a line")
 
@@ -98,8 +103,8 @@ class LinesGraphicItem(GraphicItemInterface):
         from org.allbinary.graphics.j2me.workarea.tools.PointsDomUtil import \PointsDomUtil
         from org.allbinary.util.BasicArrayListD import BasicArrayListD
         from org.allbinary.graphics.PointFactory import PointFactory
-        self.treeNode = DefaultMutableTreeNode(PointsDomUtil.getInstance().LINES + LinesGraphicItem.item)
-        LinesGraphicItem.item += 1
+        self.treeNode = DefaultMutableTreeNode((_js if (_js := PointsDomUtil.getInstance().LINES) is not None else "null") + \str(LinesGraphicItem.item))
+        LinesGraphicItem.item = LinesGraphicItem.item + 1 if LinesGraphicItem.item != 2147483647 else -2147483648
         self.points.init()
         self.pointTreeNodeVector = BasicArrayListD()
         self.fulcrumPoint = PointFactory.getInstance().createXY(0, 0)
@@ -110,7 +115,7 @@ class LinesGraphicItem(GraphicItemInterface):
         from org.allbinary.graphics.j2me.workarea.tools.Points import \Points
         from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         from org.allbinary.graphics.pipeline.BasicGraphicsPipeline import BasicGraphicsPipeline
-        StatusFactory.getInstance().setStatus("Translating: " + \str(self.points.getPoints()))
+        StatusFactory.getInstance().setStatus("Translating: " + java_str(self.points.getPoints()))
         basicGraphicsPipeline: \BasicGraphicsPipeline = \BasicGraphicsPipeline(self.points.getPoints())
         basicGraphicsPipeline.translate(x, y)
         self.points = Points()
@@ -153,10 +158,6 @@ class LinesGraphicItem(GraphicItemInterface):
     # throws Exception
     # Java overloaded method with the same parameter count: Python keeps the last definition
     def addPoint_j1_1(self, pointNodes: \NodeList) -> None:
-        with self._lock:
-            return \__class__.__dict__["_addPoint_j1_1_unlocked"].__get__(self, \__class__)(pointNodes)
-
-    def _addPoint_j1_1_unlocked(self, pointNodes: \NodeList) -> None:
         from org.allbinary.util.BasicArrayList import \BasicArrayList
         from org.allbinary.dom.DomHelper import \DomHelper
         from org.allbinary.graphics.GPoint import GPoint
@@ -165,28 +166,26 @@ class LinesGraphicItem(GraphicItemInterface):
         from org.allbinary.util.BasicArrayList import \BasicArrayList
         from org.w3c.dom.Node import \Node
         from org.w3c.dom.NodeList import NodeList
-        list_: \BasicArrayList = DomHelper.getInstance().getWithoutTextNodes(pointNodes)
-        xNode: \Node = DomHelper.getInstance().searchNodeList(PositionStrings.getInstance().X, list_)
-        xTextNode: \Node = xNode.getFirstChild()
-        xInteger: \int = \int(xTextNode.getNodeValue())
-        yNode: \Node = DomHelper.getInstance().searchNodeList(PositionStrings.getInstance().Y, list_)
-        yTextNode: \Node = yNode.getFirstChild()
-        yInteger: \int = \int(yTextNode.getNodeValue())
-        point: \GPoint = PointFactory.getInstance().createXY(\int(xInteger), \int(yInteger))
-        self.addPoint(point)
+        with java_monitor(self.lockObject):
+            list_: \BasicArrayList = DomHelper.getInstance().getWithoutTextNodes(pointNodes)
+            xNode: \Node = DomHelper.getInstance().searchNodeList(PositionStrings.getInstance().X, list_)
+            xTextNode: \Node = xNode.getFirstChild()
+            xInteger: \int = \int(xTextNode.getNodeValue())
+            yNode: \Node = DomHelper.getInstance().searchNodeList(PositionStrings.getInstance().Y, list_)
+            yTextNode: \Node = yNode.getFirstChild()
+            yInteger: \int = \int(yTextNode.getNodeValue())
+            point: \GPoint = PointFactory.getInstance().createXY(\int(xInteger), \int(yInteger))
+            (getattr(self, "addPoint_j1_2", self.addPoint) if \type(self).__name__ == "LinesGraphicItem" else self.addPoint)(point)
 
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     def addPoint_j1_2(self, point: \GPoint) -> None:
-        with self._lock:
-            return \__class__.__dict__["_addPoint_j1_2_unlocked"].__get__(self, \__class__)(point)
-
-    def _addPoint_j1_2_unlocked(self, point: \GPoint) -> None:
         from org.allbinary.graphics.GPoint import \GPoint
-        self.points.getPoints().add(point)
-        self.logUtil.putF(\str(point), self, "addPoint")
-        self.pointTreeNodeVector.add(DefaultMutableTreeNode(\str(point)))
-        self.treeNode.add(self.pointTreeNodeVector.get(self.pointTreeNodeVector.size() - 1))
+        with java_monitor(self.lockObject):
+            self.points.getPoints().add(point)
+            self.logUtil.putF(\str(point), self, "addPoint")
+            self.pointTreeNodeVector.add(DefaultMutableTreeNode(\str(point)))
+            self.treeNode.add(self.pointTreeNodeVector.get((_jw if (_jw := self.pointTreeNodeVector.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
 
     def addPoint(self, *args):
         if len(args) == 1 and True and (args[0] is None or any(base.__name__ == "NodeList" for base in \type(args[0]).__mro__)):
@@ -199,20 +198,17 @@ class LinesGraphicItem(GraphicItemInterface):
 
 
     def removePoint(self) -> \GPoint:
-        with self._lock:
-            return \__class__.__dict__["_removePoint_unlocked"].__get__(self, \__class__)()
-
-    def _removePoint_unlocked(self) -> \GPoint:
         from org.allbinary.graphics.GPoint import \GPoint
-        point: \GPoint = None
-        if self.points.getSize() > 0:
-            lastPoint: \int = self.points.getSize() - 1
-            point = self.points.getPoints().removeAt(lastPoint)
-            index: \int = self.pointTreeNodeVector.size() - 1
-            if index > 0:
-                self.treeNode.remove(self.pointTreeNodeVector.get(index))
-                self.pointTreeNodeVector.remove(index)
-        return point
+        with java_monitor(self.lockObject):
+            point: \GPoint = None
+            if self.points.getSize() > 0:
+                lastPoint: \int = self.points.getSize() - 1
+                point = self.points.getPoints().removeAt(lastPoint)
+                index: \int = (_jw if (_jw := self.pointTreeNodeVector.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                if index > 0:
+                    self.treeNode.remove(self.pointTreeNodeVector.get(index))
+                    self.pointTreeNodeVector.remove(index)
+            return point
 
 
     def isActive(self) -> \bool:
@@ -239,7 +235,7 @@ class LinesGraphicItem(GraphicItemInterface):
             if point is not None:
                 self.points.getPoints().add(PointFactory.getInstance().createXY(point.getX(), point.getY()))
                 self.pointTreeNodeVector.add(DefaultMutableTreeNode(\str(point)))
-                self.treeNode.add(self.pointTreeNodeVector.get(self.pointTreeNodeVector.size() - 1))
+                self.treeNode.add(self.pointTreeNodeVector.get((_jw if (_jw := self.pointTreeNodeVector.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
 
 
     # throws Exception
@@ -281,7 +277,7 @@ class LinesGraphicItem(GraphicItemInterface):
                 firstPoint = tempPointVector.get(0)
             for index in range(1, size):
                 secondPoint: \GPoint = tempPointVector.get(index)
-                \graphics.drawLine((firstPoint.getX() * x) - (\int(x / 4)), (firstPoint.getY() * y) - (\int(y / 4)), (secondPoint.getX() * x) - (\int(x / 4)), (secondPoint.getY() * y) - (\int(y / 4)))
+                \graphics.drawLine((firstPoint.getX() * x) - (java_idiv(x, 4)), (firstPoint.getY() * y) - (java_idiv(y, 4)), (secondPoint.getX() * x) - (java_idiv(x, 4)), (secondPoint.getY() * y) - (java_idiv(y, 4)))
                 firstPoint = secondPoint
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "mouseMoved", e)
@@ -323,8 +319,8 @@ class LinesGraphicItem(GraphicItemInterface):
             mousePoint: \GPoint = PointFactory.getInstance().createXY(mouseEvent.getPoint().x, mouseEvent.getPoint().y)
             if (mouseEvent.getModifiers() & mouseEvent.BUTTON1_MASK) == mouseEvent.BUTTON1_MASK:
                 point: \GPoint = PointFactory.getInstance().createXY(java_divide(mousePoint.getX(), x), java_divide(mousePoint.getY(), y))
-                StatusFactory.getInstance().setStatus("Line Point Added: " + \str(point))
-                self.addPoint(point)
+                StatusFactory.getInstance().setStatus("Line Point Added: " + (_js if (_js := \str(point)) is not None else "null"))
+                (getattr(self, "addPoint_j1_2", self.addPoint) if \type(self).__name__ == "LinesGraphicItem" else self.addPoint)(point)
             elif (mouseEvent.getModifiers() & mouseEvent.BUTTON3_MASK) == mouseEvent.BUTTON3_MASK:
                 StatusFactory.getInstance().setStatus("Line Point Removed")
                 self.removePoint()
@@ -410,6 +406,7 @@ class LinesGraphicItem(GraphicItemInterface):
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.math.PositionStrings import PositionStrings
 # from org.allbinary.string.CommonStrings import CommonStrings
+# from org.allbinary.thread.SynchObject import SynchObject
 # from org.allbinary.util.BasicArrayList import BasicArrayList
 # from org.w3c.dom.Node import Node
 # from org.w3c.dom.NodeList import NodeList

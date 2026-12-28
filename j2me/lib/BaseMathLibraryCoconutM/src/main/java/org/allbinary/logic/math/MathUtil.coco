@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_divide  # NOQA
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -25,8 +26,8 @@ class MathUtil:
     def getTotalDigits(self, digits: \int) -> \int:
         total: \int = 0
         while digits > 0:
-            digits = \int(digits / 10)
-            total += 1
+            digits = java_idiv(digits, 10)
+            total = total + 1 if total != 2147483647 else -2147483648
         return total
 
 
@@ -34,10 +35,10 @@ class MathUtil:
         if value <= 1:
             return value
         accumulated: \int = \int(value) >> (\int(1) & 31)
-        result: \int = \int((accumulated + (\int(value / accumulated)))) >> (\int(1) & 31)
+        result: \int = \int(((_jw if (_jw := accumulated + (java_idiv(value, accumulated))) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) >> (\int(1) & 31)
         while True:
             accumulated = result
-            result = \int((accumulated + (\int(value / accumulated)))) >> (\int(1) & 31)
+            result = \int(((_jw if (_jw := accumulated + (java_idiv(value, accumulated))) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) >> (\int(1) & 31)
             if not (accumulated > result):
                 break
         return accumulated
@@ -50,16 +51,16 @@ class MathUtil:
             return -1.0
         result: \float = \float(x)
         for index in range(0, self.ACCURACY):
-            result = (result + (\float(x) / result)) / 2.0
+            result = (result + ((\float(x) / result if result else java_fdiv(\float(x), result)))) / 2.0
         return result
 
 
     def \abs(self, value: \int) -> \int:
-        return (-value if (value < 0) else value)
+        return ((_jw if (_jw := -value) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) if (value < 0) else value)
 
 
-    def abslong(self, value: \int) -> \int:
-        return (-value if (value < 0) else value)
+    def abslong(self, value: \long) -> \int:
+        return ((_jw if (_jw := -value) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000) if (value < 0) else value)
 
 
     def \min(self, value: \int, value2: \int) -> \int:

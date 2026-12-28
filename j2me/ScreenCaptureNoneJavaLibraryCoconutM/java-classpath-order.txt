@@ -1,0 +1,6 @@
+# java module ScreenCaptureNoneJavaLibrary
+junit
+LoggingJ2MEAll
+Log
+CommonJavaLibrary
+ScreenCaptureJavaLibrary

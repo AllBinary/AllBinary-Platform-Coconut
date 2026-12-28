@@ -1,0 +1,10 @@
+# java module VelocityLibrary
+junit
+LoggingJ2MEAll
+Log
+CommonJavaLibrary
+BasicMathLibrary
+TrigJ2MELibrary
+TrigBaseLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary

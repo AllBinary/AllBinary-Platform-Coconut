@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
@@ -83,17 +85,17 @@ class ShippingMethodsView(*java_bases(HttpStoreComponentView, \DomNodeInterface)
                 taxRate: \float = TaxFactory.getInstance().getInstance(self.abeClientInformation, self.storeFrontInterface).getTaxRate(streetAddress, self.storeFrontInterface)
                 \tax: \Money = \Money()
                 total: \Money = \Money()
-                total.add(\str(shippingCost))
-                total.add(\str(subTotal))
-                \tax.add(\str(total))
-                \tax.multiply(taxRate)
-                total.add(\str(\tax))
-                shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodsData.SHIPPINGCOST, \str(shippingCost)))
-                shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodsData.TAXRATE, \str(taxRate)))
-                shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodsData.SUBTOTAL, \str(subTotal)))
-                shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodsData.TAX, \str(\tax)))
-                shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodsData.TOTAL, \str(total)))
-                shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, EntryData.getInstance().DEFAULT, self.shippingMethods.getDefault().getName()))
+                (getattr(total, "add_j1_2", total.add) if \type(total).__name__ == "Money" else total.add)(\str(shippingCost))
+                (getattr(total, "add_j1_2", total.add) if \type(total).__name__ == "Money" else total.add)(\str(subTotal))
+                (getattr(\tax, "add_j1_2", \tax.add) if \type(\tax).__name__ == "Money" else \tax.add)(\str(total))
+                (getattr(\tax, "multiply_j1_1", \tax.multiply) if \type(\tax).__name__ == "Money" else \tax.multiply)(taxRate)
+                (getattr(total, "add_j1_2", total.add) if \type(total).__name__ == "Money" else total.add)(\str(\tax))
+                shippingMethodNode.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, ShippingMethodsData.SHIPPINGCOST, \str(shippingCost)))
+                shippingMethodNode.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, ShippingMethodsData.TAXRATE, \str(taxRate)))
+                shippingMethodNode.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, ShippingMethodsData.SUBTOTAL, \str(subTotal)))
+                shippingMethodNode.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, ShippingMethodsData.TAX, \str(\tax)))
+                shippingMethodNode.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, ShippingMethodsData.TOTAL, \str(total)))
+                shippingMethodNode.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, EntryData.getInstance().DEFAULT, self.shippingMethods.getDefault().getName()))
                 shippingMethodsNode.appendChild(shippingMethodNode)
             return shippingMethodsNode
         except Exception as e:

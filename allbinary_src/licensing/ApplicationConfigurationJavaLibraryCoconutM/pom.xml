@@ -112,6 +112,8 @@
                                 <argument>${coconut.import.check}</argument>
                                 <argument>${coconut.fail.on.error}</argument>
                                 <argument>${coconut.jsinterop.source.path}</argument>
+                                <argument>--maven-classpath</argument>
+                                <classpath/>
                             </arguments>
                         </configuration>
                     </execution>

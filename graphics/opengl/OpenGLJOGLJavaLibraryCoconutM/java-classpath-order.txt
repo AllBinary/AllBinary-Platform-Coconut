@@ -1,0 +1,4 @@
+# java module OpenGLJOGLJavaLibrary
+junit
+CommonJavaLibrary
+jogl-all-noawt

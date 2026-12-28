@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 
 
 class ParamsUtil:
@@ -31,7 +33,7 @@ class ParamsUtil:
             stringBuffer: \StringMaker = \StringMaker()
             for index in range(0, len(params)):
                 stringBuffer.append(" ")
-                stringBuffer.append(params[index].getName())
+                stringBuffer.append(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(params[index]))
             return str(stringBuffer)
         else:
             return "Params Null"

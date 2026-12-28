@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.graphics.form.item.ABCustomImageItem import ABCustomImageItem
 from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
@@ -82,13 +83,13 @@ class TechnologyRTSInterfaceImageItem(*java_bases(ABCustomImageItem, UpdateMyFon
         fontHeight: \int = \font.getHeight()
         imageHeight: \int = 0
         image: \Image = self.getImage()
-        if image != NullImage.NULL_IMAGE:
+        if image is not NullImage.NULL_IMAGE:
             imageHeight = image.getHeight()
-        self.adjustedCostLabelY = -self.yOffset + imageHeight - (3 * fontHeight)
-        self.adjustedCostY = -self.yOffset + imageHeight - (2 * fontHeight)
-        self.adjustedCostX = 2 + (len(self.DOLLAR) * (fontHeight - 1))
-        self.adjustedLevelY = -self.yOffset + imageHeight - fontHeight
-        self.adjustedLevelX = 2 + (len(self.LEVEL) * (fontHeight - 1))
+        self.adjustedCostLabelY = (_jw if (_jw := (_jw if (_jw := -self.yOffset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + imageHeight - (3 * fontHeight)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.adjustedCostY = (_jw if (_jw := (_jw if (_jw := -self.yOffset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + imageHeight - (2 * fontHeight)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.adjustedCostX = (_jw if (_jw := 2 + (len(self.DOLLAR) * (fontHeight - 1))) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.adjustedLevelY = (_jw if (_jw := (_jw if (_jw := -self.yOffset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + imageHeight - fontHeight) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.adjustedLevelX = (_jw if (_jw := 2 + (len(self.LEVEL) * (fontHeight - 1))) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.myFontProcessor = \MyFontProcessor.getInstance()
 
 
@@ -105,12 +106,12 @@ class TechnologyRTSInterfaceImageItem(*java_bases(ABCustomImageItem, UpdateMyFon
         from javax.microedition.lcdui.Graphics import \Graphics
         self.myFontProcessor.process(\graphics)
         java_super_call(super(), "paintXY", \graphics, x, y)
-        xa: \int = x + 2
-        \graphics.drawString(self.COST, xa, y + self.adjustedCostLabelY, 0)
-        \graphics.drawString(self.DOLLAR, xa, y + self.adjustedCostY, 0)
-        \graphics.drawChars(self.costString, 0, self.costLength, x + self.adjustedCostX, y + self.adjustedCostY, 0)
-        \graphics.drawString(self.LEVEL, xa, y + self.adjustedLevelY, 0)
-        \graphics.drawChars(self.levelString, 0, self.levelLength, x + self.adjustedLevelX, y + self.adjustedLevelY, 0)
+        xa: \int = (_jw if (_jw := x + 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        \graphics.drawString(self.COST, xa, (_jw if (_jw := y + self.adjustedCostLabelY) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+        \graphics.drawString(self.DOLLAR, xa, (_jw if (_jw := y + self.adjustedCostY) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+        \graphics.drawChars(self.costString, 0, self.costLength, (_jw if (_jw := x + self.adjustedCostX) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := y + self.adjustedCostY) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+        \graphics.drawString(self.LEVEL, xa, (_jw if (_jw := y + self.adjustedLevelY) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+        \graphics.drawChars(self.levelString, 0, self.levelLength, (_jw if (_jw := x + self.adjustedLevelX) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := y + self.adjustedLevelY) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
 # from javax.microedition.lcdui.Font import Font
 # from javax.microedition.lcdui.Graphics import Graphics
 # from javax.microedition.lcdui.Image import Image

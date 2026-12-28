@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaMonitor import java_monitor, java_wait  # NOQA
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -99,7 +101,7 @@ class CurrentDisplayableFactory:
         from org.allbinary.logic.string.StringMaker import \StringMaker
         PreLogUtil.put(\str(\StringMaker().append(self.RUNNABLE).append(self.stringUtil.toString(runnable))), self, self.SET_RUNNABLE)
         self.runnable = runnable
-        if self.usedRunnable != self.runnable:
+        if self.usedRunnable is not self.runnable:
             self.update()
         else:
             PreLogUtil.put(\str(\StringMaker().append(self.RUNNABLE_WAS_ALREADY_IN_USE).append(self.stringUtil.toString(runnable))), self, self.SET_RUNNABLE)

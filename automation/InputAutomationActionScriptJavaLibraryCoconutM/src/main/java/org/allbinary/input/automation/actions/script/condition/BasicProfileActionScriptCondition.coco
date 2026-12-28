@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.input.automation.actions.script.ProfileActionScriptItem import ProfileActionScriptItem
 from org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface import ProfileActionScriptConditionInterface
@@ -56,15 +58,17 @@ class BasicProfileActionScriptCondition(*java_bases(ProfileActionScriptItem, \Pr
         \__class__._init_fields(self)
         self.init()
         nodeList: \NodeList = node.getChildNodes()
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             actionItemNode: \Node = nodeList.item(index)
             if actionItemNode.getNodeType() == \Node.ELEMENT_NODE:
-                if actionItemNode.getNodeName().compareTo(GenericProfileActionScriptConditionData.NAME) == 0:
+                if java_compare_to(actionItemNode.getNodeName(), GenericProfileActionScriptConditionData.NAME) == 0:
                     self.addCondition(ProfileActionScriptConditionFactory.getInstance(actionItemNode))
-                elif actionItemNode.getNodeName().compareTo(GenericProfileActionScriptInputData.NAME) == 0:
+                elif java_compare_to(actionItemNode.getNodeName(), GenericProfileActionScriptInputData.NAME) == 0:
                     self.addProcessor(ProfileActionScriptInputFactory.getInstance(actionItemNode))
-                elif actionItemNode.getNodeName().compareTo(GenericProfileActionScriptOutputData.NAME) == 0:
+                elif java_compare_to(actionItemNode.getNodeName(), GenericProfileActionScriptOutputData.NAME) == 0:
                     self.addProcessor(ProfileActionScriptOutputFactory.getInstance(actionItemNode))
+            index += 1
 
 
     # throws Exception
@@ -76,12 +80,14 @@ class BasicProfileActionScriptCondition(*java_bases(ProfileActionScriptItem, \Pr
         from org.w3c.dom.Node import \Node
         from org.w3c.dom.NodeList import \NodeList
         nodeList: \NodeList = node.getChildNodes()
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             processorActionItemNode: \Node = nodeList.item(index)
-            if processorActionItemNode.getNodeName().compareTo(GenericProfileActionScriptInputData.NAME) == 0:
+            if java_compare_to(processorActionItemNode.getNodeName(), GenericProfileActionScriptInputData.NAME) == 0:
                 self.addProcessor(ProfileActionScriptInputFactory.getInstance(processorActionItemNode))
-            elif processorActionItemNode.getNodeName().compareTo(GenericProfileActionScriptOutputData.NAME) == 0:
+            elif java_compare_to(processorActionItemNode.getNodeName(), GenericProfileActionScriptOutputData.NAME) == 0:
                 self.addProcessor(ProfileActionScriptOutputFactory.getInstance(processorActionItemNode))
+            index += 1
 
 
     def _constructor1(self, label: str) -> None:
@@ -206,27 +212,27 @@ class BasicProfileActionScriptCondition(*java_bases(ProfileActionScriptItem, \Pr
         from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutput import ImageActionScriptOutput
         try:
             java_super_call(super(), "actionPerformed", actionEvent)
-            if actionEvent.getActionCommand().compareTo(self.DELETE) == 0:
+            if java_compare_to(actionEvent.getActionCommand(), self.DELETE) == 0:
                 if isinstance(self.getParent(), \ProfileActionScriptNodeInterface):
                     profileActionScriptNodeInterface: \ProfileActionScriptNodeInterface = self.getParent()
                     profileActionScriptNodeInterface.removeCondition(self)
                     JTreeInterfaceFactory.getInstance().getJTreeInterface().updateJTree()
-            elif actionEvent.getActionCommand().compareTo(self.NEW_COLOR_AT) == 0:
+            elif java_compare_to(actionEvent.getActionCommand(), self.NEW_COLOR_AT) == 0:
                 self.addCondition(ColorAtActionScriptCondition())
                 self.updateTree()
-            elif actionEvent.getActionCommand().compareTo(self.NEW_ALWAYS) == 0:
+            elif java_compare_to(actionEvent.getActionCommand(), self.NEW_ALWAYS) == 0:
                 self.addCondition(AlwaysActionScriptCondition())
                 self.updateTree()
-            elif actionEvent.getActionCommand().compareTo(self.NEW_TIME_INTERVAL) == 0:
+            elif java_compare_to(actionEvent.getActionCommand(), self.NEW_TIME_INTERVAL) == 0:
                 self.addCondition(TimeIntervalActionScriptCondition())
                 self.updateTree()
-            elif actionEvent.getActionCommand().compareTo(self.NEW_KEY_INPUT) == 0:
+            elif java_compare_to(actionEvent.getActionCommand(), self.NEW_KEY_INPUT) == 0:
                 self.addProcessor(KeyboardActionScriptInput())
                 self.updateTree()
-            elif actionEvent.getActionCommand().compareTo(self.NEW_MOUSE_INPUT) == 0:
+            elif java_compare_to(actionEvent.getActionCommand(), self.NEW_MOUSE_INPUT) == 0:
                 self.addProcessor(MouseActionScriptInput())
                 self.updateTree()
-            elif actionEvent.getActionCommand().compareTo(self.NEW_IMAGE_OUTPUT) == 0:
+            elif java_compare_to(actionEvent.getActionCommand(), self.NEW_IMAGE_OUTPUT) == 0:
                 self.addProcessor(ImageActionScriptOutput())
                 self.updateTree()
         except Exception as e:

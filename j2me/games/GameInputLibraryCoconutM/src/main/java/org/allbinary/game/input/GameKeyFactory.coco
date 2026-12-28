@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -24,7 +25,7 @@ class GameKeyFactory:
     def _init_fields(self) -> None:
         from javax.microedition.lcdui.Canvas import Canvas
         from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-        self.NONE: \GameKey = \GameKey(InputFactory.getInstance().MAX - 1, "None")
+        self.NONE: \GameKey = \GameKey(((((InputFactory.getInstance().MAX - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "None")
         self.UP: \GameKey = \GameKey(Canvas.UP, CommonPhoneStrings.getInstance().UP)
         self.DOWN: \GameKey = \GameKey(Canvas.DOWN, CommonPhoneStrings.getInstance().DOWN)
         self.LEFT: \GameKey = \GameKey(Canvas.LEFT, CommonPhoneStrings.getInstance().LEFT)
@@ -46,8 +47,8 @@ class GameKeyFactory:
         self.GAME_C: \GameKey = \GameKey(Canvas.GAME_C, "Game C")
         self.GAME_D: \GameKey = \GameKey(Canvas.GAME_D, "Game D")
         self.FIRE: \GameKey = \GameKey(Canvas.FIRE, CommonPhoneStrings.getInstance().FIRE)
-        self.LEVEL_DOWN: \GameKey = \GameKey(Canvas.KEY_NUM9 + 1, "Cheat Level Up")
-        self.LEVEL_UP: \GameKey = \GameKey(Canvas.KEY_NUM9 + 2, "Cheat Level Down")
+        self.LEVEL_DOWN: \GameKey = \GameKey(((((Canvas.KEY_NUM9 + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Cheat Level Up")
+        self.LEVEL_UP: \GameKey = \GameKey(((((Canvas.KEY_NUM9 + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Cheat Level Down")
 
     def __init__(self) -> None:
         \__class__._init_fields(self)
@@ -56,7 +57,7 @@ class GameKeyFactory:
     @staticmethod
     def getInstance() -> \GameKeyFactory:
         from org.allbinary.logic.NullUtil import NullUtil
-        if GameKeyFactory.instance == NullUtil.getInstance().NULL_OBJECT:
+        if GameKeyFactory.instance is NullUtil.getInstance().NULL_OBJECT:
             GameKeyFactory.instance = GameKeyFactory()
         return GameKeyFactory.instance
 # from javax.microedition.lcdui.Canvas import Canvas

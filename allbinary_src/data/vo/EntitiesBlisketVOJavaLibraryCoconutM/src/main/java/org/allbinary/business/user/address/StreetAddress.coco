@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string  # NOQA
 
 
 class StreetAddress:
@@ -144,7 +146,7 @@ class StreetAddress:
         self.code = \address.get(StreetAddressData.CODE)
         self.country = \address.get(StreetAddressData.COUNTRY)
         def_: \str = \address.get(StreetAddressData.DEFAULT)
-        if def_ is not None and ((def_ > StreetAddressData.DEFAULT) - (def_ < StreetAddressData.DEFAULT)) == 0:
+        if def_ is not None and java_compare_to(def_, StreetAddressData.DEFAULT) == 0:
             self.isDefault_field = True
         else:
             self.isDefault_field = False
@@ -155,7 +157,7 @@ class StreetAddress:
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-            self.logUtil.putF("Created Address: \n" + \str(self.toHashMap()), self, "log")
+            self.logUtil.putF("Created Address: \n" + java_str(self.toHashMap()), self, "log")
 
 
     def setId(self, \id: \str) -> None:
@@ -221,7 +223,7 @@ class StreetAddress:
     def isEmpty(self) -> \bool:
         from org.allbinary.logic.string.StringUtil import StringUtil
         EMPTY_STRING: \str = \StringUtil.getInstance().EMPTY_STRING
-        if self.getName() is None and self.getName().compareTo(EMPTY_STRING) == 0 and self.getStreet() is None and self.getStreet().compareTo(EMPTY_STRING) == 0 and self.getCity() is None and self.getCity().compareTo(EMPTY_STRING) == 0 and self.getState() is None and self.getState().compareTo(EMPTY_STRING) == 0 and self.getCode() is None and self.getCode().compareTo(EMPTY_STRING) == 0 and self.getCountry() is None and self.getCountry().compareTo(EMPTY_STRING) == 0:
+        if self.getName() is None and java_compare_to(self.getName(), EMPTY_STRING) == 0 and self.getStreet() is None and java_compare_to(self.getStreet(), EMPTY_STRING) == 0 and self.getCity() is None and java_compare_to(self.getCity(), EMPTY_STRING) == 0 and self.getState() is None and java_compare_to(self.getState(), EMPTY_STRING) == 0 and self.getCode() is None and java_compare_to(self.getCode(), EMPTY_STRING) == 0 and self.getCountry() is None and java_compare_to(self.getCountry(), EMPTY_STRING) == 0:
             return True
         return False
 
@@ -229,7 +231,7 @@ class StreetAddress:
     def isValid(self) -> \bool:
         from org.allbinary.logic.string.StringUtil import \StringUtil
         EMPTY_STRING: \str = \StringUtil.getInstance().EMPTY_STRING
-        if self.getName() is None or self.getName().compareTo(EMPTY_STRING) == 0 or self.getStreet() is None or self.getStreet().compareTo(EMPTY_STRING) == 0 or self.getCity() is None or self.getCity().compareTo(EMPTY_STRING) == 0 or self.getState() is None or self.getState().compareTo(EMPTY_STRING) == 0 or self.getCode() is None or self.getCode().compareTo(EMPTY_STRING) == 0 or self.getCountry() is None or self.getCountry().compareTo(EMPTY_STRING) == 0:
+        if self.getName() is None or java_compare_to(self.getName(), EMPTY_STRING) == 0 or self.getStreet() is None or java_compare_to(self.getStreet(), EMPTY_STRING) == 0 or self.getCity() is None or java_compare_to(self.getCity(), EMPTY_STRING) == 0 or self.getState() is None or java_compare_to(self.getState(), EMPTY_STRING) == 0 or self.getCode() is None or java_compare_to(self.getCode(), EMPTY_STRING) == 0 or self.getCountry() is None or java_compare_to(self.getCountry(), EMPTY_STRING) == 0:
             return False
         return True
 
@@ -335,7 +337,7 @@ class StreetAddress:
         for i in range(0, size):
             name: \str = keyArray[i]
             value: \str = stringUtil.getNonNull(hashMap.get(name))
-            node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+            node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, name, value))
         return node
 # from java.util.HashMap import HashMap
 # from java.util.Set import Set
