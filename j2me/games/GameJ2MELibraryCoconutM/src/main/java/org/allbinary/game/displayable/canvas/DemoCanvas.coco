@@ -51,6 +51,7 @@ class DemoCanvas(*java_bases(RunnableCanvas, GameCanvasRunnableInterface, MenuLi
         vars(self).setdefault("paintedSpecialAnimationInterface", None)
         vars(self).setdefault("fullScreenUtil", None)
         vars(self).setdefault("gameCanvas", None)
+        vars(self).setdefault("demoEnded", False)
         vars(self).setdefault("highScoresHelper", None)
         vars(self).setdefault("realHighScoresPaintable", None)
         vars(self).setdefault("highScoresPaintable", None)
@@ -116,6 +117,7 @@ class DemoCanvas(*java_bases(RunnableCanvas, GameCanvasRunnableInterface, MenuLi
         self.paintedSpecialAnimationInterface: \Animation = \SpecialAnimation.getInstance()
         self.fullScreenUtil: \FullScreenUtil = \FullScreenUtil.getInstance()
         self.gameCanvas: \AllBinaryGameCanvas = NullGameCanvas.getInstance()
+        if "demoEnded" not in vars(self): self.demoEnded: \bool = False
         self.highScoresHelper: \HighScoresHelperBase = HighScoresHelper()
         self.realHighScoresPaintable: \HighScoresPaintable = \HighScoresPaintable()
         self.highScoresPaintable: \Paintable = NullPaintable.getInstance()
@@ -717,6 +719,9 @@ class DemoCanvas(*java_bases(RunnableCanvas, GameCanvasRunnableInterface, MenuLi
         from org.allbinary.game.layer.SWTUtil import \SWTUtil
         from org.allbinary.graphics.opengles.CurrentDisplayableFactory import \CurrentDisplayableFactory
         from org.allbinary.graphics.opengles.OpenGLFeatureFactory import \OpenGLFeatureFactory
+        if running:
+            with java_monitor(self):
+                self.demoEnded = False
         java_super_call(super(), "setRunning", running)
         try:
             features: \Features = \Features.getInstance()
@@ -741,6 +746,10 @@ class DemoCanvas(*java_bases(RunnableCanvas, GameCanvasRunnableInterface, MenuLi
         from org.allbinary.graphics.displayable.event.DisplayChangeEventHandler import \DisplayChangeEventHandler
         from org.allbinary.logic.string.StringMaker import \StringMaker
         from org.allbinary.string.CommonSeps import CommonSeps
+        with java_monitor(self):
+            if self.demoEnded:
+                return
+            self.demoEnded = True
         progressCanvas: \ProgressCanvas = ProgressCanvasFactory.getInstance()
         features: \Features = \Features.getInstance()
         self.baseGameStatistics.add(\str(StringMaker().append(DemoCanvas.BOT_GAME_STATS).append(\str(self.baseGameStatistics)).append(CommonSeps.getInstance().NEW_LINE)))

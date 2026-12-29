@@ -15,11 +15,13 @@
 
 from __future__ import annotations
 
+import math  # NOQA
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide
 from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_fmax, java_fmin  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 from org.allbinary.graphics.form.ScrollCurrentSelectionForm import ScrollCurrentSelectionForm
@@ -28,12 +30,27 @@ from org.allbinary.graphics.form.ScrollCurrentSelectionForm import ScrollCurrent
 @java_inherited_overloads
 class CommandCurrentSelectionForm(*java_bases(ScrollCurrentSelectionForm, UpdateMyFontInterface)):
     BUTTON_GAP: \int = 3
+    GAME_MENU_BORDER: \int = 25
+    LARGE_TEXT_PART: \int = 22
+    SMALLEST_LARGE_TEXT: \int = 12
     def _java_defaults(self):
+        vars(self).setdefault("fontDebugFactory", None)
+        vars(self).setdefault("commandFormColors", None)
+        vars(self).setdefault("isLargeText", False)
+        vars(self).setdefault("isFontReady", False)
+        vars(self).setdefault("font", None)
         vars(self).setdefault("selectedAnimationArray", None)
         vars(self).setdefault("unSelectedAnimationArray", None)
 
     def _init_fields(self) -> None:
+        from javax.microedition.lcdui.Font import Font
         from org.allbinary.animation.Animation import Animation
+        from org.allbinary.graphics.font.FontDebugFactory import FontDebugFactory
+        self.fontDebugFactory: \FontDebugFactory = \FontDebugFactory.getInstance()
+        self.commandFormColors: \CommandFormColors = \CommandFormColors.getInstance()
+        if "isLargeText" not in vars(self): self.isLargeText: \bool = False
+        self.isFontReady: \bool = False
+        self.font: \Font = \Font.getDefaultFont()
         self.selectedAnimationArray: list[\Animation] = [None] * (16)
         self.unSelectedAnimationArray: list[\Animation] = [None] * (16)
 
@@ -53,13 +70,16 @@ class CommandCurrentSelectionForm(*java_bases(ScrollCurrentSelectionForm, Update
         return self.centeredLeft(\item.getMinimumWidth() + self.border)
 
 
-    def __init__(self, title: str, items: list[\ABCustomItem], border: \int, moveForSmallScreen: bool, backgroundBasicColor: \BasicColor, foregroundBasicColor: \BasicColor) -> None:
+    def __init__(self, title: str, items: list[\ABCustomItem], border: \int, moveForSmallScreen: \bool, backgroundBasicColor: \BasicColor, foregroundBasicColor: \BasicColor) -> None:
         \__class__._java_defaults(self)
         from org.allbinary.graphics.form.ItemPaintableFactory import ItemPaintableFactory
+        from org.allbinary.AndroidUtil import AndroidUtil
+        from org.allbinary.J2MEUtil import J2MEUtil
         from org.allbinary.graphics.color.BasicColor import BasicColor
         from org.allbinary.graphics.form.item.ABCustomItem import \ABCustomItem
         super().__init__(title, items, ItemPaintableFactory.getInstance(), border, -3, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor)
         \__class__._init_fields(self)
+        self.isLargeText = border == CommandCurrentSelectionForm.GAME_MENU_BORDER and not (java_predicate(AndroidUtil, "isAndroid")) and not (java_predicate(J2MEUtil, "isJ2ME"))
         self.initAnimations()
         self.addAll(items)
 
@@ -90,7 +110,7 @@ class CommandCurrentSelectionForm(*java_bases(ScrollCurrentSelectionForm, Update
 
 
     def addAt(self, index: \int, \item: \ABCustomItem) -> None:
-        from org.allbinary.J2MEUtil import J2MEUtil
+        from org.allbinary.J2MEUtil import \J2MEUtil
         from org.allbinary.animation.vector.RectangleAdjustedAnimation import RectangleAdjustedAnimation
         from org.allbinary.animation.vector.RectangleFilledAdjustedAnimation import RectangleFilledAdjustedAnimation
         from org.allbinary.graphics.color.BasicColor import \BasicColor
@@ -207,15 +227,71 @@ class CommandCurrentSelectionForm(*java_bases(ScrollCurrentSelectionForm, Update
 
 
     def paint(self, \graphics: \Graphics) -> None:
+        from javax.microedition.lcdui.Font import \Font
         from javax.microedition.lcdui.Graphics import \Graphics
+        existingFont: \Font = \graphics.getFont()
+        if not (self.isFontReady):
+            self.font = (self.createLargeFont(existingFont) if self.isLargeText else existingFont)
+            self.isFontReady = True
+        if self.isLargeText:
+            self.fontDebugFactory.setFont(self.font, \graphics)
         self.myFontProcessor.process(\graphics)
         java_super_call(super(), "paint", \graphics)
+        if self.isLargeText:
+            self.fontDebugFactory.setFont(existingFont, \graphics)
+
+
+    def createLargeFont(self, existingFont: \Font) -> \Font:
+        from javax.microedition.lcdui.Font import \Font
+        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
+        width: \int = self.rectangle.getWidth()
+        textSize: \int = java_divide(DisplayInfoSingleton.getInstance().getLastHeight(), CommandCurrentSelectionForm.LARGE_TEXT_PART)
+        largeFont: \Font = existingFont
+        isFitting: \bool = False
+        while not (isFitting) and textSize > CommandCurrentSelectionForm.SMALLEST_LARGE_TEXT:
+            largeFont = \Font.getFont(\Font.FACE_SYSTEM, \Font.STYLE_PLAIN, textSize)
+            isFitting = self.getTextWidth(largeFont) < width
+            textSize = (_jw if (_jw := textSize - 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        if not (isFitting) or largeFont.getHeight() < existingFont.getHeight():
+            return existingFont
+        return largeFont
+
+
+    def getTextWidth(self, largeFont: \Font) -> \int:
+        from org.allbinary.graphics.form.FormTypeFactory import FormTypeFactory
+        from javax.microedition.lcdui.Font import \Font
+        isHorizontal: \bool = self.formType is FormTypeFactory.getInstance().HORIZONTAL_FORM
+        size: \int = self.size()
+        total: \int = 0
+        itemWidth: \int = 0
+        for index in range(0, size):
+            itemWidth = (java_divide(largeFont.stringWidth(self.get(index).getLabel()) * 3, 2)) + self.border
+            total = ((_jw if (_jw := total + itemWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) if isHorizontal else max(total, itemWidth))
+        return total
+
+
+    # throws Exception
+    def paintButton(self, \graphics: \Graphics, index: \int, \item: \ABCustomItem, x: \int, y: \int, buttonBasicColor: \BasicColor) -> \int:
+        from javax.microedition.lcdui.Graphics import \Graphics
+        from org.allbinary.graphics.color.BasicColor import \BasicColor
+        from org.allbinary.graphics.form.item.ABCustomItem import \ABCustomItem
+        offset: \int = (_jw if (_jw := self.halfBorder + CommandCurrentSelectionForm.BUTTON_GAP) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        width: \int = \item.getMinimumWidth() + self.border - CommandCurrentSelectionForm.BUTTON_GAP
+        height: \int = \item.getMinimumHeight() + self.border - CommandCurrentSelectionForm.BUTTON_GAP
+        \graphics.setColor(\int(buttonBasicColor))
+        \graphics.fillRect((_jw if (_jw := x - offset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := y - offset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), width, height)
+        \graphics.setColor(\int(self.commandFormColors.getTextBasicColor()))
+        \graphics.drawRect((_jw if (_jw := x - offset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := y - offset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), width, height)
+        \item.paintUnselected(\graphics, (_jw if (_jw := x - offset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + ((width - self.font.stringWidth(\item.getLabel())) >> 1), (_jw if (_jw := y - offset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + ((height - \item.getMinimumHeight()) >> 1))
+        return self.scrollSelectionFormFormTypeItemIndexPaintable.paint(\graphics, index, \item, x, y)
 
 
     # throws Exception
     def paintItem(self, \graphics: \Graphics, index: \int, \item: \ABCustomItem, x: \int, y: \int) -> \int:
         from javax.microedition.lcdui.Graphics import \Graphics
         from org.allbinary.graphics.form.item.ABCustomItem import \ABCustomItem
+        if java_predicate(self.commandFormColors, "isSet"):
+            return self.paintButton(\graphics, index, \item, x, y, self.commandFormColors.getSelectedButtonBasicColor())
         self.selectedAnimationArray[index].paintXY(\graphics, x, y)
         return java_super_call(super(), "paintItem", \graphics, index, \item, x, y)
 
@@ -224,10 +300,14 @@ class CommandCurrentSelectionForm(*java_bases(ScrollCurrentSelectionForm, Update
     def paintUnselectedItem(self, \graphics: \Graphics, index: \int, \item: \ABCustomItem, x: \int, y: \int) -> \int:
         from javax.microedition.lcdui.Graphics import \Graphics
         from org.allbinary.graphics.form.item.ABCustomItem import \ABCustomItem
+        if java_predicate(self.commandFormColors, "isSet"):
+            return self.paintButton(\graphics, index, \item, x, y, self.commandFormColors.getButtonBasicColor())
         self.unSelectedAnimationArray[index].paintXY(\graphics, x, y)
         return java_super_call(super(), "paintUnselectedItem", \graphics, index, \item, x, y)
 # from javax.microedition.lcdui.Command import Command
+# from javax.microedition.lcdui.Font import Font
 # from javax.microedition.lcdui.Graphics import Graphics
+# from org.allbinary.AndroidUtil import AndroidUtil
 # from org.allbinary.J2MEUtil import J2MEUtil
 # from org.allbinary.animation.Animation import Animation
 # from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
@@ -235,6 +315,9 @@ class CommandCurrentSelectionForm(*java_bases(ScrollCurrentSelectionForm, Update
 # from org.allbinary.animation.vector.RectangleFilledAdjustedAnimation import RectangleFilledAdjustedAnimation
 # from org.allbinary.graphics.color.BasicColor import BasicColor
 # from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
+# from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
+# from org.allbinary.graphics.font.FontDebugFactory import FontDebugFactory
 # from org.allbinary.graphics.form.item.CommandTextItem import CommandTextItem
 # from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+from org.allbinary.graphics.form.CommandFormColors import CommandFormColors
 

@@ -116,6 +116,7 @@ class WorkAreaJPanel(*java_bases(JPanel, WorkAreaJPanelInterface, MyCanvasEventL
 
     def initMyComponents(self, dimension: \Dimension) -> None:
         from org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel import \WorkAreaJTreeJPanel
+        from java.util.LinkedList import LinkedList
         from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService import MyCanvasEventService
         from org.allbinary.graphics.j2me.workarea.properties.PropertiesJPanel import PropertiesJPanel
         from org.allbinary.graphics.j2me.workarea.tools.ToolJPanel import ToolJPanel

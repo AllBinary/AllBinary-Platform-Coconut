@@ -33,6 +33,7 @@ class InterfaceCastProxy(InvocationHandler):
 
     @staticmethod
     def newInstance(anyType: object) -> object:
+        from java.lang.reflect.Proxy import Proxy
         return Proxy.newProxyInstance(__import__("java.lang.ClassLoader", fromlist=["ClassLoader"]).ClassLoader.getSystemClassLoader(), \type(anyType).getInterfaces(), InterfaceCastProxy(anyType))
 
 

@@ -516,6 +516,10 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
     def close(self) -> None:
         self.basicMotionGesturesHandler.removeListener(self.menuInputProcessor)
         self.gameKeyEventHandler.removeListener(self.menuInputProcessor)
+        popupMenuInputProcessor: \BasicMenuInputProcessor = self.getPopupMenuInputProcessor()
+        if popupMenuInputProcessor is not self.menuInputProcessor:
+            self.basicMotionGesturesHandler.removeListener(popupMenuInputProcessor)
+            self.gameKeyEventHandler.removeListener(popupMenuInputProcessor)
         self.primaryPlayerQueue.clear()
         self.secondaryPlayerQueue.clear()
 
