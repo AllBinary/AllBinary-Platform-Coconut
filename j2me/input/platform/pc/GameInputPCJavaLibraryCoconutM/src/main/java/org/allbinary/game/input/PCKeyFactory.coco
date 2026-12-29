@@ -28,7 +28,7 @@ class PCKeyFactory:
         from org.allbinary.string.CommonSeps import CommonSeps
         self.keyEventWrapper: \ABKeyEventWrapper = \ABKeyEventWrapper.getInstance()
         self.UNKNOWN: \PCGameKey = \PCGameKey(self.keyEventWrapper.VK_UNDEFINED, "UNKNOWN")
-        self.ENTER: \PCGameKey = \PCGameKey(5, "Enter")
+        self.ENTER: \PCGameKey = \PCGameKey(self.keyEventWrapper.VK_ENTER, "Enter")
         self._A: \PCGameKey = \PCGameKey(self.keyEventWrapper.VK_A, "A")
         self._B: \PCGameKey = \PCGameKey(self.keyEventWrapper.VK_B, "B")
         self._C: \PCGameKey = \PCGameKey(self.keyEventWrapper.VK_C, "C")

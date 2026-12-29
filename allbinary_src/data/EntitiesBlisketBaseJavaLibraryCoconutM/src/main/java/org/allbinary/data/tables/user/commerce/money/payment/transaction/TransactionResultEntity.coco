@@ -30,12 +30,12 @@ from org.allbinary.data.tables.user.commerce.money.payment.transaction.Transacti
 class TransactionResultEntity(*java_bases(AbSqlBean, TransactionResultEntityInterface)):
     def _java_defaults(self):
         vars(self).setdefault("logUtil", None)
-        vars(self).setdefault("tableName", None)
+        vars(self).setdefault("tableName_pTransactionResultEntity", None)
 
     def _init_fields(self) -> None:
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
         self.logUtil: \LogUtil = \LogUtil.getInstance()
-        self.tableName: \str = "vresults"
+        self.tableName_pTransactionResultEntity: \str = "vresults"
 
 
     def __init__(self) -> None:
@@ -43,7 +43,7 @@ class TransactionResultEntity(*java_bases(AbSqlBean, TransactionResultEntityInte
         from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
         super().__init__(UserDbInitInfo())
         \__class__._init_fields(self)
-        self.setTableName(self.tableName)
+        self.setTableName(self.tableName_pTransactionResultEntity)
 
 
     def remove(self, userName: \str, orderNumber: \str) -> None:
@@ -122,7 +122,7 @@ class TransactionResultEntity(*java_bases(AbSqlBean, TransactionResultEntityInte
         from org.allbinary.logic.string.StringMaker import StringMaker
         paymentTransactionKeysFactory: \PaymentTransactionKeysFactory = \PaymentTransactionKeysFactory.getInstance()
         stringBuffer: \StringMaker = \StringMaker()
-        stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName).append(self.sqlStrings.START).append(OrderData.ID).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.USERNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName_pTransactionResultEntity).append(self.sqlStrings.START).append(OrderData.ID).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.USERNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(\str(paymentTransactionKeysFactory.RESULT)).append(self.sqlTypeStrings.MAX_INT_NOT_NULL).append(\str(paymentTransactionKeysFactory.PNREF)).append(self.sqlTypeStrings.TWELVE_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(\str(paymentTransactionKeysFactory.RESPMSG)).append(self.sqlTypeStrings.BLOB_NOT_NULL).append(\str(paymentTransactionKeysFactory.AUTHCODE)).append(self.sqlTypeStrings.SIX_CHAR_COLUMN_NOT_NULL).append(\str(paymentTransactionKeysFactory.AVSADDR)).append(self.sqlTypeStrings.ONE_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(\str(paymentTransactionKeysFactory.AVSZIP)).append(self.sqlTypeStrings.ONE_CHAR_COLUMN_NOT_NULL).append(\str(paymentTransactionKeysFactory.ORIGRESULT)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(\str(paymentTransactionKeysFactory.STATUS)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)

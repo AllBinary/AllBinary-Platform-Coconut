@@ -76,7 +76,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
             return self.positionList
     def _java_defaults(self):
         vars(self).setdefault("logUtil", None)
-        vars(self).setdefault("unitWaypointStrings", None)
+        vars(self).setdefault("unitWaypointStrings_pUnitWaypointBehavior2", None)
         vars(self).setdefault("basicColorFactory", None)
         vars(self).setdefault("layerDistanceUtil", None)
         vars(self).setdefault("pathFindingThreadPool", None)
@@ -100,7 +100,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
         from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
         from org.allbinary.thread.PathFindingThreadPool import PathFindingThreadPool
         self.logUtil: \LogUtil = \LogUtil.getInstance()
-        self.unitWaypointStrings: \UnitWaypointStrings = \UnitWaypointStrings.getInstance()
+        self.unitWaypointStrings_pUnitWaypointBehavior2: \UnitWaypointStrings = \UnitWaypointStrings.getInstance()
         self.basicColorFactory: \BasicColorFactory = \BasicColorFactory.getInstance()
         self.layerDistanceUtil: \LayerDistanceUtil = \LayerDistanceUtil.getInstance()
         self.pathFindingThreadPool: \ThreadPool = PathFindingThreadPool.getInstance()
@@ -229,7 +229,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
         from org.allbinary.graphics.color.BasicColorFactory import \BasicColorFactory
         from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import \GeographicMapCellPosition
         self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.setTarget(self.associatedAdvancedRTSGameLayer, self, layerInterface, anotherTargetDistance)
-        self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings.TARGET, \BasicColorFactory.getInstance().GREEN)
+        self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings_pUnitWaypointBehavior2.TARGET, \BasicColorFactory.getInstance().GREEN)
         self.associatedAdvancedRTSGameLayer.setLoad(0)
         self.setCurrentTargetDistance(anotherTargetDistance)
         self.setCurrentTargetLayerInterface(layerInterface)
@@ -253,7 +253,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
         if self.currentTargetLayerInterfaceP is not \CollidableDestroyableDamageableLayer.getNullInstance():
             if java_predicate(self.currentTargetLayerInterfaceP, "isDestroyed"):
                 self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.setTargetPath(self.associatedAdvancedRTSGameLayer)
-                self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings.KILL, self.basicColorFactory.ORANGE)
+                self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings_pUnitWaypointBehavior2.KILL, self.basicColorFactory.ORANGE)
                 self.clearTarget()
                 return
             if self.currentTargetLayerInterfaceP is self.waypointPathRunnable.getTargetLayer():
@@ -282,8 +282,8 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
             targetLayer: \AdvancedRTSGameLayer = self.targetList.get(0)
             self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processWaypoint(self.associatedAdvancedRTSGameLayer, self, targetLayer, size)
             if java_predicate(targetLayer, "isDestroyed"):
-                self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings.WAYPOINT_DESTROYED_SHORT, self.basicColorFactory.YELLOW)
-                self.removeWaypoint(targetLayer, self.unitWaypointStrings.WAYPOINT_DESTROYED)
+                self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings_pUnitWaypointBehavior2.WAYPOINT_DESTROYED_SHORT, self.basicColorFactory.YELLOW)
+                self.removeWaypoint(targetLayer, self.unitWaypointStrings_pUnitWaypointBehavior2.WAYPOINT_DESTROYED)
             else:
                 geographicMapCellPosition: \GeographicMapCellPosition = self.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition()
                 if java_predicate(self, "isTrackingWaypoint"):
@@ -293,14 +293,14 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
                     if java_predicate(self.currentGeographicMapCellHistoryP, "isAllVisited2") and self.currentTargetLayerInterfaceP is not \CollidableDestroyableDamageableLayer.getNullInstance():
                         oldWaypointLayer: \AdvancedRTSGameLayer = self.currentTargetLayerInterfaceP
                         oldWaypointLayer.getWaypointBehavior().getWaypoint().visit(self.associatedAdvancedRTSGameLayer)
-                        self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings.ALL_VISITED_SHORT, self.basicColorFactory.GREEN)
-                        self.removeWaypoint(self.currentTargetLayerInterfaceP, self.unitWaypointStrings.ALL_VISITED)
+                        self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings_pUnitWaypointBehavior2.ALL_VISITED_SHORT, self.basicColorFactory.GREEN)
+                        self.removeWaypoint(self.currentTargetLayerInterfaceP, self.unitWaypointStrings_pUnitWaypointBehavior2.ALL_VISITED)
                 elif self.currentTargetLayerInterfaceP is None or self.waypointOverridesAttacking:
                     list_: \BasicArrayList = targetLayer.getWaypointBehavior().getWaypoint().getPathsListFromCacheOnly(geographicMapCellPosition)
                     self.setWaypointPathsList(list_)
                     if self.waypointPathsListP is None:
                         self.waitingOnWaypointPath = True
-                        self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings.THINKING, self.basicColorFactory.GREEN)
+                        self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings_pUnitWaypointBehavior2.THINKING, self.basicColorFactory.GREEN)
                         self.runWaypointPathTask(targetLayer)
                         return
                     self.setWaypointPath(targetLayer)
@@ -310,13 +310,13 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
     def wander(self) -> None:
         if java_predicate(self.currentGeographicMapCellHistoryP, "isAllVisited2"):
             self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.wander(self.associatedAdvancedRTSGameLayer)
-            self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings.WANDERING, self.basicColorFactory.RED)
+            self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings_pUnitWaypointBehavior2.WANDERING, self.basicColorFactory.RED)
             self.wanderPathsList.clear()
             self.wanderPathsList.add(self.associatedAdvancedRTSGameLayer.getSurroundingGeographicMapCellPositionList())
             self.setRandomGeographicMapCellHistory(self.wanderPathsList)
         self.visitIfAtMidPoint(self.getCurrentPathGeographicMapCellPosition())
         self.updateCurrentPathGeographicMapCellPosition()
-        self.associatedAdvancedRTSGameLayer.trackTo(self.unitWaypointStrings.NEXT_PATH_NODE)
+        self.associatedAdvancedRTSGameLayer.trackTo(self.unitWaypointStrings_pUnitWaypointBehavior2.NEXT_PATH_NODE)
 
 
     def visitIfAtMidPoint(self, geographicMapCellPosition: \GeographicMapCellPosition) -> \bool:
@@ -362,7 +362,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
                 self.onEnemyMovement(layerInterface)
         if self.targetWithoutCachedPathLayerInterface is not \CollidableDestroyableDamageableLayer.getNullInstance():
             self.waitingOnTargetPath = True
-            self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings.THINKING_ABOUT_TARGET, self.basicColorFactory.GREEN)
+            self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings_pUnitWaypointBehavior2.THINKING_ABOUT_TARGET, self.basicColorFactory.GREEN)
             self.runWaypointPathTask(self.currentTargetLayerInterfaceP)
         self.getPossibleTargetList().clear()
 
@@ -374,7 +374,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
         if self.currentTargetLayerInterfaceP is not \CollidableDestroyableDamageableLayer.getNullInstance() and (self.isInSensorRange(self.currentTargetLayerInterfaceP, self.getCurrentTargetDistance()) or java_predicate(self, "isTrackingWaypoint")):
             if java_predicate(self.currentTargetLayerInterfaceP, "isDestroyed"):
                 self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.targetDestroyed(self.associatedAdvancedRTSGameLayer)
-                self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings.KILL, self.basicColorFactory.ORANGE)
+                self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings_pUnitWaypointBehavior2.KILL, self.basicColorFactory.ORANGE)
                 self.clearTarget()
                 return
             dx: \int = 0
@@ -395,7 +395,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
                 self.wander()
             else:
                 if self.associatedAdvancedRTSGameLayer.showMoreCaptionStates:
-                    self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings.STOP, self.basicColorFactory.YELLOW)
+                    self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings_pUnitWaypointBehavior2.STOP, self.basicColorFactory.YELLOW)
                 self.associatedAdvancedRTSGameLayer.allStop()
 
 
@@ -418,8 +418,8 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
             self.setRandomGeographicMapCellHistory(self.waypointPathsListP)
         else:
             waypointLayer.getWaypointBehavior().getWaypoint().visit(self.associatedAdvancedRTSGameLayer)
-            self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings.ALREADY_THERE_SHORT, self.basicColorFactory.YELLOW)
-            self.removeWaypoint(waypointLayer, self.unitWaypointStrings.ALREADY_THERE)
+            self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings_pUnitWaypointBehavior2.ALREADY_THERE_SHORT, self.basicColorFactory.YELLOW)
+            self.removeWaypoint(waypointLayer, self.unitWaypointStrings_pUnitWaypointBehavior2.ALREADY_THERE)
 
 
     # throws Exception

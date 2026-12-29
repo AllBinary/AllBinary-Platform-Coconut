@@ -27,13 +27,13 @@ class PaymentTag(TableTag):
     def _java_defaults(self):
         vars(self).setdefault("logUtil", None)
         vars(self).setdefault("storeName", None)
-        vars(self).setdefault("propertiesHashMap", None)
+        vars(self).setdefault("propertiesHashMap_pPaymentTag", None)
 
     def _init_fields(self) -> None:
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
         self.logUtil: \LogUtil = \LogUtil.getInstance()
         if "storeName" not in vars(self): self.storeName: \str = None
-        if "propertiesHashMap" not in vars(self): self.propertiesHashMap: \HashMap = None
+        if "propertiesHashMap_pPaymentTag" not in vars(self): self.propertiesHashMap_pPaymentTag: \HashMap = None
 
 
     def __init__(self) -> None:
@@ -81,8 +81,8 @@ class PaymentTag(TableTag):
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import \LogConfigTypes
         try:
             if java_predicate(self, "isEnabled"):
-                self.propertiesHashMap = StdUtil.getInstance().createHashMap()
-                self.propertiesHashMap.put(StoreFrontData.getInstance().NAME, self.storeName)
+                self.propertiesHashMap_pPaymentTag = StdUtil.getInstance().createHashMap()
+                self.propertiesHashMap_pPaymentTag.put(StoreFrontData.getInstance().NAME, self.storeName)
                 if self.getCommand() is not None:
                     if java_compare_to(self.getCommand(), PaymentData.SELECT) == 0:
                         output: \str = self.select()

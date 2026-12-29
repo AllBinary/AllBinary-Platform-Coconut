@@ -29,13 +29,13 @@ from views.admin.inventory.download.DownloadableInventoryItemView import Downloa
 class UpdateFileValidationView(*java_bases(DownloadableInventoryItemView, ValidationComponentInterface)):
     def _java_defaults(self):
         vars(self).setdefault("logUtil", None)
-        vars(self).setdefault("commonStrings", None)
+        vars(self).setdefault("commonStrings_pUpdateFileValidationView", None)
 
     def _init_fields(self) -> None:
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
         from org.allbinary.string.CommonStrings import CommonStrings
         self.logUtil: \LogUtil = \LogUtil.getInstance()
-        self.commonStrings: \CommonStrings = \CommonStrings.getInstance()
+        self.commonStrings_pUpdateFileValidationView: \CommonStrings = \CommonStrings.getInstance()
 
 
     def __init__(self, transformInfoInterface: \TransformInfoInterface) -> None:
@@ -68,30 +68,30 @@ class UpdateFileValidationView(*java_bases(DownloadableInventoryItemView, Valida
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             command: \str = self.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND)
-            if StringValidationUtil.getInstance().isEmpty(command) or java_compare_to(command, self.commonStrings.UPDATE) != 0:
+            if StringValidationUtil.getInstance().isEmpty(command) or java_compare_to(command, self.commonStrings_pUpdateFileValidationView.UPDATE) != 0:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Invalid AdminCommand=" + (command if command is not None else "null"), self, self.commonStrings.IS_VALID)
+                    self.logUtil.putF("Invalid AdminCommand=" + (command if command is not None else "null"), self, self.commonStrings_pUpdateFileValidationView.IS_VALID)
                 return False
             try:
                 inventoryEntity: \InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
                 self.itemInterface = inventoryEntity.getItem(self.id)
             except MoneyException as e:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.put("Existing Item With MoneyException", self, self.commonStrings.IS_VALID, e)
+                    self.logUtil.put("Existing Item With MoneyException", self, self.commonStrings_pUpdateFileValidationView.IS_VALID, e)
             if self.itemInterface is None:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Item Does Not Exist", self, self.commonStrings.IS_VALID)
+                    self.logUtil.putF("Item Does Not Exist", self, self.commonStrings_pUpdateFileValidationView.IS_VALID)
                 return False
             if java_predicate(\BasicItemValidation(self.itemInterface), "isValid") == False:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("BasicItem is not valid", self, self.commonStrings.IS_VALID)
+                    self.logUtil.putF("BasicItem is not valid", self, self.commonStrings_pUpdateFileValidationView.IS_VALID)
                 return False
             storeFrontInterface: \StoreFrontInterface = StoreFrontFactory.getInstance(self.getWeblisketSession().getStoreName())
             fullCategory: \str = \str(\StringMaker().append(URLGLOBALS.getWebappPath()).append(storeFrontInterface.getCurrentHostNamePath()).append(self.itemInterface.getCategory()))
             categoryFile: \AbFile = \AbFile.createAbFile(fullCategory)
             if not (java_predicate(categoryFile, "isDirectory")):
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Category Does Not Exist: " + (fullCategory if fullCategory is not None else "null"), self, self.commonStrings.IS_VALID)
+                    self.logUtil.putF("Category Does Not Exist: " + (fullCategory if fullCategory is not None else "null"), self, self.commonStrings_pUpdateFileValidationView.IS_VALID)
                 return False
             downloadableFileObject: \object = self.getRequestHashMap().get(DownloadItemData.FILE)
             if HttpFileUploadUtil.getInstance().isValid(downloadableFileObject):
@@ -147,12 +147,12 @@ class UpdateFileValidationView(*java_bases(DownloadableInventoryItemView, Valida
             downloadableItemValidation: \DownloadableItemValidation = \DownloadableItemValidation(self.downloadableItem)
             if java_predicate(downloadableItemValidation, "isValid") == False:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("DownloadableItem is not valid", self, self.commonStrings.IS_VALID)
+                    self.logUtil.putF("DownloadableItem is not valid", self, self.commonStrings_pUpdateFileValidationView.IS_VALID)
                 return False
             return True
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Exception in validation", self, self.commonStrings.IS_VALID, e)
+                self.logUtil.put("Exception in validation", self, self.commonStrings_pUpdateFileValidationView.IS_VALID, e)
             return False
 
 
@@ -186,7 +186,7 @@ class UpdateFileValidationView(*java_bases(DownloadableInventoryItemView, Valida
         try:
             stringBuffer: \StringMaker = \StringMaker()
             command: \str = self.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND)
-            if StringValidationUtil.getInstance().isEmpty(command) or java_compare_to(command, self.commonStrings.UPDATE) != 0:
+            if StringValidationUtil.getInstance().isEmpty(command) or java_compare_to(command, self.commonStrings_pUpdateFileValidationView.UPDATE) != 0:
                 return StringUtil.getInstance().EMPTY_STRING
             if self.itemInterface is None:
                 ITEM_NOT_FOUND: \str = "Item Does Not Exist"
@@ -237,7 +237,7 @@ class UpdateFileValidationView(*java_bases(DownloadableInventoryItemView, Valida
                 if java_predicate(downloadableItemValidation, "isValid") == False:
                     \log: \str = downloadableItemValidation.validationInfo()
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF(\log, self, self.commonStrings.IS_VALID)
+                        self.logUtil.putF(\log, self, self.commonStrings_pUpdateFileValidationView.IS_VALID)
                     stringBuffer.append(\log)
                     stringBuffer.append("<br/>")
             return \str(stringBuffer)
@@ -262,7 +262,7 @@ class UpdateFileValidationView(*java_bases(DownloadableInventoryItemView, Valida
                         stringBuffer: \StringMaker = \StringMaker()
                         stringBuffer.append("File name is not valid: ")
                         stringBuffer.append(fileName)
-                        self.logUtil.putF(\str(stringBuffer), self, self.commonStrings.IS_VALID)
+                        self.logUtil.putF(\str(stringBuffer), self, self.commonStrings_pUpdateFileValidationView.IS_VALID)
                     return False
                 else:
                     pass
@@ -273,7 +273,7 @@ class UpdateFileValidationView(*java_bases(DownloadableInventoryItemView, Valida
                     stringBuffer.appendlong(size)
                     stringBuffer.append(">")
                     stringBuffer.appendint(fileData.MAXDOWNLOADABLEFILESIZE)
-                    self.logUtil.putF(\str(stringBuffer), self, self.commonStrings.IS_VALID)
+                    self.logUtil.putF(\str(stringBuffer), self, self.commonStrings_pUpdateFileValidationView.IS_VALID)
                 return False
         else:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
@@ -282,7 +282,7 @@ class UpdateFileValidationView(*java_bases(DownloadableInventoryItemView, Valida
                 stringBuffer.appendlong(size)
                 stringBuffer.append(">")
                 stringBuffer.appendint(fileData.MINDOWNLOADABLEFILESIZE)
-                self.logUtil.putF(\str(stringBuffer), self, self.commonStrings.IS_VALID)
+                self.logUtil.putF(\str(stringBuffer), self, self.commonStrings_pUpdateFileValidationView.IS_VALID)
             return False
         return True
 

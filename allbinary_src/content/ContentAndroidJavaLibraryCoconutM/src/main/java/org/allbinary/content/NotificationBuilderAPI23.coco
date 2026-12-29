@@ -31,7 +31,8 @@ class NotificationBuilderAPI23(NotificationBuilder):
     def build(self, context: \Context, command: \Command, message: str, integer: int, pendingIntent: \PendingIntent) -> \Parcelable:
         from javax.microedition.lcdui.Command import Command
         from android.app.Notification import Notification
-        from android.app.Notification.Builder import Builder
+        from android.app.Notification import \Notification
+        Builder = \Notification.Builder
         from android.app.PendingIntent import PendingIntent
         from android.content.Context import Context
         from android.os.Parcelable import Parcelable

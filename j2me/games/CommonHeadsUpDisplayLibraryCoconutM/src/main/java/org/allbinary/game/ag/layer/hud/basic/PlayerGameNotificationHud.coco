@@ -29,7 +29,7 @@ class PlayerGameNotificationHud(*java_bases(GameNotificationHud, UpdateMyFontInt
     def _java_defaults(self):
         vars(self).setdefault("gameTickTimeDelayHelper", None)
         vars(self).setdefault("EMPTY_STRING", None)
-        vars(self).setdefault("displayInfo", None)
+        vars(self).setdefault("displayInfo_pPlayerGameNotificationHud", None)
         vars(self).setdefault("timeDelayHelper", None)
         vars(self).setdefault("circularIndexUtil", None)
         vars(self).setdefault("gameNotification", None)
@@ -53,7 +53,7 @@ class PlayerGameNotificationHud(*java_bases(GameNotificationHud, UpdateMyFontInt
         from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
         self.gameTickTimeDelayHelper: \GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
         self.EMPTY_STRING: \str = StringUtil.getInstance().EMPTY_STRING
-        self.displayInfo: \DisplayInfoSingleton = \DisplayInfoSingleton.getInstance()
+        self.displayInfo_pPlayerGameNotificationHud: \DisplayInfoSingleton = \DisplayInfoSingleton.getInstance()
         self.timeDelayHelper: \TimeDelayHelper = \TimeDelayHelper(0)
         if "circularIndexUtil" not in vars(self): self.circularIndexUtil: \CircularIndexUtil = None
         self.gameNotification: \GameNotification = \GameNotification()
@@ -149,7 +149,7 @@ class PlayerGameNotificationHud(*java_bases(GameNotificationHud, UpdateMyFontInt
     # throws Exception
     def setAndRemoveProcess(self) -> None:
         from org.allbinary.graphics.color.BasicColor import \BasicColor
-        self.setX((self.displayInfo.getLastWidth() - self.width) >> 1)
+        self.setX((self.displayInfo_pPlayerGameNotificationHud.getLastWidth() - self.width) >> 1)
         self.point.setX(self.getX())
         self.point.setY(self.getY())
         \time: \int = self.gameNotification.timeList.removeAt(0)
@@ -172,7 +172,7 @@ class PlayerGameNotificationHud(*java_bases(GameNotificationHud, UpdateMyFontInt
     def setNextUnremoveableProcess(self) -> None:
         from org.allbinary.graphics.color.BasicColor import \BasicColor
         index: \int = self.circularIndexUtil.getIndex()
-        self.setX((self.displayInfo.getLastWidth() - self.width) >> 1)
+        self.setX((self.displayInfo_pPlayerGameNotificationHud.getLastWidth() - self.width) >> 1)
         self.point.setX(self.getX())
         self.point.setY(self.getY())
         \time: \int = self.permanentGameNotification.timeList.objectArray[index]

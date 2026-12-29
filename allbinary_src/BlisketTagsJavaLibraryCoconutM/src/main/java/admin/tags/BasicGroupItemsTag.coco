@@ -23,10 +23,10 @@ from admin.tags.TableTag import TableTag
 @java_inherited_overloads
 class BasicGroupItemsTag(TableTag):
     def _java_defaults(self):
-        vars(self).setdefault("propertiesHashMap", None)
+        vars(self).setdefault("propertiesHashMap_pBasicGroupItemsTag", None)
 
     def _init_fields(self) -> None:
-        if "propertiesHashMap" not in vars(self): self.propertiesHashMap: \HashMap = None
+        if "propertiesHashMap_pBasicGroupItemsTag" not in vars(self): self.propertiesHashMap_pBasicGroupItemsTag: \HashMap = None
 
 
     def __init__(self) -> None:

@@ -37,7 +37,7 @@ class UnitLayer(*java_bases(\AdvancedRTSGameLayer, BuildingEventListenerInterfac
         vars(self).setdefault("basicColorFactory", None)
         vars(self).setdefault("groupCommonFactory", None)
         vars(self).setdefault("layerPartialCellPositionsUtil", None)
-        vars(self).setdefault("layerDistanceUtil", None)
+        vars(self).setdefault("layerDistanceUtil_pUnitLayer", None)
         vars(self).setdefault("angleFactory", None)
         vars(self).setdefault("cellPositionFactory", None)
         vars(self).setdefault("maxResourceLoad", 0)
@@ -86,7 +86,7 @@ class UnitLayer(*java_bases(\AdvancedRTSGameLayer, BuildingEventListenerInterfac
         self.basicColorFactory: \BasicColorFactory = \BasicColorFactory.getInstance()
         self.groupCommonFactory: \GroupCommonFactory = \GroupCommonFactory.getInstance()
         self.layerPartialCellPositionsUtil: \LayerPartialCellPositionsUtil = \LayerPartialCellPositionsUtil.getInstance()
-        self.layerDistanceUtil: \LayerDistanceUtil = \LayerDistanceUtil.getInstance()
+        self.layerDistanceUtil_pUnitLayer: \LayerDistanceUtil = \LayerDistanceUtil.getInstance()
         self.angleFactory: \AngleFactory = \AngleFactory.getInstance()
         self.cellPositionFactory: \CellPositionFactory = \CellPositionFactory.getInstance()
         if "maxResourceLoad" not in vars(self): self.maxResourceLoad: \int = 0
@@ -303,7 +303,7 @@ class UnitLayer(*java_bases(\AdvancedRTSGameLayer, BuildingEventListenerInterfac
         for index in range((_jw if (_jw := pathsList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             geographicMapCellPositionBasicArrayList: \BasicArrayList = pathsList.get(index)
             geographicMapCellPosition: \GeographicMapCellPosition = geographicMapCellPositionBasicArrayList.get((_jw if (_jw := geographicMapCellPositionBasicArrayList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
-            currentDistance = self.layerDistanceUtil.getDistanceAt(self, geographicMapCellPosition.getMidPoint())
+            currentDistance = self.layerDistanceUtil_pUnitLayer.getDistanceAt(self, geographicMapCellPosition.getMidPoint())
             if currentDistance < shortestDistance:
                 shortestDistance = currentDistance
                 closestIndex = index

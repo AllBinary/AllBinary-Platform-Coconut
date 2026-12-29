@@ -29,7 +29,7 @@ class MultiSelectPaintable(SelectionHudPaintable):
         vars(self).setdefault("totalCharArray", None)
         vars(self).setdefault("rootNamesString", None)
         vars(self).setdefault("TOTAL", None)
-        vars(self).setdefault("backgroundColor", 0)
+        vars(self).setdefault("backgroundColor_pMultiSelectPaintable", 0)
         vars(self).setdefault("totalWidth", 0)
         vars(self).setdefault("textLine2Y", 0)
 
@@ -42,7 +42,7 @@ class MultiSelectPaintable(SelectionHudPaintable):
         self.totalCharArray: list[\str] = NullUtil.getInstance().NULL_CHAR_ARRAY
         self.rootNamesString: \str = StringUtil.getInstance().EMPTY_STRING
         self.TOTAL: \str = "Total Selected: "
-        self.backgroundColor: \int = \int(BasicColorFactory.getInstance().GREY)
+        self.backgroundColor_pMultiSelectPaintable: \int = \int(BasicColorFactory.getInstance().GREY)
         if "totalWidth" not in vars(self): self.totalWidth: \int = 0
         if "textLine2Y" not in vars(self): self.textLine2Y: \int = 0
 
@@ -89,7 +89,7 @@ class MultiSelectPaintable(SelectionHudPaintable):
 
     def paint(self, \graphics: \Graphics) -> None:
         from javax.microedition.lcdui.Graphics import \Graphics
-        \graphics.setColor(self.backgroundColor)
+        \graphics.setColor(self.backgroundColor_pMultiSelectPaintable)
         \graphics.drawRect(self.getX(), self.y, self.getWidth(), self.getHeight())
         \graphics.setColor(self.getColor())
         \graphics.drawString(self.TOTAL, self.textX, self.y, 0)

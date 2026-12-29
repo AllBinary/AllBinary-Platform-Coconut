@@ -27,10 +27,10 @@ from org.allbinary.data.tables.log.LogTableEntityInterface import LogTableEntity
 @java_inherited_overloads
 class LogTableEntity(*java_bases(AbSqlBean, LogTableEntityInterface)):
     def _java_defaults(self):
-        vars(self).setdefault("tableName", None)
+        vars(self).setdefault("tableName_pLogTableEntity", None)
 
     def _init_fields(self) -> None:
-        self.tableName: \str = "log"
+        self.tableName_pLogTableEntity: \str = "log"
 
 
     def __init__(self) -> None:
@@ -38,7 +38,7 @@ class LogTableEntity(*java_bases(AbSqlBean, LogTableEntityInterface)):
         from org.allbinary.business.init.db.LogDbInitInfo import LogDbInitInfo
         super().__init__(LogDbInitInfo())
         \__class__._init_fields(self)
-        self.setTableName(self.tableName)
+        self.setTableName(self.tableName_pLogTableEntity)
 
 
     def createTableStatement(self) -> \str:
@@ -47,7 +47,7 @@ class LogTableEntity(*java_bases(AbSqlBean, LogTableEntityInterface)):
         from org.allbinary.logic.string.StringMaker import StringMaker
         abeHttpRequestInfoData: \AbeHttpRequestInfoData = \AbeHttpRequestInfoData.getInstance()
         stringBuffer: \StringMaker = \StringMaker()
-        stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName).append(self.sqlStrings.START).append(self.sqlStrings.ID).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.HTTP_USER_AGENT).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.REMOTE_HOST).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(abeHttpRequestInfoData.REMOTE_ADDRESS).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.REQUEST_FILE_PATH).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.REMOTE_PORT).append(self.sqlTypeStrings.MAX_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(self.sqlStrings.ID).append(self.sqlStrings.END)
+        stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName_pLogTableEntity).append(self.sqlStrings.START).append(self.sqlStrings.ID).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.HTTP_USER_AGENT).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.REMOTE_HOST).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(abeHttpRequestInfoData.REMOTE_ADDRESS).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.REQUEST_FILE_PATH).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.REMOTE_PORT).append(self.sqlTypeStrings.MAX_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(self.sqlStrings.ID).append(self.sqlStrings.END)
         return \str(stringBuffer)
 
 

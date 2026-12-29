@@ -26,14 +26,14 @@ from org.allbinary.game.health.HealthBarAnimation import HealthBarAnimation
 class HealthBarThreedAnimation(HealthBarAnimation):
     def _java_defaults(self):
         vars(self).setdefault("rectangle", None)
-        vars(self).setdefault("basicColorFactory", None)
+        vars(self).setdefault("basicColorFactory_pHealthBarThreedAnimation", None)
         vars(self).setdefault("object3dProcessor", None)
 
     def _init_fields(self) -> None:
         from org.allbinary.graphics.threed.min3d.renderer.Object3dProcessorUtil import Object3dProcessorUtil
         from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
         if "rectangle" not in vars(self): self.rectangle: \Rectangle = None
-        self.basicColorFactory: \BasicColorFactory = \BasicColorFactory.getInstance()
+        self.basicColorFactory_pHealthBarThreedAnimation: \BasicColorFactory = \BasicColorFactory.getInstance()
         self.object3dProcessor: \Object3dProcessor = Object3dProcessorUtil.getInstance().getInstanceObject3dProcessor()
 
 
@@ -43,7 +43,7 @@ class HealthBarThreedAnimation(HealthBarAnimation):
         from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         super().__init__(layerInterface, location)
         \__class__._init_fields(self)
-        self.basicColor = self.basicColorFactory.GREEN
+        self.basicColor = self.basicColorFactory_pHealthBarThreedAnimation.GREEN
         self.colorP = \int(self.basicColor)
         self.rectangle = Rectangle(0.0, 0.0, 1, 1, self.basicColor)
         self.rectangle.setDoubleSidedEnabled(True)

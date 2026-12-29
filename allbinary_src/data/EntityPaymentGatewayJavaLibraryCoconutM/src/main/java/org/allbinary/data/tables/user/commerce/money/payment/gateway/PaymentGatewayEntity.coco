@@ -30,12 +30,12 @@ from org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewa
 class PaymentGatewayEntity(*java_bases(AbSqlBean, PaymentGatewayEntityInterface)):
     def _java_defaults(self):
         vars(self).setdefault("logUtil", None)
-        vars(self).setdefault("tableName", None)
+        vars(self).setdefault("tableName_pPaymentGatewayEntity", None)
 
     def _init_fields(self) -> None:
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
         self.logUtil: \LogUtil = \LogUtil.getInstance()
-        self.tableName: \str = "paymentgateways"
+        self.tableName_pPaymentGatewayEntity: \str = "paymentgateways"
 
 
     def __init__(self) -> None:
@@ -45,7 +45,7 @@ class PaymentGatewayEntity(*java_bases(AbSqlBean, PaymentGatewayEntityInterface)
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         super().__init__(UserDbInitInfo())
         \__class__._init_fields(self)
-        self.setTableName(self.tableName)
+        self.setTableName(self.tableName_pPaymentGatewayEntity)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
             self.logUtil.putF(self.commonStrings.CONSTRUCTOR, self, self.commonStrings.CONSTRUCTOR)
 
@@ -217,7 +217,7 @@ class PaymentGatewayEntity(*java_bases(AbSqlBean, PaymentGatewayEntityInterface)
         from org.allbinary.logic.string.StringMaker import StringMaker
         stringBuffer: \StringMaker = \StringMaker()
         stringBuffer.append(self.sqlStrings.CREATE_TABLE)
-        stringBuffer.append(self.tableName)
+        stringBuffer.append(self.tableName_pPaymentGatewayEntity)
         stringBuffer.append(self.sqlStrings.START)
         stringBuffer.append(\str(PaymentGatewayData.ID))
         stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL)

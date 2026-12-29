@@ -31,12 +31,12 @@ from org.allbinary.data.tables.user.commerce.money.payment.PaymentEntityInterfac
 class PaymentEntity(*java_bases(AbSqlBean, PaymentEntityInterface)):
     def _java_defaults(self):
         vars(self).setdefault("logUtil", None)
-        vars(self).setdefault("tableName", None)
+        vars(self).setdefault("tableName_pPaymentEntity", None)
 
     def _init_fields(self) -> None:
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
         self.logUtil: \LogUtil = \LogUtil.getInstance()
-        self.tableName: \str = "payment"
+        self.tableName_pPaymentEntity: \str = "payment"
 
 
     def __init__(self) -> None:
@@ -44,7 +44,7 @@ class PaymentEntity(*java_bases(AbSqlBean, PaymentEntityInterface)):
         from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
         super().__init__(UserDbInitInfo())
         \__class__._init_fields(self)
-        self.setTableName(self.tableName)
+        self.setTableName(self.tableName_pPaymentEntity)
 
 
     def getLastId(self, userName: \str) -> \str:
@@ -194,7 +194,7 @@ class PaymentEntity(*java_bases(AbSqlBean, PaymentEntityInterface)):
         from org.allbinary.logic.string.StringMaker import StringMaker
         entryData: \EntryData = \EntryData.getInstance()
         stringBuffer: \StringMaker = \StringMaker()
-        stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName).append(self.sqlStrings.START).append(PaymentData.ID).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL).append(UserData.USERNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.DEFAULT).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.NAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.TYPE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.EXPIRATION).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.NUMBER).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.ENCRYPTION).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(PaymentData.ID).append(self.sqlStrings.END)
+        stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName_pPaymentEntity).append(self.sqlStrings.START).append(PaymentData.ID).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL).append(UserData.USERNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.DEFAULT).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.NAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.TYPE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.EXPIRATION).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.NUMBER).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.ENCRYPTION).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(PaymentData.ID).append(self.sqlStrings.END)
         return \str(stringBuffer)
 
 

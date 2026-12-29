@@ -27,7 +27,7 @@ class InitInfoEntity(InitSql):
     def _java_defaults(self):
         vars(self).setdefault("NAME", None)
         vars(self).setdefault("NOTHING", None)
-        vars(self).setdefault("tableName", None)
+        vars(self).setdefault("tableName_pInitInfoEntity", None)
         vars(self).setdefault("tableData", None)
         vars(self).setdefault("NOT_IN_DB", None)
         vars(self).setdefault("METHOD_GET", None)
@@ -39,7 +39,7 @@ class InitInfoEntity(InitSql):
     def _init_fields(self) -> None:
         self.NAME: \str = "InitInfoEntity"
         self.NOTHING: \str = "NOTHING"
-        self.tableName: \str = "initdata"
+        self.tableName_pInitInfoEntity: \str = "initdata"
         if "tableData" not in vars(self): self.tableData: \str = None
         self.NOT_IN_DB: \str = "Not In DB"
         self.METHOD_GET: \str = "get()"
@@ -60,7 +60,7 @@ class InitInfoEntity(InitSql):
         \__class__._init_fields(self)
         stringBuffer: \StringMaker = \StringMaker()
         stringBuffer.append(self.sqlStrings.CREATE_TABLE)
-        stringBuffer.append(self.tableName)
+        stringBuffer.append(self.tableName_pInitInfoEntity)
         stringBuffer.append(self.sqlStrings.START)
         stringBuffer.append(self.NOTHING)
         stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
@@ -74,7 +74,7 @@ class InitInfoEntity(InitSql):
         stringBuffer.append(self.NOTHING)
         stringBuffer.append(self.sqlStrings.END)
         self.tableData = \str(stringBuffer)
-        self.setTable(self.tableName)
+        self.setTable(self.tableName_pInitInfoEntity)
 
 
     def get(self) -> bool:
@@ -153,7 +153,7 @@ class InitInfoEntity(InitSql):
         from org.allbinary.logic.io.path.AbPathData import AbPathData
         from org.allbinary.logic.string.StringMaker import \StringMaker
         if java_super_call(super(), "createTable", self.tableData):
-            return (self.tableName if self.tableName is not None else "null") + (self.CREATED_SUCCESS if self.CREATED_SUCCESS is not None else "null")
+            return (self.tableName_pInitInfoEntity if self.tableName_pInitInfoEntity is not None else "null") + (self.CREATED_SUCCESS if self.CREATED_SUCCESS is not None else "null")
         else:
             stringBuffer: \StringMaker = \StringMaker()
             stringBuffer.append(self.FAILED_TO_CREATE)

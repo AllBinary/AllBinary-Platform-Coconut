@@ -69,7 +69,8 @@ class MultipartRequestParams(RequestParams):
         from org.allbinary.logic.communication.http.file.upload.AbFileUploadFactory import AbFileUploadFactory
         from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
         from org.apache.commons.fileupload.FileItem import FileItem
-        from org.apache.commons.fileupload.FileUploadBase.InvalidContentTypeException import InvalidContentTypeException
+        from org.apache.commons.fileupload.FileUploadBase import FileUploadBase
+        InvalidContentTypeException = FileUploadBase.InvalidContentTypeException
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:

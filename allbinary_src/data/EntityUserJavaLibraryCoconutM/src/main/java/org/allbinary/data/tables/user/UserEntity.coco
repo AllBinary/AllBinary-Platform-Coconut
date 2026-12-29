@@ -28,7 +28,7 @@ from org.allbinary.data.tables.user.UserEntityInterface import UserEntityInterfa
 class UserEntity(*java_bases(AbSqlBean, UserEntityInterface)):
     def _java_defaults(self):
         vars(self).setdefault("logUtil", None)
-        vars(self).setdefault("tableName", None)
+        vars(self).setdefault("tableName_pUserEntity", None)
         vars(self).setdefault("COMMAND_SUCCESS_FOR_USER", None)
         vars(self).setdefault("PASSWORD_LABEL", None)
         vars(self).setdefault("EQUALS", None)
@@ -41,7 +41,7 @@ class UserEntity(*java_bases(AbSqlBean, UserEntityInterface)):
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
         from org.allbinary.string.CommonSeps import CommonSeps
         self.logUtil: \LogUtil = \LogUtil.getInstance()
-        self.tableName: \str = "user"
+        self.tableName_pUserEntity: \str = "user"
         self.COMMAND_SUCCESS_FOR_USER: \str = "Command Success for user: "
         self.PASSWORD_LABEL: \str = " Password: "
         self.EQUALS: \str = "=="
@@ -56,7 +56,7 @@ class UserEntity(*java_bases(AbSqlBean, UserEntityInterface)):
         from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
         super().__init__(UserDbInitInfo())
         \__class__._init_fields(self)
-        self.setTableName(self.tableName)
+        self.setTableName(self.tableName_pUserEntity)
 
 
     def insert(self, values: \BasicArrayList) -> None:
@@ -244,7 +244,7 @@ class UserEntity(*java_bases(AbSqlBean, UserEntityInterface)):
         from org.allbinary.logic.string.StringMaker import \StringMaker
         entryData: \EntryData = \EntryData.getInstance()
         stringBuffer: \StringMaker = \StringMaker()
-        stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName).append(self.sqlStrings.START).append(UserData.USERNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.PREFIXNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.FIRSTNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.LASTNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.MIDDLENAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.SUFFIXNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.COMPANY).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.POSITIONATCOMPANY).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.MAINEMAIL).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.SECONDARYEMAIL).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.HOMEPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.CELLPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.WORKPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.OTHERCONTACT).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.ELECTRONICDEVICE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.FAX).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserRoleData.NAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.CONFIGURATION).append(self.sqlTypeStrings.BLOB_NOT_NULL).append(UserData.PERMISSIONS).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(entryData.ENCRYPTION).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(UserData.SECRET).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.PASSWORD).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.ENABLE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(entryData.TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.LASTMODIFIED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(UserData.USERNAME).append(self.sqlStrings.END)
+        stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName_pUserEntity).append(self.sqlStrings.START).append(UserData.USERNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.PREFIXNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.FIRSTNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.LASTNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.MIDDLENAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.SUFFIXNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.COMPANY).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.POSITIONATCOMPANY).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.MAINEMAIL).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.SECONDARYEMAIL).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.HOMEPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.CELLPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.WORKPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.OTHERCONTACT).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.ELECTRONICDEVICE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.FAX).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserRoleData.NAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.CONFIGURATION).append(self.sqlTypeStrings.BLOB_NOT_NULL).append(UserData.PERMISSIONS).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(entryData.ENCRYPTION).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(UserData.SECRET).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.PASSWORD).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.ENABLE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(entryData.TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.LASTMODIFIED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(UserData.USERNAME).append(self.sqlStrings.END)
         return \str(stringBuffer)
 
 

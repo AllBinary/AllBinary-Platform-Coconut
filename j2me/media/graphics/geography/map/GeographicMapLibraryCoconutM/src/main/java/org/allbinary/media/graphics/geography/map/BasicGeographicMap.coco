@@ -31,14 +31,14 @@ class BasicGeographicMap(*java_bases(SimpleGeographicMap, GeographicMapInterface
         vars(self).setdefault("mathUtil", None)
         vars(self).setdefault("geographicMapCellPositionFactory", None)
         vars(self).setdefault("geographicMapCellPositionFactoryInterface", None)
-        vars(self).setdefault("geographicMapCellTypeFactory", None)
+        vars(self).setdefault("geographicMapCellTypeFactory_pBasicGeographicMap", None)
 
     def _init_fields(self) -> None:
         from org.allbinary.logic.math.MathUtil import MathUtil
         self.mathUtil: \MathUtil = \MathUtil.getInstance()
         if "geographicMapCellPositionFactory" not in vars(self): self.geographicMapCellPositionFactory: \BasicGeographicMapCellPositionFactory = None
         if "geographicMapCellPositionFactoryInterface" not in vars(self): self.geographicMapCellPositionFactoryInterface: \GeographicMapCellPositionFactoryInterface = None
-        if "geographicMapCellTypeFactory" not in vars(self): self.geographicMapCellTypeFactory: \GeographicMapCellTypeFactory = None
+        if "geographicMapCellTypeFactory_pBasicGeographicMap" not in vars(self): self.geographicMapCellTypeFactory_pBasicGeographicMap: \GeographicMapCellTypeFactory = None
 
 
     def __init__(self, \id: \int, name: str, cellTypeIdToGeographicMapCellType: list[\int], tiledLayer: \AllBinaryTiledLayer, foregroundBasicColor: \BasicColor, backgroundBasicColor: \BasicColor, geographicMapCellPositionFactoryInterface: \GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: \GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: \GeographicMapCellTypeFactory) -> None:
@@ -49,7 +49,7 @@ class BasicGeographicMap(*java_bases(SimpleGeographicMap, GeographicMapInterface
         \__class__._init_fields(self)
         self.geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface
         self.geographicMapCellPositionFactory = geographicMapCellPositionBaseFactory.getInstance(self)
-        self.geographicMapCellTypeFactory = geographicMapCellTypeFactory
+        self.geographicMapCellTypeFactory_pBasicGeographicMap = geographicMapCellTypeFactory
 
 
     # throws Exception
@@ -222,7 +222,7 @@ class BasicGeographicMap(*java_bases(SimpleGeographicMap, GeographicMapInterface
 
 
     def getGeographicMapCellTypeFactory(self) -> \GeographicMapCellTypeFactory:
-        return self.geographicMapCellTypeFactory
+        return self.geographicMapCellTypeFactory_pBasicGeographicMap
 
 
     def getId(self) -> \int:

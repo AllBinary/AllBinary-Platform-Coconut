@@ -30,14 +30,14 @@ class InventoryEntity(*java_bases(AbSqlBean, InventoryEntityInterface)):
     def _java_defaults(self):
         vars(self).setdefault("logUtil", None)
         vars(self).setdefault("basicItemData", None)
-        vars(self).setdefault("tableName", None)
+        vars(self).setdefault("tableName_pInventoryEntity", None)
 
     def _init_fields(self) -> None:
         from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
         self.logUtil: \LogUtil = \LogUtil.getInstance()
         self.basicItemData: \BasicItemData = \BasicItemData.getInstance()
-        self.tableName: \str = "basicinventory"
+        self.tableName_pInventoryEntity: \str = "basicinventory"
 
 
     def __init__(self) -> None:
@@ -45,7 +45,7 @@ class InventoryEntity(*java_bases(AbSqlBean, InventoryEntityInterface)):
         from org.allbinary.business.init.db.InventoryDbInitInfo import InventoryDbInitInfo
         super().__init__(InventoryDbInitInfo())
         \__class__._init_fields(self)
-        self.setTableName(self.tableName)
+        self.setTableName(self.tableName_pInventoryEntity)
 
 
     def insert(self, values: \BasicArrayList) -> None:
@@ -124,7 +124,7 @@ class InventoryEntity(*java_bases(AbSqlBean, InventoryEntityInterface)):
         from org.allbinary.logic.string.StringMaker import StringMaker
         stringBuffer: \StringMaker = \StringMaker()
         stringBuffer.append(self.sqlStrings.CREATE_TABLE)
-        stringBuffer.append(self.tableName)
+        stringBuffer.append(self.tableName_pInventoryEntity)
         stringBuffer.append(self.sqlStrings.START)
         stringBuffer.append(self.basicItemData.ID)
         stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)

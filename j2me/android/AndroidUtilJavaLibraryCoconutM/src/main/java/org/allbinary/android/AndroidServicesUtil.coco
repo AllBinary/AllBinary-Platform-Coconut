@@ -45,7 +45,8 @@ class AndroidServicesUtil:
     def isServiceRunning(self, name: \str) -> bool:
         from java.util.List import List
         from android.app.ActivityManager import ActivityManager
-        from android.app.ActivityManager.RunningServiceInfo import RunningServiceInfo
+        from android.app.ActivityManager import \ActivityManager
+        RunningServiceInfo = \ActivityManager.RunningServiceInfo
         from android.content.ComponentName import ComponentName
         from android.content.Context import Context
         activityManager: \ActivityManager = self.resourceUtil.getContext().getSystemService(Context.ACTIVITY_SERVICE)

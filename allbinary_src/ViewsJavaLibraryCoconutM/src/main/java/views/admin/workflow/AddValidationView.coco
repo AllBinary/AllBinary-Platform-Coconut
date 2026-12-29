@@ -28,13 +28,13 @@ from views.admin.workflow.WorkFlowView import WorkFlowView
 class AddValidationView(*java_bases(WorkFlowView, ValidationComponentInterface)):
     def _java_defaults(self):
         vars(self).setdefault("logUtil", None)
-        vars(self).setdefault("abeClientInformation", None)
+        vars(self).setdefault("abeClientInformation_pAddValidationView", None)
 
     def _init_fields(self) -> None:
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
         from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
         self.logUtil: \LogUtil = \LogUtil.getInstance()
-        self.abeClientInformation: \AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
+        self.abeClientInformation_pAddValidationView: \AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
 
 
     def __init__(self, transformInfoInterface: \TransformInfoInterface) -> None:
@@ -43,7 +43,7 @@ class AddValidationView(*java_bases(WorkFlowView, ValidationComponentInterface))
         from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
         super().__init__(transformInfoInterface)
         \__class__._init_fields(self)
-        self.workFlowInterface = NewWorkFlowFactory.getInstance().getInstance(self.abeClientInformation, self.getPropertiesHashMap(), self.getPageContext())
+        self.workFlowInterface = NewWorkFlowFactory.getInstance().getInstance(self.abeClientInformation_pAddValidationView, self.getPropertiesHashMap(), self.getPageContext())
 
 
     def isValid(self) -> bool:
