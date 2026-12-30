@@ -34,6 +34,8 @@ class OpenGLESGL11VBOImage(OpenGLESImage):
         vars(self).setdefault("regionTextureVertexFloatBuffer", None)
 
     def _init_fields(self) -> None:
+        from java.nio.ByteBuffer import ByteBuffer
+        from java.nio.ByteOrder import ByteOrder
         from org.allbinary.opengles.GLUtil import GLUtil
         self.glUtil: \GLUtil = \GLUtil.getInstance()
         self.textureVertexFloatBuffer: \FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer()
@@ -45,14 +47,15 @@ class OpenGLESGL11VBOImage(OpenGLESImage):
 
     def __init__(self, \image: \Image, bitmapFactory: \PlatformBitmapBaseFactory, textureFactory: \PlatformTextureBaseFactory) -> None:
         \__class__._java_defaults(self)
+        from java.nio.FloatBuffer import FloatBuffer
         from javax.microedition.lcdui.Image import Image
         from org.allbinary.platform.graphics.PlatformBitmapBaseFactory import PlatformBitmapBaseFactory
         from org.allbinary.platform.opengles.PlatformTextureBaseFactory import PlatformTextureBaseFactory
         super().__init__(\image, bitmapFactory, textureFactory)
         \__class__._init_fields(self)
         self.initVertices()
-        self.regionRectangleVertexFloatBuffer.put(FloatBuffer.wrap(self.regionRectangleFloatArray))
-        self.regionTextureVertexFloatBuffer.put(FloatBuffer.wrap(self.regionTextureRectangleFloatArray))
+        self.regionRectangleVertexFloatBuffer.put(\FloatBuffer.wrap(self.regionRectangleFloatArray))
+        self.regionTextureVertexFloatBuffer.put(\FloatBuffer.wrap(self.regionTextureRectangleFloatArray))
 
 
     def initVertices(self) -> None:

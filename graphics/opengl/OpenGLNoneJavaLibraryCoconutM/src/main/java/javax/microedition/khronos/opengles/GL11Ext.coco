@@ -46,6 +46,7 @@ class GL11Ext(GL):
 
 
     def glDrawTexfvOES_j1(self, coords: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import FloatBuffer
         raise NotImplementedError()
 
     def glDrawTexfvOES(self, *args):
@@ -63,6 +64,7 @@ class GL11Ext(GL):
 
 
     def glDrawTexivOES_j1(self, coords: \IntBuffer) -> None:
+        from java.nio.IntBuffer import IntBuffer
         raise NotImplementedError()
 
     def glDrawTexivOES(self, *args):
@@ -80,6 +82,7 @@ class GL11Ext(GL):
 
 
     def glDrawTexsvOES_j1(self, coords: \ShortBuffer) -> None:
+        from java.nio.ShortBuffer import ShortBuffer
         raise NotImplementedError()
 
     def glDrawTexsvOES(self, *args):
@@ -97,6 +100,7 @@ class GL11Ext(GL):
 
 
     def glDrawTexxvOES_j1(self, coords: \IntBuffer) -> None:
+        from java.nio.IntBuffer import \IntBuffer
         raise NotImplementedError()
 
     def glDrawTexxvOES(self, *args):
@@ -119,6 +123,7 @@ class GL11Ext(GL):
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     def glMatrixIndexPointerOES_j4_1(self, size: \int, type_: \int, stride: \int, pointer: \Buffer) -> None:
+        from java.nio.Buffer import Buffer
         raise NotImplementedError()
 
 
@@ -138,6 +143,7 @@ class GL11Ext(GL):
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
     def glWeightPointerOES_j4_1(self, size: \int, type_: \int, stride: \int, pointer: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         raise NotImplementedError()
 
 

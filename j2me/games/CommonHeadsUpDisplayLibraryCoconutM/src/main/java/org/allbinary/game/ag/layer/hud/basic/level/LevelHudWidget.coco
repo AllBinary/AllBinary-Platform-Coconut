@@ -15,9 +15,11 @@
 
 from __future__ import annotations
 
+import math  # NOQA
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round  # NOQA
+from java.lang.JavaRuntimeStatic import java_fmax, java_fmin  # NOQA
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.game.graphics.hud.BasicHud import BasicHud
 from org.allbinary.graphics.paint.PaintableInterface import PaintableInterface
@@ -69,9 +71,10 @@ class LevelHudWidget(*java_bases(BasicHud, PaintableInterface)):
     def updateMeasurement(self, \graphics: \Graphics) -> None:
         from javax.microedition.lcdui.Font import Font
         from javax.microedition.lcdui.Graphics import Graphics
-        font: \Font = \graphics.getFont()
-        self.updateMaxWidth = font.getSize() * 4
-        self.offset = font.charsWidth(self.levelString, 0, len(self.levelString)) + font.getSize()
+        from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
+        \font: \Font = \graphics.getFont()
+        self.offset = \font.charsWidth(self.levelString, 0, len(self.levelString)) + \font.getSize()
+        self.updateMaxWidth = max(\font.getSize() * 4, self.offset + MyFontProcessor.defaultStringWidth(\font, 2))
         java_super_call(super(), "updateMeasurement", \graphics)
 
 
@@ -115,6 +118,7 @@ class LevelHudWidget(*java_bases(BasicHud, PaintableInterface)):
 # from javax.microedition.lcdui.Font import Font
 # from javax.microedition.lcdui.Graphics import Graphics
 # from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
+# from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
 # from org.allbinary.logic.NullUtil import NullUtil
 # from org.allbinary.logic.math.PrimitiveLongUtil import PrimitiveLongUtil
 

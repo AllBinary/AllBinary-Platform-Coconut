@@ -30,6 +30,9 @@ class OpenGLESGL10Image(OpenGLESImage):
         vars(self).setdefault("openGLESImageDraw", None)
 
     def _init_fields(self) -> None:
+        from java.nio.ByteBuffer import ByteBuffer
+        from java.nio.ByteOrder import ByteOrder
+        from java.nio.FloatBuffer import FloatBuffer
         from javax.microedition.khronos.opengles.GL10 import GL10
         from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
         from org.allbinary.opengles.GLUtil import GLUtil

@@ -69,14 +69,17 @@ class NullGL10(GL10):
 
 
     def glColorPointer(self, size: int, type_: int, stride: int, pointer: \Buffer) -> None:
+        from java.nio.Buffer import Buffer
         return
 
 
     def glCompressedTexImage2D(self, target: int, level: int, internalformat: int, width: int, height: int, border: int, imageSize: int, \data: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         return
 
 
     def glCompressedTexSubImage2D(self, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, \format: int, imageSize: int, \data: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         return
 
 
@@ -97,6 +100,7 @@ class NullGL10(GL10):
 
 
     def glDeleteTextures_j2(self, n: int, textures: \IntBuffer) -> None:
+        from java.nio.IntBuffer import IntBuffer
         return
 
     def glDeleteTextures(self, *args):
@@ -130,6 +134,7 @@ class NullGL10(GL10):
 
 
     def glDrawElements(self, mode: int, \count: int, type_: int, indices: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         return
 
 
@@ -158,6 +163,7 @@ class NullGL10(GL10):
 
 
     def glFogfv_j2(self, pname: int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import FloatBuffer
         return
 
     def glFogfv(self, *args):
@@ -179,6 +185,7 @@ class NullGL10(GL10):
 
 
     def glGenTextures_j2(self, n: int, textures: \IntBuffer) -> None:
+        from java.nio.IntBuffer import \IntBuffer
         return
 
     def glGenTextures(self, *args):
@@ -196,6 +203,7 @@ class NullGL10(GL10):
 
 
     def glGetIntegerv_j2(self, pname: int, params: \IntBuffer) -> None:
+        from java.nio.IntBuffer import \IntBuffer
         return
 
     def glGetIntegerv(self, *args):
@@ -222,6 +230,7 @@ class NullGL10(GL10):
 
 
     def glLightModelfv_j2(self, pname: int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         return
 
     def glLightModelfv(self, *args):
@@ -239,6 +248,7 @@ class NullGL10(GL10):
 
 
     def glLightfv_j3(self, light: int, pname: int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         return
 
     def glLightfv(self, *args):
@@ -260,6 +270,7 @@ class NullGL10(GL10):
 
 
     def glLoadMatrixf_j1(self, m: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         return
 
     def glLoadMatrixf(self, *args):
@@ -281,6 +292,7 @@ class NullGL10(GL10):
 
 
     def glMaterialfv_j3(self, face: int, pname: int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         return
 
     def glMaterialfv(self, *args):
@@ -298,6 +310,7 @@ class NullGL10(GL10):
 
 
     def glMultMatrixf_j1(self, m: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         return
 
     def glMultMatrixf(self, *args):
@@ -315,6 +328,7 @@ class NullGL10(GL10):
 
 
     def glNormalPointer(self, type_: int, stride: int, pointer: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         return
 
 
@@ -343,6 +357,7 @@ class NullGL10(GL10):
 
 
     def glReadPixels(self, x: int, y: int, width: int, height: int, \format: int, type_: int, pixels: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         return
 
 
@@ -387,6 +402,7 @@ class NullGL10(GL10):
 
 
     def glTexCoordPointer(self, size: int, type_: int, stride: int, pointer: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         return
 
 
@@ -399,6 +415,7 @@ class NullGL10(GL10):
 
 
     def glTexEnvfv_j3(self, target: int, pname: int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         return
 
     def glTexEnvfv(self, *args):
@@ -408,6 +425,7 @@ class NullGL10(GL10):
 
 
     def glTexImage2D(self, target: int, level: int, internalformat: int, width: int, height: int, border: int, \format: int, type_: int, pixels: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         return
 
 
@@ -420,6 +438,7 @@ class NullGL10(GL10):
 
 
     def glTexSubImage2D(self, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, \format: int, type_: int, pixels: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         return
 
 
@@ -428,6 +447,7 @@ class NullGL10(GL10):
 
 
     def glVertexPointer(self, size: int, type_: int, stride: int, pointer: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         return
 
 

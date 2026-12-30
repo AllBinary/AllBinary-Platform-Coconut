@@ -59,10 +59,12 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glBufferData(self, target: int, size: int, \data: \Buffer, usage: int) -> None:
+        from java.nio.Buffer import Buffer
         self.gl11.glBufferData(target, size, \data, usage)
 
 
     def glBufferSubData(self, target: int, offset: int, size: int, \data: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         self.gl11.glBufferSubData(target, offset, size, \data)
 
 
@@ -71,6 +73,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glClipPlanef_j2(self, plane: int, equation: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import FloatBuffer
         self.gl11.glClipPlanef(plane, equation)
 
     def glClipPlanef(self, *args):
@@ -92,6 +95,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glDeleteBuffers_j2(self, n: int, buffers: \IntBuffer) -> None:
+        from java.nio.IntBuffer import IntBuffer
         self.gl11.glDeleteBuffers(n, buffers)
 
     def glDeleteBuffers(self, *args):
@@ -109,6 +113,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glGenBuffers_j2(self, n: int, buffers: \IntBuffer) -> None:
+        from java.nio.IntBuffer import \IntBuffer
         self.gl11.glGenBuffers(n, buffers)
 
     def glGenBuffers(self, *args):
@@ -122,6 +127,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glGetBufferParameteriv_j3(self, target: int, pname: int, params: \IntBuffer) -> None:
+        from java.nio.IntBuffer import \IntBuffer
         self.gl11.glGetBufferParameteriv(target, pname, params)
 
     def glGetBufferParameteriv(self, *args):
@@ -135,6 +141,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glGetClipPlanef_j2(self, pname: int, eqn: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         self.gl11.glGetClipPlanef(pname, eqn)
 
     def glGetClipPlanef(self, *args):
@@ -148,6 +155,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glGetFloatv_j2(self, pname: int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         self.gl11.glGetFloatv(pname, params)
 
     def glGetFloatv(self, *args):
@@ -161,6 +169,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glGetLightfv_j3(self, light: int, pname: int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         self.gl11.glGetLightfv(light, pname, params)
 
     def glGetLightfv(self, *args):
@@ -174,6 +183,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glGetMaterialfv_j3(self, face: int, pname: int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         self.gl11.glGetMaterialfv(face, pname, params)
 
     def glGetMaterialfv(self, *args):
@@ -187,6 +197,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glGetTexEnviv_j3(self, env: int, pname: int, params: \IntBuffer) -> None:
+        from java.nio.IntBuffer import \IntBuffer
         self.gl11.glGetTexEnviv(env, pname, params)
 
     def glGetTexEnviv(self, *args):
@@ -200,6 +211,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glGetTexParameterfv_j3(self, target: int, pname: int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         self.gl11.glGetTexParameterfv(target, pname, params)
 
     def glGetTexParameterfv(self, *args):
@@ -213,6 +225,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glGetTexParameteriv_j3(self, target: int, pname: int, params: \IntBuffer) -> None:
+        from java.nio.IntBuffer import \IntBuffer
         self.gl11.glGetTexParameteriv(target, pname, params)
 
     def glGetTexParameteriv(self, *args):
@@ -246,6 +259,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glPointParameterfv_j2(self, pname: int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         self.gl11.glPointParameterfv(pname, params)
 
     def glPointParameterfv(self, *args):
@@ -267,6 +281,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glTexEnviv_j3(self, target: int, pname: int, params: \IntBuffer) -> None:
+        from java.nio.IntBuffer import \IntBuffer
         self.gl11.glTexEnviv(target, pname, params)
 
     def glTexEnviv(self, *args):
@@ -280,6 +295,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glTexParameterfv_j3(self, target: int, pname: int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         self.gl11.glTexParameterfv(target, pname, params)
 
     def glTexParameterfv(self, *args):
@@ -297,6 +313,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
 
 
     def glTexParameteriv_j3(self, target: int, pname: int, params: \IntBuffer) -> None:
+        from java.nio.IntBuffer import \IntBuffer
         self.gl11.glTexParameteriv(target, pname, params)
 
     def glTexParameteriv(self, *args):

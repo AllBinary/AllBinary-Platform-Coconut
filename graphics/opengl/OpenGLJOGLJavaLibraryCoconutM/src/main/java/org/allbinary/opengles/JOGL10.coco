@@ -101,14 +101,17 @@ class JOGL10(GL10):
 
 
     def glColorPointer(self, size: int, type_: int, stride: int, pointer: \Buffer) -> None:
+        from java.nio.Buffer import Buffer
         (getattr(self.gl10, "glColorPointer_j4_1", self.gl10.glColorPointer) if \type(self.gl10).__name__ == "GL2" else self.gl10.glColorPointer)(size, type_, stride, pointer)
 
 
     def glCompressedTexImage2D(self, target: int, level: int, internalformat: int, width: int, height: int, border: int, imageSize: int, \data: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         (getattr(self.gl10, "glCompressedTexImage2D_j8_1", self.gl10.glCompressedTexImage2D) if \type(self.gl10).__name__ == "GL2" else self.gl10.glCompressedTexImage2D)(target, level, internalformat, width, height, border, imageSize, \data)
 
 
     def glCompressedTexSubImage2D(self, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, \format: int, imageSize: int, \data: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         (getattr(self.gl10, "glCompressedTexSubImage2D_j9_1", self.gl10.glCompressedTexSubImage2D) if \type(self.gl10).__name__ == "GL2" else self.gl10.glCompressedTexSubImage2D)(target, level, xoffset, yoffset, width, height, \format, imageSize, \data)
 
 
@@ -129,6 +132,7 @@ class JOGL10(GL10):
 
 
     def glDeleteTextures_j2(self, n: int, textures: \IntBuffer) -> None:
+        from java.nio.IntBuffer import IntBuffer
         self.gl10.glDeleteTextures(n, textures)
 
     def glDeleteTextures(self, *args):
@@ -162,6 +166,7 @@ class JOGL10(GL10):
 
 
     def glDrawElements(self, mode: int, \count: int, type_: int, indices: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         getattr(self.gl10, "glDrawElements_jsig_int_int_int_Buffer", self.gl10.glDrawElements)(mode, \count, type_, indices)
 
 
@@ -190,6 +195,7 @@ class JOGL10(GL10):
 
 
     def glFogfv_j2(self, pname: int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import FloatBuffer
         self.gl10.glFogfv(pname, params)
 
     def glFogfv(self, *args):
@@ -211,6 +217,7 @@ class JOGL10(GL10):
 
 
     def glGenTextures_j2(self, n: int, textures: \IntBuffer) -> None:
+        from java.nio.IntBuffer import \IntBuffer
         self.gl10.glGenTextures(n, textures)
 
     def glGenTextures(self, *args):
@@ -228,6 +235,7 @@ class JOGL10(GL10):
 
 
     def glGetIntegerv_j2(self, pname: int, params: \IntBuffer) -> None:
+        from java.nio.IntBuffer import \IntBuffer
         self.gl10.glGetIntegerv(pname, params)
 
     def glGetIntegerv(self, *args):
@@ -253,6 +261,7 @@ class JOGL10(GL10):
 
 
     def glLightModelfv_j2(self, pname: int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         self.gl10.glLightModelfv(pname, params)
 
     def glLightModelfv(self, *args):
@@ -270,6 +279,7 @@ class JOGL10(GL10):
 
 
     def glLightfv_j3(self, light: int, pname: int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         self.gl10.glLightfv(light, pname, params)
 
     def glLightfv(self, *args):
@@ -291,6 +301,7 @@ class JOGL10(GL10):
 
 
     def glLoadMatrixf_j1(self, m: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         self.gl10.glLoadMatrixf(m)
 
     def glLoadMatrixf(self, *args):
@@ -312,6 +323,7 @@ class JOGL10(GL10):
 
 
     def glMaterialfv_j3(self, face: int, pname: int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         self.gl10.glMaterialfv(face, pname, params)
 
     def glMaterialfv(self, *args):
@@ -329,6 +341,7 @@ class JOGL10(GL10):
 
 
     def glMultMatrixf_j1(self, m: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         self.gl10.glMultMatrixf(m)
 
     def glMultMatrixf(self, *args):
@@ -346,6 +359,7 @@ class JOGL10(GL10):
 
 
     def glNormalPointer(self, type_: int, stride: int, pointer: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         (getattr(self.gl10, "glNormalPointer_j3_1", self.gl10.glNormalPointer) if \type(self.gl10).__name__ == "GL2" else self.gl10.glNormalPointer)(type_, stride, pointer)
 
 
@@ -374,6 +388,7 @@ class JOGL10(GL10):
 
 
     def glReadPixels(self, x: int, y: int, width: int, height: int, \format: int, type_: int, pixels: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         (getattr(self.gl10, "glReadPixels_j7_1", self.gl10.glReadPixels) if \type(self.gl10).__name__ == "GL2" else self.gl10.glReadPixels)(x, y, width, height, \format, type_, pixels)
 
 
@@ -418,6 +433,7 @@ class JOGL10(GL10):
 
 
     def glTexCoordPointer(self, size: int, type_: int, stride: int, pointer: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         (getattr(self.gl10, "glTexCoordPointer_j4_1", self.gl10.glTexCoordPointer) if \type(self.gl10).__name__ == "GL2" else self.gl10.glTexCoordPointer)(size, type_, stride, pointer)
 
 
@@ -430,6 +446,7 @@ class JOGL10(GL10):
 
 
     def glTexEnvfv_j3(self, target: int, pname: int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         self.gl10.glTexEnvfv(target, pname, params)
 
     def glTexEnvfv(self, *args):
@@ -439,6 +456,7 @@ class JOGL10(GL10):
 
 
     def glTexImage2D(self, target: int, level: int, internalformat: int, width: int, height: int, border: int, \format: int, type_: int, pixels: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         (getattr(self.gl10, "glTexImage2D_j9_1", self.gl10.glTexImage2D) if \type(self.gl10).__name__ == "GL2" else self.gl10.glTexImage2D)(target, level, internalformat, width, height, border, \format, type_, pixels)
 
 
@@ -451,6 +469,7 @@ class JOGL10(GL10):
 
 
     def glTexSubImage2D(self, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, \format: int, type_: int, pixels: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         (getattr(self.gl10, "glTexSubImage2D_j9_1", self.gl10.glTexSubImage2D) if \type(self.gl10).__name__ == "GL2" else self.gl10.glTexSubImage2D)(target, level, xoffset, yoffset, width, height, \format, type_, pixels)
 
 
@@ -459,6 +478,7 @@ class JOGL10(GL10):
 
 
     def glVertexPointer(self, size: int, type_: int, stride: int, pointer: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         (getattr(self.gl10, "glVertexPointer_j4_1", self.gl10.glVertexPointer) if \type(self.gl10).__name__ == "GL2" else self.gl10.glVertexPointer)(size, type_, stride, pointer)
 
 

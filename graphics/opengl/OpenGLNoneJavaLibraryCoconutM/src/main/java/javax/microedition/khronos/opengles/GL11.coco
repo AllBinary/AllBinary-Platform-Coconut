@@ -140,10 +140,12 @@ class GL11(GL10):
 
 
     def glBufferData(self, target: \int, size: \int, \data: \Buffer, usage: \int) -> None:
+        from java.nio.Buffer import Buffer
         raise NotImplementedError()
 
 
     def glBufferSubData(self, target: \int, offset: \int, size: \int, \data: \Buffer) -> None:
+        from java.nio.Buffer import \Buffer
         raise NotImplementedError()
 
 
@@ -152,6 +154,7 @@ class GL11(GL10):
 
 
     def glClipPlanef_j2(self, plane: \int, equation: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import FloatBuffer
         raise NotImplementedError()
 
     def glClipPlanef(self, *args):
@@ -173,6 +176,7 @@ class GL11(GL10):
 
 
     def glDeleteBuffers_j2(self, n: \int, buffers: \IntBuffer) -> None:
+        from java.nio.IntBuffer import IntBuffer
         raise NotImplementedError()
 
     def glDeleteBuffers(self, *args):
@@ -190,6 +194,7 @@ class GL11(GL10):
 
 
     def glGenBuffers_j2(self, n: \int, buffers: \IntBuffer) -> None:
+        from java.nio.IntBuffer import \IntBuffer
         raise NotImplementedError()
 
     def glGenBuffers(self, *args):
@@ -203,6 +208,7 @@ class GL11(GL10):
 
 
     def glGetBufferParameteriv_j3(self, target: \int, pname: \int, params: \IntBuffer) -> None:
+        from java.nio.IntBuffer import \IntBuffer
         raise NotImplementedError()
 
     def glGetBufferParameteriv(self, *args):
@@ -216,6 +222,7 @@ class GL11(GL10):
 
 
     def glGetClipPlanef_j2(self, pname: \int, eqn: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         raise NotImplementedError()
 
     def glGetClipPlanef(self, *args):
@@ -229,6 +236,7 @@ class GL11(GL10):
 
 
     def glGetFloatv_j2(self, pname: \int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         raise NotImplementedError()
 
     def glGetFloatv(self, *args):
@@ -242,6 +250,7 @@ class GL11(GL10):
 
 
     def glGetLightfv_j3(self, light: \int, pname: \int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         raise NotImplementedError()
 
     def glGetLightfv(self, *args):
@@ -255,6 +264,7 @@ class GL11(GL10):
 
 
     def glGetMaterialfv_j3(self, face: \int, pname: \int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         raise NotImplementedError()
 
     def glGetMaterialfv(self, *args):
@@ -268,6 +278,7 @@ class GL11(GL10):
 
 
     def glGetTexEnviv_j3(self, env: \int, pname: \int, params: \IntBuffer) -> None:
+        from java.nio.IntBuffer import \IntBuffer
         raise NotImplementedError()
 
     def glGetTexEnviv(self, *args):
@@ -281,6 +292,7 @@ class GL11(GL10):
 
 
     def glGetTexParameterfv_j3(self, target: \int, pname: \int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         raise NotImplementedError()
 
     def glGetTexParameterfv(self, *args):
@@ -294,6 +306,7 @@ class GL11(GL10):
 
 
     def glGetTexParameteriv_j3(self, target: \int, pname: \int, params: \IntBuffer) -> None:
+        from java.nio.IntBuffer import \IntBuffer
         raise NotImplementedError()
 
     def glGetTexParameteriv(self, *args):
@@ -327,6 +340,7 @@ class GL11(GL10):
 
 
     def glPointParameterfv_j2(self, pname: \int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         raise NotImplementedError()
 
     def glPointParameterfv(self, *args):
@@ -348,6 +362,7 @@ class GL11(GL10):
 
 
     def glTexEnviv_j3(self, target: \int, pname: \int, params: \IntBuffer) -> None:
+        from java.nio.IntBuffer import \IntBuffer
         raise NotImplementedError()
 
     def glTexEnviv(self, *args):
@@ -361,6 +376,7 @@ class GL11(GL10):
 
 
     def glTexParameterfv_j3(self, target: \int, pname: \int, params: \FloatBuffer) -> None:
+        from java.nio.FloatBuffer import \FloatBuffer
         raise NotImplementedError()
 
     def glTexParameterfv(self, *args):
@@ -374,6 +390,7 @@ class GL11(GL10):
 
 
     def glTexParameteriv_j3(self, target: \int, pname: \int, params: \IntBuffer) -> None:
+        from java.nio.IntBuffer import \IntBuffer
         raise NotImplementedError()
 
     def glTexParameteriv(self, *args):

@@ -54,7 +54,7 @@ class MyFormUtil:
         displayInfo: \DisplayInfoSingleton = \DisplayInfoSingleton.getInstance()
         features: \Features = \Features.getInstance()
         isOpenGL: \bool = features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)
-        TOTAL_CHAR_WIDTH: \int = (2 if java_predicate(SWTJOGLProcessor.getInstance(), "isJOGL") and isOpenGL else 3)
+        TOTAL_CHAR_WIDTH: \int = (2 if (java_predicate(SWTJOGLProcessor.getInstance(), "isJOGL") and isOpenGL) or java_predicate(MyFontProcessor.getInstance(), "isFontLoaded") else 3)
         width: \int = MyFontProcessor.defaultStringWidth(\font, TOTAL_CHAR_WIDTH)
         pointFactory: \PointFactory = \PointFactory.getInstance()
         if displayInfo.getLastHeight() < 320:

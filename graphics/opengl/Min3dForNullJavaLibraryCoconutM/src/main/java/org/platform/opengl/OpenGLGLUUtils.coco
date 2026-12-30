@@ -17,6 +17,7 @@ class OpenGLGLUUtils:
 
 
     def makeByteBuffer(self, bmp: \OpenGLBitmap, \flip: bool) -> \ByteBuffer:
+        from java.nio.ByteBuffer import ByteBuffer
         from org.allbinary.graphics.OpenGLBitmap import OpenGLBitmap
         raise RuntimeError()
 
